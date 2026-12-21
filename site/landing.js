@@ -1,17 +1,7 @@
 (() => {
 
-  /* ---------- ASCII wordmark ---------- */
-  const L = {
-    B:["██████╗ ","██╔══██╗","██████╔╝","██╔══██╗","██████╔╝","╚═════╝ "],
-    E:["███████╗","██╔════╝","█████╗  ","██╔══╝  ","███████╗","╚══════╝"],
-    N:["███╗   ██╗","████╗  ██║","██╔██╗ ██║","██║╚██╗██║","██║ ╚████║","╚═╝  ╚═══╝"],
-    G:[" ██████╗ ","██╔════╝ ","██║  ███╗","██║   ██║","╚██████╔╝"," ╚═════╝ "],
-    K:["██╗  ██╗","██║ ██╔╝","█████╔╝ ","██╔═██╗ ","██║  ██╗","╚═╝  ╚═╝"],
-    L:["██╗     ","██║     ","██║     ","██║     ","███████╗","╚══════╝"]
-  };
+  // Lettering on the pixel-art shop sign.
   const word = "BENGKEL".split("");
-  document.getElementById('ascii').textContent =
-    [0,1,2,3,4,5].map(r => word.map(c => L[c][r]).join("")).join("\n");
 
   // The landscape starts in the space beside (or below) the introduction.
   // A fixed Bayer pattern quantises the light. Only the mist changes between frames.

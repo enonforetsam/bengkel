@@ -584,13 +584,17 @@ details b{font-weight:560;color:var(--fg)}
 .closing .btn{margin-top:28px}
 footer{flex-wrap:wrap;gap:clamp(16px,2vw,30px);color:var(--dim);font-size:var(--sm);border-top:1px solid var(--rule);padding-block:32px}
 footer a{gap:6px}
-footer pre{font:700 6px/1.04 var(--font-mono);letter-spacing:0;color:var(--accent)}
-footer div{margin-right:auto}
-@media(min-width:761px) and (max-width:900px){
-  footer{gap:16px;font-size:var(--tiny)}
-  footer pre{font-size:5px}
+.footer-brand{display:flex;align-items:center;gap:18px;margin-right:auto}
+.footer-wordmark{display:block;color:var(--accent);flex:none}
+@media(max-width:1200px){
+  footer{justify-content:space-between;gap:12px 16px;padding-block:24px}
+  .footer-brand{width:100%;justify-content:space-between}
 }
-@media(max-width:370px){footer.wrap{column-gap:12px}}
+@media(max-width:760px){
+  footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;font-size:var(--tiny);justify-items:start}
+  .footer-brand{grid-column:1/-1;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+  .footer-wordmark{width:138px;height:21px}
+}
 main.wrap{padding:8vh 0}.kicker{margin:48px 0 10px;color:var(--accent);font-weight:650}.install{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1080px){
   :root{--gutter:4vw;--gap:16px}
@@ -672,8 +676,6 @@ main.wrap{padding:8vh 0}.kicker{margin:48px 0 10px;color:var(--accent);font-weig
   .steps button>span:last-child{margin-top:8px}
   .story{min-height:390px}
   .closing{padding:32px 16px 84px}
-  footer{flex-wrap:wrap;gap:4px 24px;padding:24px 0;font-size:var(--tiny)}
-  footer pre{margin-right:auto;font-size:5px}footer div{order:4;width:100%}
 }
 @media(max-width:600px){
   :root{--gutter:20px;--frame:14px}
@@ -689,9 +691,6 @@ main.wrap{padding:8vh 0}.kicker{margin:48px 0 10px;color:var(--accent);font-weig
   .story{padding:24px 14px;min-height:376px}
   summary{min-height:64px;gap:16px}
   details p{padding-right:16px;font-size:15px}
-  footer pre{width:100%;margin-bottom:10px}
-  footer .motion{order:3;margin-left:auto}
-  footer div{order:4;margin-top:8px}
 }
 @media(max-width:380px){
   :root{--gutter:14px;--h1:11.3vw}
