@@ -1,8 +1,8 @@
 # Bengkel widgets
 
-[Workshop guide](../workshop-guide.md) · [Rebuild and test](../../README.md#workshop-source)
+[Workshop guide](../workshop-guide.md) · [Rebuild and test](../../CONTRIBUTING.md#workshop-source)
 
-The eight starters use the same frame. Each panel answers a different question. Open a linked centre below for the worked example. Create a command centre from the gallery to try the first action on a clean desk.
+The eight starters use the same frame. Each panel answers a different question. To open the examples below, [start the local site](../setup.md#run-the-full-site) on port 4173. Create a command centre from the gallery to try the first action on a clean desk.
 
 ## Design a widget
 
@@ -32,7 +32,9 @@ The eight starters use the same frame. Each panel answers a different question. 
 
 The examples illustrate how to read the widgets. Personal workspaces use their own records and entered amounts. A sample code change, campaign or proof is an example of the decision. Connecting an external service is separate.
 
-### [Study Hub](../../Bengkel.html#centre-student)
+### Study Hub
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-student)
 
 Give the week the most space. Keep the brief, recall practice and sources within reach.
 
@@ -43,7 +45,9 @@ Give the week the most space. Keep the brief, recall practice and sources within
 | Practice again | Try the question before seeing the solution. | The answer stays covered until requested. The scratch area labels the attempt as unsaved, so practice never feels like a submission. |
 | Reading list | Return to a passage while writing. | Numbered sources keep the subject and reading status close. Save the title, quotation and page together. |
 
-### [Classroom](../../Bengkel.html#centre-teacher)
+### Classroom
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-teacher)
 
 Run the lesson on the left. Use evidence from the class to decide what needs another pass on the right.
 
@@ -54,7 +58,9 @@ Run the lesson on the left. Use evidence from the class to decide what needs ano
 | Needs review | Turn a common error into a teaching decision. | Read the affected group, the misconception and the suggested next step together. Open and Done keep earlier reviews available. |
 | Catch-up packs | Give an absent learner a way back in. | Open the linked handout directly from the pack. Use the class, date and completion filter to find unfinished follow-up. |
 
-### [Tutoring Studio](../../Bengkel.html#centre-tutor)
+### Tutoring Studio
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-tutor)
 
 Separate private study from teaching commitments. Keep lesson prep, offered times and fees beside the week.
 
@@ -65,7 +71,9 @@ Separate private study from teaching commitments. Keep lesson prep, offered time
 | Available slots | Offer a few times without sharing the calendar. | Preview, copy or download just the proposed slots. Study blocks, private lessons and fees stay out of the learner copy. |
 | Session fees | Check a fee after the lesson. | Review the dated record separately from the timetable. Recording the fee leaves payment collection to the tutor. |
 
-### [Dev Workspace](../../Bengkel.html#centre-builder)
+### Dev Workspace
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-builder)
 
 Read the proposed change against its checks, then review requests and the cost of each attempt.
 
@@ -76,7 +84,9 @@ Read the proposed change against its checks, then review requests and the cost o
 | Feature queue | Tell a new capability from a defect. | Features and bug reports have separate counts and entry points. Capture the expected behaviour for a feature or the steps to reproduce a bug. |
 | Model usage | Decide whether another run fits the budget. | Compare recorded costs line by line. The remaining amount sits below the deductions so the arithmetic is visible. |
 
-### [Retail Desk](../../Bengkel.html#centre-shop)
+### Retail Desk
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-shop)
 
 Keep selling on the left. Check takings and stock at a glance, then follow a receipt across the full width.
 
@@ -87,7 +97,9 @@ Keep selling on the left. Check takings and stock at a glance, then follow a rec
 | Low stock | Know which product needs replenishing. | Show the remaining quantity beside the product variant and its minimum. Open inventory for the stock change. |
 | Recent sales | Find a sale without scanning the whole till history. | Filter by payment method. The receipt number, time and amount stay aligned for comparison. |
 
-### [Operations Hub](../../Bengkel.html#centre-small)
+### Operations Hub
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-small)
 
 Put the order across the top. Give shortages, outstanding money and delivery commitments their own space beneath it.
 
@@ -98,7 +110,9 @@ Put the order across the top. Give shortages, outstanding money and delivery com
 | Balances due | Confirm the balance before following up. | Read the agreed total, deposit and remainder in order. The due date connects the arithmetic to a follow-up. |
 | Dispatch schedule | Match a delivery to the person handling it. | Scan dates down the left and check the order, time, owner and status on the same row. |
 
-### [Founder HQ](../../Bengkel.html#centre-entrepreneur)
+### Founder HQ
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-entrepreneur)
 
 Start with the cost of a qualified response. Follow the campaign through the publishing week, conversations and approved copy.
 
@@ -109,7 +123,9 @@ Start with the cost of a qualified response. Follow the campaign through the pub
 | Leads | Pick the next conversation to follow up. | Each row pairs a business with a contact and a stage. Open and new counts distinguish the backlog from recent enquiries. |
 | Brand library | Reuse the approved wording. | Copy the exact line beside its source record. Keep the asset name and usage details with the wording. |
 
-### [Client Studio](../../Bengkel.html#centre-freelance)
+### Client Studio
+
+[Open the local example](http://127.0.0.1:4173/workshop/#centre-freelance)
 
 Lead with the work the client sees. Keep scope, invoicing and reserved hours tied to the approval decision.
 

@@ -1,6 +1,8 @@
-# Bengkel
+# Bengkel user guide
 
-Open the [standalone workshop](../Bengkel.html) after downloading it or [run the complete site](../README.md#run-the-full-site). The browser keeps your workspace on this device. Use **Data & kits** to download a backup before changing devices or clearing browser data.
+[Bengkel](../README.md) · [Templates](#start-with-a-template-pack) · [Pages](#pages-and-subpages) · [Widgets](#arrange-a-command-centre) · [Walkthrough](#your-first-day)
+
+[Download Bengkel.html](https://github.com/enonforetsam/bengkel/raw/refs/heads/main/Bengkel.html) and open it in your browser, or [run the complete site](setup.md#run-the-full-site). The browser keeps your workspace on this device. Use **Data & kits** to download a backup before changing devices or clearing browser data.
 
 ## Try a starter kit
 
@@ -10,7 +12,7 @@ Choose **Use as starting point** to make your own version. The browser saves edi
 
 ## Start with a template pack
 
-Choose [Template packs](../Bengkel.html#packs) in setup or the sidebar. Preview a pack, name your workspace and choose **Create command centre**. Each starts with four widgets and six reusable work templates. Choose **Templates** (the layers icon on a phone) to start a task, or open another pack to borrow a single template.
+Choose **Template packs** in setup or the sidebar. Preview a pack, name your workspace and choose **Create command centre**. Each starts with four widgets and six reusable work templates. Choose **Templates** (the layers icon on a phone) to start a task, or open another pack to borrow a single template.
 
 ## Themes
 
