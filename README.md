@@ -2,7 +2,7 @@
 
 Build a workspace for a semester, a startup launch or a small shop. Start with an example, move the widgets you need to the top, and organise projects into pages and subpages. Your work stays in your browser by default.
 
-**[Download Bengkel](https://github.com/enonforetsam/bengkel-os/raw/refs/heads/main/Bengkel.html)** · [Workshop guide](docs/workshop-guide.md) · [Download all source files](https://github.com/enonforetsam/bengkel-os/archive/refs/heads/main.zip) · [MIT license](LICENSE)
+**[Download Bengkel](https://github.com/enonforetsam/bengkel/raw/refs/heads/main/Bengkel.html)** · [Workshop guide](docs/workshop-guide.md) · [Download all source files](https://github.com/enonforetsam/bengkel/archive/refs/heads/main.zip) · [MIT license](LICENSE)
 
 ![Bengkel homepage with the student, startup founder and small business owner demos](docs/overview.png)
 
@@ -19,9 +19,15 @@ The single file includes the editor, templates, widgets, themes and icons. No se
 Use Node.js 22 or newer. With Git installed, run the following commands. You can also extract the source ZIP and run `npm start` in its top-level folder.
 
 ```sh
-git clone https://github.com/enonforetsam/bengkel-os.git
-cd bengkel-os
+git clone https://github.com/enonforetsam/bengkel.git
+cd bengkel
 npm start
+```
+
+If you cloned the workspace before the repository moved, run this from your existing workshop checkout to update its Git remote.
+
+```sh
+git remote set-url origin https://github.com/enonforetsam/bengkel.git
 ```
 
 Open [127.0.0.1:4173](http://127.0.0.1:4173/). No package installation, cloud account or API key is needed. Restart the command after changing source files.

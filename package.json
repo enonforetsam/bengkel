@@ -4,8 +4,8 @@
   "private": true,
   "description": "A local-first workspace with custom widgets, nested pages and eight starter packs.",
   "license": "MIT",
-  "homepage": "https://github.com/enonforetsam/bengkel-os",
-  "repository": "github:enonforetsam/bengkel-os",
+  "homepage": "https://github.com/enonforetsam/bengkel",
+  "repository": "github:enonforetsam/bengkel",
   "engines": {
     "node": ">=22"
   },

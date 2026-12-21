@@ -52,7 +52,7 @@ test('each starter includes an illustration and a valid kit', () => {
 
 test('the public homepage links to the OS source and the separate planner', () => {
   const html = read('index.html');
-  assert.match(html, /href="https:\/\/github.com\/enonforetsam\/bengkel-os"/);
+  assert.match(html, /href="https:\/\/github.com\/enonforetsam\/bengkel"/);
   assert.match(html, /href="https:\/\/github.com\/enonforetsam\/bengkel-browser"/);
   assert.doesNotMatch(html, /(?:src|href)="\/app\//);
 });

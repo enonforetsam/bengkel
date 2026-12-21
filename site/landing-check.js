@@ -106,7 +106,7 @@ async function check(browser, width, height) {
     }
     for (const selector of ['nav .repo', '.open-source a', 'footer a[href^="https:"]']) {
       const source = page.locator(selector);
-      assert.equal(await source.getAttribute('href'), 'https://github.com/enonforetsam/bengkel-os');
+      assert.equal(await source.getAttribute('href'), 'https://github.com/enonforetsam/bengkel');
       assert.ok(await source.isVisible(), 'Public source link is hidden');
     }
     assert.match(await page.locator('.open-source').innerText(), /Bengkel.*open source/i);
