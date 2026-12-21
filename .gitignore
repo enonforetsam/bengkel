@@ -1,0 +1,7 @@
+/site/dist/
+/node_modules/
+.env
+.env.*
+.DS_Store
+*.log
+__pycache__/

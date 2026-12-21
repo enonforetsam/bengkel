@@ -1,0 +1,21 @@
+{
+  "name": "bengkel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first workspace with custom widgets, nested pages and eight starter packs.",
+  "license": "MIT",
+  "homepage": "https://github.com/enonforetsam/bengkel-os",
+  "repository": "github:enonforetsam/bengkel-os",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node site/build.js && node site/serve.js",
+    "build": "node site/build.js",
+    "build:workshop": "python3 docs/template-packs/build.py Bengkel.html Bengkel.html --integrated",
+    "test": "node --test site/build.test.js",
+    "test:workshop": "node docs/widgets/test-page-actions.cjs && node docs/widgets/test-pages.cjs && node docs/widgets/test-sidebar.cjs && node docs/widgets/test-sidebar-touch.cjs && node docs/widgets/test-badge-picker.cjs",
+    "test:landing": "node site/build.js && node site/landing-check.js local && node site/hq-check.js",
+    "test:gallery": "node site/build.js && node site/gallery-check.js"
+  }
+}
