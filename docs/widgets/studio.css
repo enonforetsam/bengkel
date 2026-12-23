@@ -128,7 +128,8 @@
   .studio-print{grid-template-columns:minmax(60px,26%) 1fr;align-items:center;gap:var(--s3)}
   .studio-caption{gap:var(--s1)}
   .studio-codehead,.studio-line{padding-inline:var(--s2);font-size:12px;gap:6px}
-  .studio-line{grid-template-columns:1.2ch 1ch 1fr}
+  .studio-line{grid-template-columns:2.2ch 1ch minmax(0,1fr)}
+  .studio-line span:first-child{white-space:nowrap}
   .studio-spec{grid-template-columns:1fr;gap:var(--s1);padding-inline:var(--s3)}
 }
 @container widget (max-width:310px){

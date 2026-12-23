@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- htmlbox: machined desktop display with orange brackets -->
+<defs>
+<radialGradient id="htmlbox-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a342c" stop-opacity=".45"/><stop offset="1" stop-color="#3a342c" stop-opacity="0"/></radialGradient>
+<linearGradient id="htmlbox-bez" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6d70"/><stop offset=".5" stop-color="#3c3f42"/><stop offset="1" stop-color="#25272a"/></linearGradient>
+<linearGradient id="htmlbox-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3c5c6"/><stop offset=".5" stop-color="#9a9d9f"/><stop offset="1" stop-color="#707376"/></linearGradient>
+<linearGradient id="htmlbox-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34383c"/><stop offset="1" stop-color="#16181a"/></linearGradient>
+<linearGradient id="htmlbox-glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="htmlbox-neck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f3f2"/><stop offset=".5" stop-color="#bfc1c2"/><stop offset="1" stop-color="#85888a"/></linearGradient>
+<linearGradient id="htmlbox-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset="1" stop-color="#b3b5b6"/></linearGradient>
+</defs>
+<ellipse cx="124" cy="184" rx="94" ry="9" fill="url(#htmlbox-sh)"/>
+<!-- base -->
+<polygon points="58,168 164,162 196,170 90,178" fill="url(#htmlbox-base)" stroke="#fff" stroke-width=".8"/>
+<polygon points="58,168 90,178 90,182 58,172" fill="#8e9193"/>
+<polygon points="90,178 196,170 196,174 90,182" fill="#6e7173"/>
+<!-- neck -->
+<polygon points="100,138 140,136 144,164 106,168" fill="url(#htmlbox-neck)"/>
+<polygon points="100,138 106,168 104,168 98,138" fill="#fff" opacity=".7"/>
+<!-- housing side and top -->
+<polygon points="192,26 218,36 218,126 192,136" fill="url(#htmlbox-side)"/>
+<polygon points="40,32 192,26 218,36 66,42" fill="#e4e5e5"/>
+<polygon points="40,32 192,26 218,36 66,42" fill="none" stroke="#fff" stroke-width="1"/>
+<g stroke="#5d6063" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="M200 60 L211 64"/><path d="M200 68 L211 72"/><path d="M200 76 L211 80"/></g>
+<!-- bezel -->
+<polygon points="40,32 192,26 192,136 40,142" fill="url(#htmlbox-bez)"/>
+<polygon points="41,33 191,27" stroke="#c9cbcc" stroke-width="1.2" opacity=".8"/>
+<polygon points="40,32 192,26 192,136 40,142" fill="none" stroke="#17181a" stroke-width=".8"/>
+<!-- screen -->
+<polygon points="50,42 182,37 182,124 50,129" fill="url(#htmlbox-scr)" stroke="#0c0d0e" stroke-width="1.2"/>
+<g fill="none" stroke="var(--object-accent,#f04423)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="82,66 64,84 83,102"/>
+<polyline points="150,60 168,78 149,96" transform="translate(0 4)"/>
+</g>
+<path d="M116 100 L126 62" fill="none" stroke="#e9e9e7" stroke-width="5" stroke-linecap="round" opacity=".92"/>
+<rect x="58" y="112" width="40" height="3" rx="1.5" fill="#fff" opacity=".22"/>
+<rect x="104" y="112" width="24" height="3" rx="1.5" fill="#fff" opacity=".14"/>
+<polygon points="50,42 182,37 182,70 50,92" fill="url(#htmlbox-glare)"/>
+<!-- chin hardware -->
+<circle cx="170" cy="134" r="2" fill="var(--object-accent,#f04423)"/>
+<rect x="96" y="132" width="30" height="2.6" rx="1.3" fill="#8b8e90" opacity=".7"/>
+</svg>

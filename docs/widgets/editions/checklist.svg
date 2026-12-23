@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- checklist: enamel board with three tick buttons -->
+<defs>
+<radialGradient id="checklist-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a342c" stop-opacity=".42"/><stop offset="1" stop-color="#3a342c" stop-opacity="0"/></radialGradient>
+<linearGradient id="checklist-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#f1ece2"/><stop offset="1" stop-color="#ddd6c8"/></linearGradient>
+<linearGradient id="checklist-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9b1a2"/><stop offset="1" stop-color="#8f8778"/></linearGradient>
+<linearGradient id="checklist-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a49c8d"/><stop offset="1" stop-color="#7a7366"/></linearGradient>
+<linearGradient id="checklist-key" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".5" stop-color="#cfd1d1"/><stop offset="1" stop-color="#9a9d9f"/></linearGradient>
+<linearGradient id="checklist-clip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a6e72"/><stop offset=".35" stop-color="#e9eaea"/><stop offset="1" stop-color="#7b7f83"/></linearGradient>
+<linearGradient id="checklist-acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="var(--object-accent,#f04423)" stop-opacity=".78"/></linearGradient>
+</defs>
+<ellipse cx="136" cy="184" rx="98" ry="9" fill="url(#checklist-sh)"/>
+<!-- thickness -->
+<polygon points="66,178 208,166 220,170 78,184" fill="url(#checklist-bot)"/>
+<polygon points="200,22 214,28 222,170 208,166" fill="url(#checklist-side)"/>
+<polygon points="200,22 214,28 213,32 199,26" fill="#fff" opacity=".55"/>
+<!-- enamel face -->
+<polygon points="46,30 200,22 208,162 54,172" fill="url(#checklist-face)"/>
+<polygon points="46,30 200,22 208,162 54,172" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>
+<polygon points="49,34 197,26 204,158 57,168" fill="none" stroke="#b7ae9d" stroke-width=".8"/>
+<polygon points="54,172 208,162 208,165 54,175" fill="#6c665a" opacity=".5"/>
+<!-- clip -->
+<g>
+<rect x="104" y="8" width="52" height="24" rx="6" fill="url(#checklist-clip)" stroke="#5c6064" stroke-width=".8"/>
+<rect x="110" y="13" width="40" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+<circle cx="130" cy="25" r="2.4" fill="#4a4d50"/>
+</g>
+<!-- rows on the board plane -->
+<g transform="matrix(1 -0.052 0.056 1 46 30)">
+<g fill="#33302b">
+<rect x="54" y="30" width="62" height="5" rx="2.5" opacity=".35"/>
+<rect x="54" y="66" width="74" height="5" rx="2.5" opacity=".35"/>
+<rect x="54" y="102" width="50" height="5" rx="2.5" fill="#33302b"/>
+<rect x="54" y="112" width="30" height="4" rx="2" opacity=".28"/>
+</g>
+<rect x="52" y="32" width="58" height="1.6" fill="#33302b" opacity=".55"/>
+<rect x="52" y="68" width="68" height="1.6" fill="#33302b" opacity=".55"/>
+<!-- button 1 -->
+<rect x="15" y="24" width="28" height="28" rx="5" fill="#6b6f72" opacity=".35"/>
+<rect x="14" y="21" width="28" height="28" rx="5" fill="url(#checklist-key)" stroke="#fff" stroke-width="1"/>
+<rect x="18" y="25" width="20" height="20" rx="3" fill="#e3e3e1" stroke="#a5a7a8" stroke-width=".8"/>
+<path d="M21 35 L26 40 L35 28" fill="none" stroke="#33302b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- button 2 (accent) -->
+<rect x="15" y="60" width="28" height="28" rx="5" fill="#6b6f72" opacity=".35"/>
+<rect x="14" y="57" width="28" height="28" rx="5" fill="url(#checklist-acc)" stroke="#ffd9cf" stroke-width="1"/>
+<rect x="18" y="61" width="20" height="20" rx="3" fill="none" stroke="#7d1f0c" stroke-width=".8" opacity=".5"/>
+<path d="M21 71 L26 76 L35 64" fill="none" stroke="#fffaf3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- button 3 (raised, open) -->
+<rect x="15" y="96" width="28" height="28" rx="5" fill="#6b6f72" opacity=".4"/>
+<rect x="14" y="93" width="28" height="28" rx="5" fill="url(#checklist-key)" stroke="#fff" stroke-width="1"/>
+<rect x="19" y="98" width="18" height="18" rx="3" fill="#f3f3f1" stroke="#b4b6b7" stroke-width=".8"/>
+<rect x="19" y="98" width="18" height="4" rx="2" fill="#fff" opacity=".8"/>
+</g>
+<!-- rivets -->
+<circle cx="58" cy="42" r="2.2" fill="#aaa294"/><circle cx="190" cy="35" r="2.2" fill="#aaa294"/>
+<circle cx="64" cy="160" r="2.2" fill="#aaa294"/><circle cx="198" cy="151" r="2.2" fill="#aaa294"/>
+</svg>

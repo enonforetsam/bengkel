@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Concentric target with a precision dart -->
+<defs>
+<radialGradient id="goal-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a342c" stop-opacity=".42"/><stop offset=".6" stop-color="#3a342c" stop-opacity=".15"/><stop offset="1" stop-color="#3a342c" stop-opacity="0"/></radialGradient>
+<linearGradient id="goal-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55575b"/><stop offset="1" stop-color="#17181a"/></linearGradient>
+<linearGradient id="goal-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#44464a"/><stop offset="1" stop-color="#232427"/></linearGradient>
+<linearGradient id="goal-white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ddd6c8"/></linearGradient>
+<linearGradient id="goal-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f3"/><stop offset=".5" stop-color="#a9abae"/><stop offset="1" stop-color="#5f6165"/></linearGradient>
+<linearGradient id="goal-barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset=".45" stop-color="#f04423"/><stop offset="1" stop-color="#a82a10"/></linearGradient>
+<linearGradient id="goal-flight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#cfc8ba"/></linearGradient>
+<radialGradient id="goal-gloss" cx="30%" cy="22%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="118" cy="187" rx="86" ry="7" fill="url(#goal-sh)"/>
+<!-- thickness -->
+<path d="M30 98V112A88 72 0 0 0 206 112V98Z" fill="url(#goal-rim)"/>
+<path d="M30 105A88 72 0 0 0 206 105" fill="none" stroke="#fff" stroke-opacity=".18"/>
+<!-- face rings -->
+<ellipse cx="118" cy="98" rx="88" ry="72" fill="url(#goal-face)"/>
+<ellipse cx="118" cy="98" rx="80" ry="65.500" fill="url(#goal-white)"/>
+<ellipse cx="118" cy="98" rx="62" ry="50.800" fill="url(#goal-face)"/>
+<ellipse cx="118" cy="98" rx="55" ry="45" fill="url(#goal-white)"/>
+<ellipse cx="118" cy="98" rx="36" ry="29.500" fill="url(#goal-face)"/>
+<ellipse cx="118" cy="98" rx="29" ry="23.800" fill="url(#goal-white)"/>
+<ellipse cx="118" cy="98" rx="14" ry="11.500" fill="var(--object-accent,#f04423)"/>
+<ellipse cx="118" cy="98" rx="14" ry="11.500" fill="none" stroke="#7a1c08" stroke-opacity=".5"/>
+<ellipse cx="118" cy="98" rx="88" ry="72" fill="url(#goal-gloss)"/>
+<path d="M32 90A86 70 0 0 1 100 28" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.500" stroke-linecap="round"/>
+<!-- tiny ring ticks -->
+<path d="M118 26.500V33M118 163V169.500M31 98H38M198 98H205" stroke="#fffdf8" stroke-opacity=".7" stroke-width="1.500" stroke-linecap="round"/>
+<!-- dart contact shadow -->
+<ellipse cx="124" cy="104" rx="16" ry="6" fill="#1a1208" fill-opacity=".3" transform="rotate(-37 124 104)"/>
+<!-- dart: tip at the centre -->
+<g transform="translate(118 98) rotate(-37)">
+<path d="M0 0 18 -2.500V2.500Z" fill="url(#goal-steel)"/>
+<path d="M18 -4.500H64L68 -3.500V3.500L64 4.500H18Z" fill="url(#goal-barrel)"/>
+<path d="M18 -4.500H64" stroke="#fff" stroke-opacity=".6"/>
+<path d="M26 -4.500V4.500M31 -4.500V4.500M36 -4.500V4.500M41 -4.500V4.500M46 -4.500V4.500M51 -4.500V4.500" stroke="#7a1c08" stroke-opacity=".5"/>
+<path d="M68 -2H88V2H68Z" fill="url(#goal-steel)"/>
+<path d="M84 0 118 -17 112 0 118 17Z" fill="url(#goal-flight)"/>
+<path d="M84 0 118 -17" stroke="var(--object-accent,#f04423)" stroke-width="2.500"/>
+<path d="M84 0H112" stroke="#8d8f93" stroke-width="1"/>
+</g>
+</svg>

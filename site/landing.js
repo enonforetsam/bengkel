@@ -144,14 +144,19 @@
     // Wait for the full-width layout so a stretched image never covers the text.
     canvas.style.visibility = 'hidden';
     let w, h, image, glow, depth, waves, frame, timer, isVisible = false, paused = false;
+    let lastGlass;
     function build() {
+      const glass=document.documentElement.hasAttribute('data-glass');
       const {width,height} = canvas.getBoundingClientRect();
       if(!width || !height || getComputedStyle(canvas).position!=='absolute')return;
       const small = width <= 760;
-      const px = footer ? Math.max(2.5,width/900) :
+      const room=glass&&!footer?canvas.parentElement.querySelector('.scenery').offsetHeight:0;
+      // Keep the topmost palms below the copy, even on short phone screens.
+      const px = room ? Math.min(2.15,room/135,width/268) : footer ? Math.max(2.5,width/900) :
         small ? Math.min(1.8,width/268) : Math.max(1.5,Math.min(width/510,2.7));
       const cols = Math.round(width/px), rows = Math.round(height/px);
-      if(!cols || !rows || (w===cols && h===rows))return;
+      if(!cols || !rows || (w===cols && h===rows && lastGlass===glass))return;
+      lastGlass=glass;
       canvas.width = w = cols;
       canvas.height = h = rows;
       image = ctx.createImageData(w,h);
@@ -164,13 +169,13 @@
       // A fixed-size sprite sits on a responsive hill, away from the text.
       const scene=hero.querySelector('.scenery');
       const span=scene ? scene.offsetWidth*w/width : w;
-      const shop=scene ? Math.round(scene.offsetLeft*w/width + span*(small ? .52 : .5)) : 0;
+      const shop=room ? Math.round(w/2) : scene ? Math.round(scene.offsetLeft*w/width + span*(small ? .52 : .5)) : 0;
       const horizon=scene ? scene.offsetTop*h/height : 0;
       const rise=line-horizon;
-      const ground=Math.round(horizon+rise*(small ? .77 : .65));
+      const ground=room ? Math.round(horizon+(room+12)*h/height) : Math.round(horizon+rise*(small ? .77 : .65));
       const radius=footer ? Math.min(line*.108,w*.042) : Math.round(Math.min(span*.15,small ? 24 : 31));
-      const cx=footer ? w*.22 : shop-Math.max(69,span*(small ? .34 : .4));
-      const cy=footer ? line*.625 : ground-(small ? 94 : 100);
+      const cx=room ? w*.235 : footer ? w*.22 : shop-Math.max(69,span*(small ? .34 : .4));
+      const cy=room ? ground-86 : footer ? line*.625 : ground-(small ? 94 : 100);
       function hill(i) {
         const dx=i-shop, side=Math.max(0,Math.abs(dx)-47);
         return ground + Math.round(dx<0 ? side*(.54+ridge(18+i/w)) : -side*(.115+ridge(2+i/w)));
@@ -222,7 +227,7 @@
             mask=smooth((y-.08)/.5)*(edge+(1-edge)*smooth((y-.69)/.56)*.76)*smooth((1-j/h)*4);
           } else {
             // Let the near ridges meet the page edge. Reserve white sky for copy.
-            mask=small ? smooth(y/.4) :
+            mask=glass ? smooth(y/.42) : small ? smooth(y/.4) :
               Math.max(margin*smooth((y+.32)/.62), smooth((y-.79+side*.025)/.21));
           }
           glow[n]=value*mask*gain;
@@ -329,6 +334,7 @@
         }
       }
       ctx.putImageData(image,0,0);
+      canvas.dispatchEvent(new CustomEvent('bengkel-landscape',{detail:t===0}));
     }
     function sync(){
       clearInterval(timer);
@@ -336,6 +342,7 @@
       if(isVisible&&!paused&&!document.hidden)timer=setInterval(()=>paint(performance.now()),125);
     }
     const size=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(build)};
+    window.addEventListener('bengkel-themechange',size);
     new ResizeObserver(size).observe(canvas);
     new IntersectionObserver(([entry])=>{isVisible=entry.isIntersecting;sync()}).observe(canvas);
     document.addEventListener('visibilitychange',sync);

@@ -223,7 +223,6 @@
   border:1px solid var(--bt-field);padding:7px 12px;color:var(--bt-deep);background:var(--bt-tint)
 }
 #bt-dialog :is([data-create],[data-json],[data-prompt]):hover{background:var(--bt-soft)}
-#bt-dialog .bt-presets .bt-options{grid-template-columns:repeat(3,1fr)}
 #bt-dialog .bt-presets button{flex-direction:column;gap:6px;padding:4px 0;background:none}
 #bt-dialog .bt-presets .bt-sample{height:86px;overflow:hidden;border:1px solid rgb(40 25 40/.12)}
 #bt-dialog .bt-presets i{width:100%;height:100%;padding:0;border:0;border-radius:0;box-shadow:none;transition:transform .18s ease}
@@ -343,4 +342,39 @@
   #bt-dialog .bt-foot button,#bt-dialog .bt-presets button,#bt-dialog .bt-head button{font-size:11px}
   #bt-dialog .bt-foot{gap:4px}
   #bt-dialog .bt-foot [data-preview],#bt-dialog .bt-foot .bt-save{padding-inline:8px}
+}
+
+/* Featured Glass. Reuse the Clean type and the selected accent. */
+:root[data-glass]{
+  --bt-panel-radius:24px;--bt-control-radius:15px;
+  --bt-shadow:0 16px 44px -16px rgb(28 63 127/.21),0 3px 9px rgb(28 63 127/.035);
+  --bt-glass:color-mix(in srgb,var(--bt-panel) 74%,transparent);
+  --bt-sheen:linear-gradient(125deg,rgb(255 255 255/.42),transparent 48%);
+  --bt-sky:radial-gradient(ellipse 68% 65% at 86% 18%,color-mix(in srgb,var(--bt-accent) 16%,transparent),transparent),
+    radial-gradient(ellipse 70% 80% at 4% 75%,rgb(76 217 209/.17),transparent),var(--bt-bg);
+}
+:root[data-glass][data-theme=dark]{
+  --bt-shadow:0 16px 48px -14px rgb(0 7 22/.45);
+  --bt-sheen:linear-gradient(125deg,rgb(193 227 255/.09),transparent 48%);
+}
+:root[data-glass] #bt-dialog:not([data-editor]){
+  background:var(--bt-sheen),color-mix(in srgb,var(--bt-panel) 94%,transparent);border:0;box-shadow:var(--bt-shadow);
+  -webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);
+}
+:root[data-glass] #bt-dialog :is(.bt-save,.bt-mode button){border-radius:999px}
+#bt-dialog .bt-presets .bt-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bt-dialog .bt-presets [value=glass] .bt-sample{
+  background:radial-gradient(circle at 74% 32%,#c1fff8 0 8%,transparent 9%),
+    linear-gradient(135deg,#c2fffb 16%,#557efe 45%,#0d3183 58%,#9dbfff 82%);
+}
+#bt-dialog .bt-presets [value=glass] i{
+  width:68%;height:40%;border-radius:99px;background:linear-gradient(150deg,#fff8,transparent 60%,#b4faff9c);
+  box-shadow:inset 1px 1px 2px #fffe,inset -1px -2px 2px #e2faffaa,0 6px 12px #051c6140;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)
+}
+@media(max-width:495px){
+  #bt-dialog .bt-presets .bt-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active),(prefers-contrast:more){
+  :root[data-glass]{--bt-glass:var(--bt-panel);--bt-sheen:linear-gradient(transparent,transparent);--bt-sky:var(--bt-bg)}
 }

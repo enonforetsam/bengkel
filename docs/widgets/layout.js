@@ -15,6 +15,7 @@
   window.addEventListener('bengkel-themechange',syncBackgroundChoices);
   const layouts={left:'Wide left',even:'Equal',right:'Wide right',grid:'Free grid'};
   const spanNames={2:'One third',3:'Half',4:'Two thirds',6:'Full width'};
+  const spanLabels={2:'⅓',3:'½',4:'⅔',6:'Full'};
   const layoutDefaults={
     student:{type:'grid',top:true},
     teacher:{type:'even'},
@@ -45,7 +46,27 @@
       if(Number.isInteger(span)&&Object.hasOwn(spanNames,span))spans[k]=span;
     }
     const background=typeof raw?.background==='string'&&Object.hasOwn(backgrounds,raw.background)?raw.background:'pond';
-    return {background:background==='custom'&&!p.appearance?.wallpaper?'pond':background,type:typeof raw?.type==='string'&&Object.hasOwn(layouts,raw.type)?raw.type:'left',top:raw?.top===true,spans};
+    const type=typeof raw?.type==='string'&&Object.hasOwn(layouts,raw.type)?raw.type:'left';
+    const layout={background:background==='custom'&&!p.appearance?.wallpaper?'pond':background,
+      type,top:raw?.top===true,spans,...(raw?.byRow===true?{byRow:true}:{})};
+    const cells=gridCells({...layout,cells:raw?.cells},panels);
+    return cells?{...layout,cells}:layout;
+  }
+  // A reviewed grid can contain intentional holes. Only accept numeric, ordered
+  // placements matching the saved widget order. A manual reorder or a resize
+  // that closes an existing gap returns to normal CSS auto-placement.
+  function gridCells(layout,panels){
+    if(!layout.cells||layout.type!=='grid'||layout.byRow||layout.top||panels[2].length)return;
+    const cells={};
+    let end=0;
+    for(const key of panels.flat()){
+      const {row,col}=layout.cells[key]||{},span=layout.spans[key];
+      if(!Number.isInteger(row)||row<0||row>=100||!Number.isInteger(col)||col<0||
+        !Object.hasOwn(spanNames,span)||col+span>6||row*6+col<end)return;
+      cells[key]={row,col};
+      end=row*6+col+span;
+    }
+    return cells;
   }
   const presetLayout=(role,panels)=>readLayout(layoutDefaults[role],panels);
   // Existing desks keep their saved positions. Upgrade unchanged example defaults only.
@@ -85,29 +106,76 @@
     ).join('');
     const placement=type==='grid'?'':`<label class="wl-position">Full width
       <select data-wide-position><option value="below">Below columns</option><option value="above" ${top?'selected':''}>Above columns</option></select></label>`;
-    const hint=type==='grid'?'Drag the grips or use the arrows to reorder.<span class="wl-resize-hint"> Drag either bottom corner to resize.</span>':'Choose a column or full width. Drag the handles or use the arrows to reorder.';
+    const hint=type==='grid'?'<span class="wl-resize-hint">Drag a bottom corner to resize. </span>':'Choose a widget width to switch to Free grid. ';
     return `<div class="wl-tools">
       <div class="wl-modes" role="group" aria-label="Layout">${choices}</div>
       ${placement}
       <label class="wl-position">Background <select data-background>${scenes}</select></label>
       ${button('library','',icon('plus')+'Add widget','cc-outline')}
-      <small>${hint}</small></div>`;
+      <small>${hint}Use the grips or arrows to reorder.</small></div>`;
   }
   function widgetPosition(key,title,col){
-    if(draftLayout.type!=='grid'){
-      return `<select data-width="${key}" aria-label="Position of ${title}">${options(['Left','Right','Full width'],col)}</select>`;
+    const grid=draftLayout.type==='grid';
+    const span=grid?tileSpan(draftLayout,key,col):null;
+    const position=grid?'':`<select data-width="${key}" aria-label="Position of ${title}">${options(['Left','Right','Full width'],col)}</select>`;
+    const sizes=Object.entries(spanLabels).map(([n,label])=>{
+      const active=+n===span;
+      const name=spanNames[n]+(grid?'':' in Free grid');
+      return `<button type="button" data-size="${n}"${active?' data-width="'+key+'"':''} aria-pressed="${active}" aria-label="${name}" title="${name}">${label}</button>`;
+    }).join('');
+    const edges=grid?`<span class="wl-resize" data-edge="left" aria-hidden="true" title="Drag to resize"></span>
+      <span class="wl-resize" data-edge="right" aria-hidden="true" title="Drag to resize"></span>`:'';
+    return `<div class="wl-placement">${position}<div class="wl-sizes" role="group" aria-label="Width of ${title}">${sizes}</div></div>${edges}`;
+  }
+
+  // A column preset reads down each column. Keep the original column slots
+  // when laying those pairs out across rows, so switching back is reversible.
+  function widgetSlots(cols,layout){
+    // Pair before filtering paused widgets so their neighbours stay in order.
+    const paired=layout.type==='grid'&&layout.byRow;
+    const source=paired&&!draft?pageDesk().panels:cols;
+    const slots=source.map((col,i)=>col.map((key,index)=>({key,i,index})));
+    if(!paired)return laneOrder(layout).flatMap(i=>slots[i]);
+    const pairs=[];
+    for(let n=0;n<Math.max(slots[0].length,slots[1].length);n++){
+      if(slots[0][n])pairs.push(slots[0][n]);
+      if(slots[1][n])pairs.push(slots[1][n]);
     }
-    const span=tileSpan(draftLayout,key,col);
-    return `<select data-width="${key}" aria-label="Width of ${title}">${Object.entries(spanNames).map(([n,label])=>
-      '<option value="'+n+'"'+(+n===span?' selected':'')+'>'+label+'</option>').join('')}</select>
-      <span class="wl-resize" data-edge="left" aria-hidden="true" title="Drag to resize"></span>
-      <span class="wl-resize" data-edge="right" aria-hidden="true" title="Drag to resize"></span>`;
+    const order=layout.top?slots[2].concat(pairs):pairs.concat(slots[2]);
+    return draft?order:order.filter(slot=>!suspended(slot.key));
+  }
+  // Seed the first grid from the preset. Later edits affect only the chosen
+  // widget, including when the user returns to a previously customised grid.
+  function startGrid(key,span){
+    const {type,spans}=draftLayout;
+    if(!Object.keys(spans).length){
+      const left=type==='even'?3:type==='left'?4:2;
+      draftLayout.byRow=true;
+      for(const i of [0,1]){
+        draft[i].forEach((id,n)=>{
+          const partner=draft[1-i][n];
+          if(!partner)spans[id]=6;
+          else if(partner===key)spans[id]=span===6?6:6-span;
+          else spans[id]=i===0?left:6-left;
+        });
+      }
+    }
+    draftLayout.type='grid';
+  }
+  function newWidgetColumn(cols){
+    const layout=layoutNow();
+    if(layout.type!=='grid')return cols[0].length<=cols[1].length?0:1;
+    if(!layout.byRow)return 1;
+    // Append after the last pair, even with uneven columns.
+    const difference=cols[0].length-cols[1].length;
+    return difference===0||difference>1?0:1;
   }
   function widgetDeck(cols,counter){
     const layout=layoutNow();
     if(layout.type==='grid'){
-      const items=laneOrder(layout).flatMap(i=>cols[i].map(key=>({key,i})));
-      return '<div class="wl-tiles">'+items.map(({key,i},n)=>widget(key,i,n,items.length,tileSpan(layout,key,i))).join('')+'</div>';
+      const items=widgetSlots(cols,layout);
+      const cells=gridCells(layout,draft||pageDesk().panels);
+      return '<div class="wl-tiles">'+items.map(({key,i},n)=>widget(key,i,n,items.length,tileSpan(layout,key,i),cells?.[key])).join('')+'</div>';
     }
     const area=col=>cols[col].length?'<div class="column">'+cols[col].map((id,i)=>widget(id,col,i,cols[col].length)).join('')+'</div>':'';
     const single=!cols[0].length||!cols[1].length;
@@ -116,23 +184,40 @@
   }
   // Order follows the DOM, including at phone widths. Keep widths with their widget on a move.
   function moveTile(key,where,after){
-    const lanes=laneOrder(draftLayout);
-    const items=lanes.flatMap(i=>draft[i]);
+    let slots=widgetSlots(draft,draftLayout);
+    const items=slots.map(slot=>slot.key);
     const start=items.indexOf(key);
-    const end=after?items.indexOf(after):start+(where==='earlier'?-1:1);
-    if(start<0||end<0||end>=items.length||start===end)return;
-    for(const i of lanes)for(const k of draft[i])draftLayout.spans[k]=tileSpan(draftLayout,k,i);
-    items.splice(start,1);
-    items.splice(end,0,key);
-    for(const i of lanes)draft[i]=items.splice(0,draft[i].length);
+    if(start<0)return;
+    if(where==='remove'){
+      // Closing a gap in just one column would reorder subsequent pairs.
+      const {i,index}=slots[start];
+      draft[i].splice(index,1);
+      delete draftLayout.spans[key];
+      items.splice(start,1);
+      slots=widgetSlots(draft,draftLayout);
+    }else{
+      const end=after?items.indexOf(after):start+(where==='earlier'?-1:1);
+      if(end<0||end>=items.length||start===end)return;
+      for(const {key,i} of slots)draftLayout.spans[key]=tileSpan(draftLayout,key,i);
+      items.splice(start,1);
+      items.splice(end,0,key);
+    }
+    slots.forEach(({i,index},n)=>{draft[i][index]=items[n]});
   }
-  function changePlacement(key,value){
-    if(!draft)return;
-    if(draftLayout.type!=='grid')return arrange(key,value);
-    if(!Object.hasOwn(spanNames,value))return;
-    draftLayout.spans[key]=+value;
+  function resizeWidget(key,span){
+    if(!draft||!Object.hasOwn(spanNames,span))return;
+    if(draftLayout.type!=='grid')startGrid(key,span);
+    draftLayout.spans[key]=span;
     dashboard();
-    work.querySelector('[data-width="'+key+'"]')?.focus({preventScroll:true});
+    const active=work.querySelector('[data-width="'+key+'"]');
+    active?.focus({preventScroll:true});
+    active?.scrollIntoView({block:'nearest'});
+  }
+  function previewSize(tile,span){
+    tile.dataset.span=span;
+    for(const button of tile.querySelectorAll('[data-size]')){
+      button.setAttribute('aria-pressed',button.dataset.size===span);
+    }
   }
   // Native drag and drop handles mouse reordering. Pointer capture keeps touch
   // reordering and grid resizing active even when a widget wraps to another row.
@@ -143,7 +228,7 @@
     if(!edge&&start.pointerType==='mouse')return;
     start.preventDefault();
     const tile=handle.closest('[data-widget]'),key=tile.dataset.widget;
-    const select=tile.querySelector('[data-width]'),initial=select.value;
+    const initial=tile.dataset.span;
     const step=edge?(tile.parentElement.clientWidth+parseFloat(getComputedStyle(tile.parentElement).columnGap))/6:0;
     const hint=document.createElement('span');
     hint.className='wl-feedback';
@@ -165,8 +250,8 @@
         const width=Number(initial)+(x-start.clientX)/step*(edge==='left'?-1:1);
         const span=width<2.5?2:width<3.5?3:width<5?4:6;
         // Preview only. Keep the saved layout and the edit draft intact until drop.
-        if(span!==Number(select.value)){
-          tile.dataset.span=select.value=String(span);
+        if(span!==Number(tile.dataset.span)){
+          previewSize(tile,String(span));
           hint.textContent=spanNames[span];
         }
       }else{
@@ -195,8 +280,8 @@
       if(handle.hasPointerCapture(start.pointerId))handle.releasePointerCapture(start.pointerId);
       if(!draft||!tile.isConnected)return;
       if(edge){
-        if(!accept)tile.dataset.span=select.value=initial;
-        else if(select.value!==initial)changePlacement(key,select.value);
+        if(!accept)previewSize(tile,initial);
+        else if(tile.dataset.span!==initial)resizeWidget(key,Number(tile.dataset.span));
       }else if(accept&&target&&target!==tile){
         const other=target.dataset.widget;
         arrange(key,draft.findIndex(col=>col.includes(other)),other);
@@ -218,15 +303,25 @@
       if(event.key==='Escape'){event.stopPropagation();event.preventDefault();finish(false)}
     },options);
   });
+  work.addEventListener('keydown',e=>{
+    const size=e.target.closest('.wl-sizes [data-size]');
+    if(!size||e.ctrlKey||e.altKey||e.metaKey)return;
+    const next=e.key==='ArrowRight'?size.nextElementSibling:e.key==='ArrowLeft'?size.previousElementSibling:null;
+    if(next){e.preventDefault();next.click()}
+  });
   work.addEventListener('click',e=>{
+    const size=e.target.closest('.wl-sizes [data-size]');
+    if(size)return resizeWidget(size.closest('[data-widget]').dataset.widget,Number(size.dataset.size));
     const type=e.target.closest('[data-composition]')?.dataset.composition;
     if(!draft||!type||!Object.hasOwn(layouts,type))return;
-    draftLayout.type=type;
+    if(type==='grid'&&draftLayout.type!=='grid')startGrid();
+    else draftLayout.type=type;
     dashboard();
     work.querySelector('[data-composition="'+type+'"]').focus({preventScroll:true});
   });
   work.addEventListener('change',e=>{
     if(!draft)return;
+    if(e.target.matches('select[data-width]'))return arrange(e.target.dataset.width,e.target.value);
     if(e.target.matches('[data-background]')&&Object.hasOwn(backgrounds,e.target.value)){
       draftLayout.background=e.target.value;
       work.querySelector('.headline').dataset.scene=draftLayout.background;

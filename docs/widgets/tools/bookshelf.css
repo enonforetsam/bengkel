@@ -1,0 +1,58 @@
+/* Bengkel bookshelf: flat patterned spines on a plank, with an open-book readout. */
+.bookshelf-root,.bookshelf-detail,.bookshelf-form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);min-width:0}
+.bookshelf-detail:empty{display:none}
+.bookshelf-row{display:flex;align-items:flex-end;gap:6px;min-height:100px;padding:12px 5px 5px;min-width:0;overflow-x:auto;scroll-padding-inline:6px;overscroll-behavior-inline:contain}
+#cc-body .common-tool .bookshelf-root button.plain.bookshelf-spine{
+  position:relative;flex:0 0 44px;min-width:44px;min-height:44px;padding:var(--s1) 0;overflow:hidden;
+  border:0;border-radius:4px 4px 1px 1px;color:var(--paper);cursor:pointer;font:700 var(--tiny)/1 var(--display);
+  transform-origin:bottom}
+#cc-body .common-tool .bookshelf-root button.bookshelf-spine:hover{outline:2px solid var(--ink);outline-offset:1px}
+.bookshelf-spine{--book-ink:var(--primary)}
+.bookshelf-s1{--book-ink:var(--sienna)}.bookshelf-s2{--book-ink:var(--green)}
+.bookshelf-s3{--book-ink:var(--deep)}.bookshelf-s4{--book-ink:var(--ink)}
+#cc-body .bookshelf-root button.bookshelf-s0{background-color:var(--primary);background-image:linear-gradient(var(--paper) 0 0),linear-gradient(var(--paper) 0 0);background-size:100% 2px;background-position:0 10px,0 16px;background-repeat:no-repeat}
+.bookshelf-spine span{position:relative;display:block;height:100%;background-color:var(--book-ink);padding:2px 3px;border-radius:2px;writing-mode:vertical-rl;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 auto}
+.bookshelf-fill{position:absolute;inset:auto 0 0;background:var(--paper);opacity:.28;pointer-events:none}
+#cc-body .bookshelf-root button.bookshelf-s1{background-color:var(--sienna);background-image:radial-gradient(var(--paper) 1.5px,transparent 2px);background-size:8px 8px}
+#cc-body .bookshelf-root button.bookshelf-s2{background-color:var(--green);background-image:repeating-linear-gradient(90deg,transparent 0 5px,rgb(255 255 255/.28) 5px 7px)}
+#cc-body .bookshelf-root button.bookshelf-s3{background-color:var(--deep);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgb(255 255 255/.25) 6px 8px)}
+#cc-body .bookshelf-root button.bookshelf-s4{background-color:var(--ink);background-image:linear-gradient(var(--paper) 0 0),linear-gradient(var(--paper) 0 0);background-size:100% 3px;background-position:0 8px,0 calc(100% - 8px);background-repeat:no-repeat}
+#cc-body .bookshelf-root button.bookshelf-s5{background-color:var(--primary);background-image:linear-gradient(45deg,rgb(255 255 255/.3) 25%,transparent 25% 50%,rgb(255 255 255/.3) 50% 75%,transparent 75%);background-size:8px 8px}
+.bookshelf-spine span{padding:3px 4px;background:var(--book-ink);border-radius:2px}
+.bookshelf-s0 span,.bookshelf-s5 span{color:var(--bt-on-accent)}
+.bookshelf-spine[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px;transform:translateY(-6px)}
+.bookshelf-spine[aria-pressed="true"]::after{content:"";position:absolute;top:0;right:3px;width:6px;height:14px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.bookshelf-spine:focus-visible,.bookshelf-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.bookshelf-plank{height:6px;border-radius:3px;background:var(--rule);margin-top:-1px}
+.bookshelf-empty{display:grid;justify-items:center;gap:var(--s2);text-align:center;padding:var(--s3);border-bottom:6px solid var(--rule)}
+.bookshelf-empty svg{width:96px;max-width:100%;height:auto}
+.bookshelf-empty p{margin:0;font:500 var(--small)/1.4 var(--body);color:var(--sub)}
+.bookshelf-ghost{fill:var(--soft);stroke:var(--rule);stroke-width:1.5;stroke-dasharray:3 2}
+.bookshelf-lean{fill:var(--primary)}
+.bookshelf-read{display:grid;overflow-wrap:anywhere;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:var(--s1) var(--s3);align-items:center;min-width:0}
+.bookshelf-read svg{grid-row:span 2;width:100%;height:auto}
+.bookshelf-pg{fill:var(--page);stroke:var(--rule);stroke-width:1.5;stroke-linejoin:round}
+.bookshelf-ink{fill:none;stroke:var(--rule);stroke-width:2;stroke-linecap:round}
+.bookshelf-done{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round}
+.bookshelf-ribbon{fill:var(--sienna)}
+.bookshelf-title{margin:0;align-self:end;font:700 var(--body-size,1rem)/1.2 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.bookshelf-meta{margin:0;align-self:start;font:500 var(--small)/1.3 var(--body);color:var(--sub)}
+.bookshelf-meta strong{font:700 var(--big)/1 var(--display);color:var(--ink)}
+.bookshelf-root .bookshelf-slide{width:100%;min-width:0;margin:0;padding:0;border:0;background:none;accent-color:var(--primary);min-height:44px;cursor:pointer}
+.bookshelf-form{padding-top:var(--s3);border-top:1px solid var(--rule)}
+.bookshelf-ask{margin:0;font:600 var(--small)/1.4 var(--body);color:var(--ink);overflow-wrap:anywhere}
+#cc-body .common-tool .common-actions button.bookshelf-btn{min-height:44px;min-width:44px;padding:0 var(--s1);border-radius:var(--sm);
+  background:var(--soft);color:var(--ink);border:1px solid var(--rule);font:700 var(--small)/1 var(--display);cursor:pointer}
+#cc-body .common-tool .common-actions button.bookshelf-add:not(:disabled){background:var(--primary);color:var(--bt-on-accent);border-color:var(--primary)}
+#cc-body .common-tool .common-actions button.bookshelf-danger{background:var(--sienna);color:var(--paper);border-color:var(--sienna)}
+#cc-body .common-tool .common-actions button[data-bookshelf-remove]{flex-basis:68px;color:var(--sienna);background:none}
+#cc-body .common-tool .common-actions .bookshelf-btn:hover:enabled{outline:2px solid var(--primary);outline-offset:1px}
+#cc-body .common-tool .common-actions button.bookshelf-btn:disabled{opacity:.5;cursor:not-allowed}
+@container widget (max-width:365px){
+  .bookshelf-read{grid-template-columns:minmax(0,72px) minmax(0,1fr)}
+}
+@container widget (max-width:296px){
+  #cc-body .common-tool .bookshelf-root .common-actions button[data-bookshelf-remove]{flex-basis:100%}
+}
+.wl-bookshelf svg{display:block;max-width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){.bookshelf-spine{transition:transform .15s}}

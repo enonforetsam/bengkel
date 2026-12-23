@@ -1,0 +1,29 @@
+/* pos sales */
+/* POS: counter-top till with tidy product keys and a receipt-like basket */
+#cc-body [data-edition="pos"] .rk-till{padding:var(--s2);background:color-mix(in srgb,var(--soft) 70%,var(--paper));border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 80%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+#cc-body [data-edition="pos"] .rk-till button{min-height:44px;font-weight:600;letter-spacing:-.01em;border-radius:var(--wh-small);box-shadow:0 1px 0 var(--rule),inset 0 1px 0 color-mix(in srgb,var(--paper) 90%,transparent)}
+#cc-body [data-edition="pos"] .rk-till button:active:not(:disabled){box-shadow:inset 0 2px 3px color-mix(in srgb,var(--ink) 18%,transparent);transform:none}
+#cc-body [data-edition="pos"] .ct-search{color:var(--sub);font-size:var(--small);font-weight:600}
+#cc-body [data-edition="pos"] .products{gap:var(--s3);padding-block:var(--s2) var(--s4);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="pos"] .basket{gap:var(--s2) var(--s3);padding:var(--s3) var(--s2);background:var(--paper);border-top:2px dashed var(--rule);border-radius:0 0 var(--wh-small) var(--wh-small);font-variant-numeric:tabular-nums;color:var(--ink)}
+#cc-body [data-edition="pos"] .basket button:not(.plain):not(.text-button){min-height:44px;font-weight:700;color:var(--bt-on-accent);background:var(--primary);border-color:var(--primary)}
+#cc-body [data-edition="pos"] .rk-empty{gap:var(--s2);padding:var(--s4) var(--s2);border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--soft) 55%,transparent)}
+#cc-body [data-edition="pos"] .rk-empty h3{font:650 var(--big)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+#cc-body [data-edition="pos"] .rk-empty p{color:var(--sub);font-size:var(--small);line-height:1.45;max-width:34ch}
+@container widget (max-width:260px){
+  #cc-body [data-edition="pos"] .basket{padding-inline:var(--s1)}
+  #cc-body [data-edition="pos"] .rk-till{padding:var(--s1)}
+}
+
+/* Sales: pocket revenue counter, bar chart on a calm baseline */
+#cc-body [data-edition="sales"] .ct-summary{padding:var(--s3);margin-bottom:var(--s3);background:color-mix(in srgb,var(--soft) 75%,var(--paper));border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:inset 0 2px 4px color-mix(in srgb,var(--ink) 8%,transparent)}
+#cc-body [data-edition="sales"] .ct-summary strong{color:var(--ink);font-feature-settings:"tnum" 1;overflow-wrap:anywhere}
+#cc-body [data-edition="sales"] .ct-summary small{color:var(--sub);font-size:var(--small)}
+#cc-body [data-edition="sales"] .ct-tabs button{font-weight:600;border-radius:var(--wh-small) var(--wh-small) 0 0}
+#cc-body [data-edition="sales"] .ct-pay{padding-block:var(--s2);border-bottom:1px dotted var(--rule)}
+#cc-body [data-edition="sales"] .ct-pay meter{height:10px;background:var(--soft);border-radius:var(--wh-small);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 18%,transparent)}
+#cc-body [data-edition="sales"] .ct-chart{padding-inline:var(--s1);background:linear-gradient(to top,color-mix(in srgb,var(--soft) 60%,transparent),transparent 70%)}
+#cc-body [data-edition="sales"] .ct-chart i{background:linear-gradient(var(--primary),color-mix(in srgb,var(--primary) 72%,var(--deep)))}
+#cc-body [data-edition="sales"] .ct-chart small{color:var(--sub);font-size:var(--tiny);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="sales"] .wh-empty{line-height:1.5;color:var(--sub);text-wrap:balance}
+#cc-body [data-edition="sales"] .wh-add{min-height:44px;padding-top:var(--s2);border-top:1px solid var(--rule)}

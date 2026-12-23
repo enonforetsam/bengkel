@@ -1,0 +1,30 @@
+/* tasks tasks-inbox */
+/* Custom task list: a ruled slip, rows on fine lines, a status caption above */
+#cc-body [data-edition="tasks"] .wc-status{padding-bottom:var(--s2);margin-bottom:var(--s1);border-bottom:2px solid var(--ink);color:var(--sub);font:600 var(--small)/1.4 var(--body);font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:.04em}
+#cc-body [data-edition="tasks"] .row{min-height:44px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+#cc-body [data-edition="tasks"] .row b{color:var(--ink);overflow-wrap:anywhere}
+#cc-body [data-edition="tasks"] .row small{color:var(--sub);font-size:var(--tiny)}
+#cc-body [data-edition="tasks"] .row:hover{background:color-mix(in srgb,var(--soft) 70%,var(--paper))}
+#cc-body [data-edition="tasks"] .wc-first{padding:var(--s4) var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);background:repeating-linear-gradient(to bottom,transparent 0 27px,color-mix(in srgb,var(--rule) 70%,transparent) 27px 28px),color-mix(in srgb,var(--soft) 40%,var(--paper))}
+#cc-body [data-edition="tasks"] .wc-first b{font:650 var(--big)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+#cc-body [data-edition="tasks"] .wh-empty{color:var(--sub);font-size:var(--small);line-height:1.5;text-wrap:balance}
+#cc-body [data-edition="tasks"] .wh-foot{gap:var(--s2);padding-top:var(--s2);margin-top:var(--s1);border-top:1px dotted var(--rule)}
+#cc-body [data-edition="tasks"] .wh-add{min-height:44px;font-weight:650;color:var(--deep)}
+
+/* Module task lists: an index book, tidy rows, a vermilion first tab */
+#cc-body [data-edition="tasks-inbox"] .wh-records{padding:var(--s1) var(--s2);border:1px solid var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--paper) 90%,var(--soft));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+#cc-body [data-edition="tasks-inbox"] .wc-status{padding-bottom:var(--s2);margin-bottom:var(--s1);border-bottom:1px solid var(--rule);color:var(--sub);font:600 var(--small)/1.4 var(--body);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="tasks-inbox"] .row{min-height:44px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="tasks-inbox"] .row b{color:var(--ink);overflow-wrap:anywhere}
+#cc-body [data-edition="tasks-inbox"] .row small{color:var(--sub);font-size:var(--tiny)}
+#cc-body [data-edition="tasks-inbox"] .row:hover{background:color-mix(in srgb,var(--soft) 70%,var(--paper))}
+#cc-body [data-edition="tasks-inbox"] .wc-first{padding:var(--s4) var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--soft) 55%,var(--paper))}
+#cc-body [data-edition="tasks-inbox"] .wc-first b{font:650 var(--big)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+#cc-body [data-edition="tasks-inbox"] .wh-empty{color:var(--sub);font-size:var(--small);line-height:1.5;text-wrap:balance}
+#cc-body [data-edition="tasks-inbox"] .wh-foot{gap:var(--s2);padding-top:var(--s2);margin-top:var(--s1);border-top:1px dotted var(--rule)}
+#cc-body [data-edition="tasks-inbox"] .wh-add{min-height:44px;font-weight:650;color:var(--deep)}
+@container widget (max-width:240px){
+  #cc-body [data-edition="tasks"] .wc-first,
+  #cc-body [data-edition="tasks-inbox"] .wc-first{padding:var(--s3) var(--s2)}
+  #cc-body [data-edition="tasks-inbox"] .wh-records{padding-inline:var(--s1)}
+}

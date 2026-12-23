@@ -1,0 +1,55 @@
+/* CSV preview and progress use the shared Workshop dialog and theme. */
+#cc-dialog:has(#dbi-form){
+  width:min(724px,94vw);padding:var(--pc-inset) var(--pc-inset) 0;
+  scroll-padding-block:12px 100px;overscroll-behavior:contain
+}
+#dbi-form [hidden],#dbi-form #dbi-error:empty,#dbi-form #dbi-preview:empty{display:none}
+#dbi-form,#dbi-setup,#dbi-preview,#dbi-progress{min-width:0}
+#dbi-setup,#dbi-progress{display:grid;gap:var(--s3)}
+#dbi-form p,#dbi-form small,#dbi-form label{
+  margin:0;min-width:0;line-height:1.5;overflow-wrap:anywhere
+}
+#dbi-form small,#dbi-form p{font-size:var(--small);color:var(--sub);font-weight:500}
+#dbi-form b{color:var(--ink);font-weight:650}
+#dbi-form label{font:var(--wh-label)}
+#dbi-form :is(select,input:not([type=checkbox]),textarea){
+  width:100%;min-width:0;max-width:100%;min-height:44px;font-weight:500;text-overflow:ellipsis
+}
+#dbi-form :is(select,input):focus-visible{outline-offset:-2px}
+#dbi-form input[type=file]{padding:var(--s2);overflow:hidden}
+#dbi-form input::file-selector-button{
+  border:none;border-radius:var(--bt-control-radius);padding:8px 12px;margin-right:var(--s2);
+  background:var(--page);color:var(--deep);font:var(--wh-label);cursor:pointer
+}
+.dbi-config{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2)}
+#dbi-form .dbi-check{display:flex;gap:var(--s2);align-items:center;min-height:44px;cursor:pointer}
+#dbi-preview>p{margin-block:var(--s3)}
+#dbi-preview{border-top:var(--wh-border);padding-top:var(--s3)}
+.dbi-line,.dbi-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.83fr);
+  gap:var(--s3);align-items:center;padding-block:var(--s2)
+}
+.dbi-line{border-top:var(--wh-border);font:var(--wh-label)}
+.dbi-head{font-size:var(--small);color:var(--sub)}
+.dbi-source,.dbi-line>div{min-width:0;overflow-wrap:anywhere}
+.dbi-source small{display:block}
+.dbi-line .dbi-primary{color:var(--deep)}
+.dbi-options{grid-column:2/-1}
+#dbi-form textarea{padding:var(--s3);resize:vertical}
+#dbi-progress progress{width:100%;accent-color:var(--primary)}
+.dbi-footer{
+  position:sticky;bottom:0;z-index:1;background:var(--paper);border-top:var(--wh-border);
+  padding-block:var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));margin-top:var(--s3)
+}
+#dbi-form .actions{display:flex;gap:var(--s2);margin:0;align-items:center;flex-wrap:wrap}
+#dbi-form #dbi-error{color:var(--sienna);margin-bottom:var(--s2)}
+#dbi-summary{margin-right:auto}
+@media(max-width:570px){
+  .dbi-config,.dbi-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.83fr);gap:var(--s2)}
+  .dbi-config>label,.dbi-source,.dbi-options,.dbi-line>[data-dbi-map],.dbi-line>small{grid-column:1/-1}
+  .dbi-head{display:none}
+  #dbi-form :is(input,select,textarea){font-size:16px}
+  #dbi-summary:not(:empty){flex-basis:100%}
+  #dbi-form .actions button{flex:1}
+}
+@media(max-height:520px){.dbi-footer{position:static}}

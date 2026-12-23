@@ -1,0 +1,40 @@
+/* classroom handouts */
+/* Classroom: lesson plate and timeline */
+#cc-body [data-edition="classroom"] .teach-lead{background:linear-gradient(var(--paper),var(--soft));border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 var(--paper),0 1px 0 var(--rule);min-height:44px}
+#cc-body [data-edition="classroom"] .teach-lead small{color:var(--sub);font-size:var(--tiny);letter-spacing:.08em;text-transform:uppercase}
+#cc-body [data-edition="classroom"] .teach-lead strong{color:var(--ink);overflow-wrap:anywhere}
+#cc-body [data-edition="classroom"] .teach-pick select{min-height:44px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--wh-small);color:var(--ink)}
+#cc-body [data-edition="classroom"] .teach-rail{margin-top:var(--s3);padding:var(--s2);background:color-mix(in srgb,var(--soft) 45%,var(--paper));border:1px solid var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="classroom"] .teach-step{min-height:44px;border-radius:var(--wh-small);color:var(--ink)}
+#cc-body [data-edition="classroom"] .teach-step:hover:not(:disabled){background:color-mix(in srgb,var(--primary) 8%,var(--paper))}
+#cc-body [data-edition="classroom"] .teach-step[aria-pressed=true]{background:var(--paper);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--sienna) 60%,var(--rule)),0 2px 0 var(--rule)}
+#cc-body [data-edition="classroom"] .teach-time{font-weight:650;color:var(--sub)}
+#cc-body [data-edition="classroom"] .teach-step[aria-pressed=true] .teach-time{color:var(--sienna);font-weight:750}
+#cc-body [data-edition="classroom"] .teach-step i::before{background:var(--rule)}
+#cc-body [data-edition="classroom"] .teach-step[aria-pressed=true] i::after{background:var(--sienna);border-color:var(--paper);outline:2px solid var(--sienna)}
+#cc-body [data-edition="classroom"] .teach-phase>span{color:color-mix(in srgb,var(--ink) 82%,var(--sub));line-height:1.5}
+#cc-body [data-edition="classroom"] .teach-step small:not(:empty){align-self:start;padding:1px var(--s2);border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--sub);font-size:var(--tiny);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="classroom"] .teach-controls{border-top:1px dashed var(--rule);margin-top:var(--s3);padding-top:var(--s3)}
+#cc-body [data-edition="classroom"] .teach-controls small{color:var(--sub);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="classroom"] .teach-controls .plain{min-height:44px;color:var(--deep);font-weight:650;text-underline-offset:3px}
+#cc-body [data-edition="classroom"] .teach-clear{padding:var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);color:var(--sub)}
+@container widget (max-width:260px){
+#cc-body [data-edition="classroom"] .teach-rail{padding:var(--s1)}
+#cc-body [data-edition="classroom"] .teach-lead strong{font-size:18px}
+}
+/* Handouts: worksheet stack */
+#cc-body [data-edition="handouts"] .teach-pick select{min-height:44px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--wh-small);color:var(--ink)}
+#cc-body [data-edition="handouts"] .teach-paper{margin:0 var(--s2) var(--s4) 0;padding:var(--s4);background:var(--paper);border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:3px 4px 0 -1px color-mix(in srgb,var(--paper) 55%,var(--soft)),3px 4px 0 0 var(--rule),6px 8px 0 -1px color-mix(in srgb,var(--paper) 35%,var(--soft)),6px 8px 0 0 var(--rule)}
+#cc-body [data-edition="handouts"] .teach-paper>div:first-child{color:var(--sub);font-size:var(--tiny);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+#cc-body [data-edition="handouts"] .teach-paper>div>span::after{border-bottom-color:var(--sub)}
+#cc-body [data-edition="handouts"] .teach-paper strong{color:var(--ink);font-size:clamp(18px,4.4cqi,23px);overflow-wrap:anywhere}
+#cc-body [data-edition="handouts"] .teach-paper p{color:color-mix(in srgb,var(--ink) 88%,var(--sub));line-height:1.55;max-width:60ch;overflow-wrap:anywhere}
+#cc-body [data-edition="handouts"] .teach-paper>b{display:block;margin-top:var(--s3);padding:var(--s2) var(--s3);background:var(--soft);border-radius:var(--wh-small);color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+#cc-body [data-edition="handouts"] .teach-lines{height:72px;margin-top:var(--s2);background:repeating-linear-gradient(transparent 0 23px,var(--rule) 23px 24px)}
+#cc-body [data-edition="handouts"] .teach-actions{gap:var(--s3);padding-top:var(--s2)}
+#cc-body [data-edition="handouts"] .teach-actions .cc-outline{min-height:44px;border:1px solid var(--ink);border-radius:var(--wh-small);color:var(--ink);font-weight:650}
+#cc-body [data-edition="handouts"] .teach-actions .plain{min-height:44px;color:var(--deep);font-weight:650;text-underline-offset:3px}
+@container widget (max-width:260px){
+#cc-body [data-edition="handouts"] .teach-paper{padding:var(--s3)}
+#cc-body [data-edition="handouts"] .teach-lines{height:48px}
+}

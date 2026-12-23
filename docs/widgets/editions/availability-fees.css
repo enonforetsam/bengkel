@@ -1,0 +1,34 @@
+/* availability fees */
+
+/* Available slots: offered times as punched tabs on a calendar sheet */
+#cc-body [data-edition="availability"] .tut-offer {display:grid;gap:var(--s1);padding:var(--s2);border:1px solid var(--rule);border-radius:var(--wh-small);background:linear-gradient(180deg,var(--paper),var(--page))}
+#cc-body [data-edition="availability"] .tut-offer>small {padding:0 0 var(--s1);color:var(--sub);font-size:var(--tiny);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#cc-body [data-edition="availability"] .tut-option {gap:var(--s2);min-height:44px;padding:var(--s1) var(--s2);margin:0;border-top:0;border-radius:var(--wh-small);background:var(--deep);color:var(--paper);box-shadow:inset 0 2px 3px color-mix(in srgb,var(--ink) 55%,transparent),0 1px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
+#cc-body [data-edition="availability"] .tut-option b {font:650 var(--normal)/1.3 var(--display);font-variant-numeric:tabular-nums;color:inherit;letter-spacing:-.01em}
+#cc-body [data-edition="availability"] .tut-option .tut-num {display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--bt-on-accent);font-weight:700;font-size:var(--tiny)}
+#cc-body [data-edition="availability"] .tut-option:hover:not(:disabled),#cc-body [data-edition="availability"] .tut-option:focus-visible {background:color-mix(in srgb,var(--deep) 82%,var(--primary))}
+#cc-body [data-edition="availability"] .tut-option[aria-pressed=true] {background:var(--primary);color:var(--bt-on-accent)}
+#cc-body [data-edition="availability"] .tut-option[aria-pressed] span {color:inherit}
+#cc-body [data-edition="availability"] .tut-actions {padding-top:var(--s2);border-top:1px dashed var(--rule)}
+#cc-body [data-edition="availability"] .tut-empty {padding:var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);background:var(--soft)}
+#cc-body [data-edition="availability"] .tut-empty b {font-family:var(--display);color:var(--ink)}
+@container widget (max-width:240px) {
+  #cc-body [data-edition="availability"] .tut-option {flex-wrap:wrap;gap:var(--s1)}
+  #cc-body [data-edition="availability"] .tut-offer {padding:var(--s1)}
+}
+
+/* Session fees: a ruled invoice with a tabular total */
+#cc-body [data-edition="fees"] .tut-total {margin-bottom:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--rule);border-radius:var(--wh-small);background:linear-gradient(180deg,var(--paper),var(--soft));box-shadow:inset 0 -3px 0 var(--rule)}
+#cc-body [data-edition="fees"] .tut-total strong {margin:0 0 var(--s1);font-variant-numeric:tabular-nums;color:var(--ink)}
+#cc-body [data-edition="fees"] .tut-total small {color:var(--sub)}
+#cc-body [data-edition="fees"] .tut-entry {min-height:44px;padding:var(--s2) var(--s1);border-top:1px dotted var(--rule);gap:var(--s2)}
+#cc-body [data-edition="fees"] .tut-entry:hover:not(:disabled) {background:var(--soft)}
+#cc-body [data-edition="fees"] .tut-entry>b {flex:none;max-width:46%;font:650 var(--normal)/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--green);text-align:right}
+#cc-body [data-edition="fees"] .tut-entry>span small {color:var(--sub)}
+#cc-body [data-edition="fees"] .tut-empty {padding:var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);background:var(--soft)}
+#cc-body [data-edition="fees"] .tut-empty b {font-family:var(--display);color:var(--ink)}
+#cc-body [data-edition="fees"] .tut-action {color:var(--primary);font-weight:650}
+@container widget (max-width:240px) {
+  #cc-body [data-edition="fees"] .tut-total {padding:var(--s1) var(--s2)}
+  #cc-body [data-edition="fees"] .tut-entry>b {max-width:40%}
+}

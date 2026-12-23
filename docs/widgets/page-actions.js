@@ -1,17 +1,23 @@
   // Keep the page open while its sidebar entry or one of its neighbours changes.
   function refreshPageLinks(){
+    if(screen==='notes')return renderNotes();
+    if(screen==='page'&&isFolder(pageKey()))return folderView(pageKey());
     const anchor=work.querySelector(':scope > .pk-strip')||work.querySelector(':scope > .headline');
     if(!anchor)return;
-    work.querySelectorAll(':scope > :is(.pg-links,.pg-note,.pg-empty)').forEach(el=>el.remove());
+    work.querySelectorAll(':scope > :is(.pg-links,.nb-preview)').forEach(el=>el.remove());
     anchor.insertAdjacentHTML('afterend',pageLinks(pageKey()));
+    if(screen==='page')mountPageWriting();
   }
   let closeRailActions;
   function railActions(id,label){
+    if(id==='@notes')return '<span class="rail-tools rail-note"><button type="button" data-rail-note '+
+      'aria-label="New note" title="New note">'+icon('plus')+'</button></span>';
     if(!isChild(id)&&!modules.has(id)&&id!=='all')return '';
     const more=id==='all'?'':'<button type="button" data-rail-more="'+id+'" aria-haspopup="menu" aria-expanded="false" '+
       'aria-label="More actions for '+esc(label)+'" title="More actions">'+icon('more')+'</button>';
+    const add=isFolder(id)?'Add page':'Add subpage';
     return '<span class="rail-tools">'+more+'<button type="button" data-rail-add="'+id+
-      '" aria-label="Add subpage inside '+esc(label)+'" title="Add subpage">'+icon('plus')+'</button></span>';
+      '" aria-label="'+add+' inside '+esc(label)+'" title="'+add+'">'+icon('plus')+'</button></span>';
   }
 
   (()=>{
@@ -42,6 +48,9 @@
       const pages={...p.pages},icons={...p.pageIcons},copy=copies.get(id);
       for(const [key,next] of copies){
         pages[next]=structuredClone(p.pages[key]);
+        delete pages[next].capturedAt;
+        delete pages[next].dailyDate;
+        if(key===id&&!isFolder(key))pages[next].editedAt=Date.now();
         if(key!==id)pages[next].parent=copies.get(p.pages[key].parent);
         if(p.pageIcons[key])icons[next]=p.pageIcons[key];
       }
@@ -52,13 +61,15 @@
         if(!titles.has(name)){pages[copy].title=name;break;}
       }
       const at=order.indexOf(id)+1,railOrder=[...order.slice(0,at),...copies.values(),...order.slice(at)];
-      const config={...lifeConfig(),pages,pageIcons:icons,railOrder};
+      const boards=infinityBoard.duplicate(copies);
+      const config={...lifeConfig(),pages,pageIcons:icons,railOrder,boards};
       const desks={...lifeStore.desks,[p.key]:{title:p.title,starter:p.starter,config}};
+      const kind=isFolder(id)?'folder':'page';
       if(new Blob([JSON.stringify({...lifeStore,desks})]).size>lifeLimit-16384){
-        return announce('Not enough workspace storage to duplicate this page.');
+        return announce('Not enough workspace storage to duplicate this '+kind+'.');
       }
-      if(!storePages(pages,icons,railOrder))return announce(lifeProblem||'Could not duplicate this page.');
-      changed(copy,'Page duplicated');
+      if(!storePages(pages,icons,railOrder,p.pins,boards))return announce(lifeProblem||'Could not duplicate this '+kind+'.');
+      changed(copy,isFolder(id)?'Folder duplicated':'Page duplicated');
     }
 
     function showActions(trigger){
@@ -68,13 +79,15 @@
       if(wasOpen||draft)return;
       const row=trigger.closest('.pg-row'),popup=document.createElement('div');
       const item=(action,symbol,label)=>'<button type="button" role="menuitem" tabindex="-1" data-rail-action="'+action+'">'+icon(symbol)+label+'</button>';
-      const name=pageTitle(id);
+      const name=pageTitle(id),folder=isFolder(id);
       popup.className='rail-popup';
       popup.setAttribute('role','menu');
       popup.setAttribute('aria-label','Actions for '+name);
       popup.innerHTML='<strong>'+esc(name)+'</strong>'+
         (isChild(id)?item('rename','pencil','Rename')+item('duplicate','railCopy','Duplicate'):'')+
+        (folder?item('folder','folderPlus','New folder'):'')+
         item('icon','smile','Change icon')+item('move','arrow','Move to…')+
+        (isChild(id)?item('pin','pin',sidebarPins.label({page:id})):'')+
         (isChild(id)?item('delete','railDelete','Delete'):'');
       trigger.setAttribute('aria-expanded','true');
       root.append(popup);
@@ -97,9 +110,10 @@
         popup.style.top=Math.max(8,Math.min(y,innerHeight-height-8))+'px';
       }
       function rename(){
+        const kind=folder?'folder':'page';
         popup.setAttribute('role','dialog');
-        popup.setAttribute('aria-label','Rename page');
-        popup.innerHTML='<form><label for="rail-title">Rename page</label><div>'+
+        popup.setAttribute('aria-label','Rename '+kind);
+        popup.innerHTML='<form><label for="rail-title">Rename '+kind+'</label><div>'+
           '<input id="rail-title" data-rail-rename="'+id+'" maxlength="48" required autocomplete="off">'+
           '<button type="submit" class="cc-primary" aria-label="Save name">'+icon('tick')+'</button></div><small role="alert"></small></form>';
         const input=popup.querySelector('input');
@@ -117,13 +131,13 @@
             position();
             input.focus({preventScroll:true});
           };
-          if(!validCentreName(title))return error('Enter a page name.');
-          if(!storePages({...p.pages,[id]:{...p.pages[id],title}}))return error(lifeProblem||'Could not rename this page.');
-          if(pageKey()===id){
-            work.querySelector('h1 [data-page-edit] span').textContent=title;
+          if(!validCentreName(title))return error('Enter a '+kind+' name.');
+          if(!storePages({...p.pages,[id]:{...p.pages[id],title}}))return error(lifeProblem||'Could not rename this '+kind+'.');
+          if(!folder&&pageKey()===id){
+            setPageTitleField(work.querySelector('#pg-title'),title);
             work.querySelector('.pg-identity .pg-icon').setAttribute('aria-label','Change icon for '+title);
           }
-          changed(id,'Page renamed');
+          changed(id,folder?'Folder renamed':'Page renamed');
         };
       }
       popup.onclick=e=>{
@@ -132,8 +146,10 @@
         if(!action||owner!==p||draft)return;
         if(action==='rename')return rename();
         close(true);
+        if(action==='folder'&&folder)return newFolder(id);
         if(action==='icon')row.querySelector('[data-page-icon]').click();
         if(action==='move')row.querySelector('[data-rail-grip]').click();
+        if(action==='pin'&&isChild(id)){sidebarPins.toggle({page:id});focusMore(id);}
         if(action==='delete')removePage(id);
         if(action==='duplicate')duplicate(id);
       };
@@ -166,7 +182,7 @@
       const trigger=e.target.closest('[data-rail-add],[data-rail-more]');
       if(!trigger||draft)return;
       e.stopPropagation();
-      if(trigger.dataset.railAdd)editPage('',trigger.dataset.railAdd);
+      if(trigger.dataset.railAdd)createPage(trigger.dataset.railAdd);
       else showActions(trigger);
     });
   })();

@@ -1,0 +1,26 @@
+/* timetable lesson */
+#cc-body [data-edition="timetable"] .tut-period {padding-bottom:var(--s2);border-bottom:2px solid var(--rule);font-family:var(--display);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="timetable"] .tut-heading {font-family:var(--display);letter-spacing:.02em;text-transform:uppercase;font-size:var(--tiny);background:color-mix(in srgb,var(--soft) 70%,transparent);border-radius:var(--wh-small) var(--wh-small) 0 0}
+#cc-body [data-edition="timetable"] .tut-day time {border-radius:var(--wh-small);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="timetable"] .tut-block {background:color-mix(in srgb,var(--paper) 88%,var(--soft));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 70%,white),0 1px 2px color-mix(in srgb,var(--ink) 18%,transparent);border-radius:var(--wh-small);padding:var(--s1) var(--s2);min-width:0;overflow-wrap:anywhere}
+#cc-body [data-edition="timetable"] .tut-block b {font-family:var(--display);font-size:var(--small);line-height:1.3;color:var(--ink)}
+#cc-body [data-edition="timetable"] .tut-block+.tut-block {border-top:0}
+#cc-body [data-edition="timetable"] .tut-vacant {border:1px dashed var(--rule);border-radius:var(--wh-small);background:transparent}
+#cc-body [data-edition="timetable"] .tut-vacant:focus-visible {outline:2px solid var(--primary);outline-offset:1px}
+#cc-body [data-edition="timetable"] .tut-hint {color:var(--sub);font-size:var(--tiny);line-height:1.45}
+@container widget (max-width:240px) {
+  #cc-body [data-edition="timetable"] .tut-block {padding:var(--s1)}
+  #cc-body [data-edition="timetable"] .tut-block b {font-size:var(--tiny)}
+}
+#cc-body [data-edition="lesson"] .tut-plan {padding:var(--s3);background:color-mix(in srgb,var(--paper) 90%,var(--soft));border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 60%,white),0 1px 3px color-mix(in srgb,var(--ink) 14%,transparent)}
+#cc-body [data-edition="lesson"] .tut-when {font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:.04em;text-transform:uppercase;color:var(--primary)}
+#cc-body [data-edition="lesson"] .tut-plan strong {font-family:var(--display);font-size:var(--big);line-height:1.2;color:var(--ink);padding-bottom:var(--s2)}
+#cc-body [data-edition="lesson"] .tut-step {border-top:1px dashed var(--rule);color:var(--ink);font-size:var(--small);overflow-wrap:anywhere}
+#cc-body [data-edition="lesson"] .tut-num {min-width:2ch;font-family:var(--display);font-variant-numeric:tabular-nums;color:var(--sub)}
+#cc-body [data-edition="lesson"] .tut-note {font-size:var(--small);line-height:1.5;color:var(--sub);border-top:1px dashed var(--rule);padding-top:var(--s2)}
+#cc-body [data-edition="lesson"] .tut-actions {margin-top:var(--s2);gap:0 var(--s4)}
+#cc-body [data-edition="lesson"] .tut-action {color:var(--primary);min-height:44px;font-weight:650}
+#cc-body [data-edition="lesson"] .tut-action:focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+#cc-body [data-edition="lesson"] .tut-empty {padding:var(--s3);border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--paper) 92%,var(--soft))}
+#cc-body [data-edition="lesson"] .tut-empty b {font-family:var(--display);font-size:var(--normal);color:var(--ink)}
+#cc-body [data-edition="lesson"] .tut-empty p {color:var(--sub);font-size:var(--small)}

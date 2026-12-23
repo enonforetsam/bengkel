@@ -1,0 +1,54 @@
+/* The writing line shares the reader's baseline. Keep links and task controls
+   available above it, including on pages with child pages and widgets. */
+#cc-body .pg-document{padding:var(--pad) var(--pad) 0;min-width:0}
+#cc-body .pg-writing{min-width:0;cursor:text;min-height:120px}
+#cc-body .pg-writing .pg-note{border:0;background:transparent;margin:0;min-width:0;white-space:normal;padding:0;line-height:1.75;cursor:text}
+.pg-writing .pg-note>:last-child{margin-bottom:0}
+#cc-body .nb-reader .pg-writing{min-height:56px}
+.nb-reader .pg-status{display:block}
+.nb-reader .pg-status+.nb-actions{margin-top:6px}
+#cc-body .pg-writing .pg-note :is(button,a,input){cursor:pointer}
+#cc-body .pg-note .cm-editor{outline:none;margin:0;min-width:0}
+#cc-body .pg-note .cm-scroller{font:inherit;overflow:visible;min-width:0}
+#bk-centre #cc-body #pg-input{
+  font:inherit;font-size:16px;line-height:1.75;letter-spacing:normal;min-height:68px;
+  background:none;color:var(--ink);outline:none;caret-color:var(--primary);
+  padding:0;min-width:0;tab-size:4
+}
+#cc-body #pg-input .cm-placeholder{color:var(--sub);opacity:1}
+#pg-input .cm-line{padding:0;overflow-wrap:anywhere}
+#pg-input .cm-line[role=heading]{
+  font:700 1em/1.35 var(--display);letter-spacing:-.028em;
+  padding-block:.65em .26em
+}
+#pg-input .cm-line[role=heading]:first-child{padding-top:0}
+/* Matching capture: the first plain line reads as the page title in both views. */
+.pg-writing.pg-dup #pg-input .cm-line:first-child:not([role=heading]){
+  font:700 clamp(24px,3cqw,32px)/1.25 var(--display);letter-spacing:-.028em;padding-bottom:.5em
+}
+#pg-input .cm-line.pg-h1{font-size:1.7em}
+#pg-input .cm-line.pg-h2{font-size:1.38em}
+#pg-input .cm-line.pg-h3{font-size:1.16em}
+#pg-input .pg-quote{background:var(--page);font-style:italic;padding:4px 12px}
+#pg-input .pg-fence,#pg-input .pg-code{background:var(--page);padding-inline:12px}
+#pg-input .pg-fence{font-size:8px;line-height:1}
+#pg-input .pg-code code{font:500 .91em/1.6 ui-monospace,monospace;padding:0}
+#pg-input .pg-divider{height:1.75em;background:linear-gradient(var(--steel),var(--steel)) center / 100% 1px no-repeat}
+#pg-input .pg-list,#pg-input .pg-task{padding-left:1.8em;text-indent:-1.8em;margin:0}
+#pg-input .pg-marker{display:inline-block;text-indent:0;text-align:center;width:1.8em;color:var(--sub)}
+#cc-body #pg-input .pg-task>input[type=checkbox]{margin:0 .55em 0 0;font-size:inherit;vertical-align:-.16em}
+#pg-input .pg-task:has(:checked){text-decoration:line-through;color:var(--sub)}
+@media(pointer:coarse){
+  #pg-input .pg-task{padding-left:2em;text-indent:-2em;line-height:2.2}
+  #cc-body #pg-input .pg-task>input[type=checkbox]{margin-right:.5em;vertical-align:-.32em}
+}
+#cc-body .pg-document:has(#pg-input:focus-visible){border-color:var(--primary)}
+#cc-body .pg-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;
+  padding:6px 0;border-top:var(--edge);margin-top:6px
+}
+#cc-body .pg-bar button{color:var(--deep);padding:0 8px;margin-left:-8px;font-size:var(--small);min-height:44px}
+#cc-body .pg-bar button:hover{background:var(--soft)}
+.pg-status{color:var(--sub);font-size:var(--tiny);font-weight:500;margin-left:auto;text-align:right}
+#life-warning:not([hidden]) ~ #sheet .pg-status{color:var(--sienna)}
+@media(forced-colors:active){#cc-body .pg-document:focus-within{outline:2px solid Highlight}}

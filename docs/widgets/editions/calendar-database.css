@@ -1,0 +1,94 @@
+/* calendar database */
+
+/* ---------- Calendar: a paper desk pad ---------- */
+#cc-body [data-edition="calendar"] .cmn-cal-mast strong{
+  font-family:var(--display);font-weight:700;letter-spacing:-.05em;color:var(--ink);text-wrap:balance
+}
+#cc-body [data-edition="calendar"] .cmn-cal-views button[aria-pressed="true"]{color:var(--ink)}
+#cc-body [data-edition="calendar"] .cmn-cal-days .cmn-cal-number{
+  border-radius:var(--wh-small);font-variant-numeric:tabular-nums
+}
+#cc-body [data-edition="calendar"] .cmn-cal-days button[aria-pressed="true"] .cmn-cal-number{
+  background:linear-gradient(var(--primary),color-mix(in srgb,var(--primary) 82%,var(--ink)));
+  box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 30%,transparent),inset 0 1px 0 color-mix(in srgb,var(--bt-on-accent) 30%,transparent)
+}
+#cc-body [data-edition="calendar"] .cmn-cal-days button[aria-current="date"]:not([aria-pressed="true"]) .cmn-cal-number{
+  background:color-mix(in srgb,var(--primary) 10%,var(--paper))
+}
+#cc-body [data-edition="calendar"] .cmn-cal-agenda{
+  position:relative;padding-top:var(--s4);border-top:2px dashed var(--rule)
+}
+#cc-body [data-edition="calendar"] .cmn-cal-leaf{
+  height:50px;border-radius:var(--wh-small);color:var(--ink);
+  background:linear-gradient(var(--paper),color-mix(in srgb,var(--page) 80%,var(--paper)));
+  box-shadow:inset 0 0 0 1px var(--rule),0 1px 0 var(--paper),0 3px 0 var(--rule),0 4px 6px color-mix(in srgb,var(--ink) 14%,transparent)
+}
+#cc-body [data-edition="calendar"] .cmn-cal-head b{color:var(--ink);letter-spacing:-.03em}
+#cc-body [data-edition="calendar"] .cmn-cal-head small{color:var(--sub);font-weight:500}
+#cc-body [data-edition="calendar"] .cmn-cal-row{
+  min-height:44px;border-radius:var(--wh-small);border-bottom:1px solid var(--rule);align-items:center
+}
+#cc-body [data-edition="calendar"] .cmn-cal-row:hover{background:color-mix(in srgb,var(--primary) 7%,var(--paper))}
+#cc-body [data-edition="calendar"] .cmn-cal-row small{color:var(--sub);font-size:var(--tiny)}
+#cc-body [data-edition="calendar"] .cmn-cal-rest button{min-height:44px;border-bottom:1px solid var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="calendar"] .cmn-cal-rest time{font-variant-numeric:tabular-nums;color:var(--sub)}
+#cc-body [data-edition="calendar"] .cmn-cal-add{
+  border-radius:var(--wh-small);box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 28%,transparent)
+}
+@container calendar (max-width:260px){
+  #cc-body [data-edition="calendar"] .cmn-cal-leaf{height:46px}
+  #cc-body [data-edition="calendar"] .cmn-cal-rest time{min-width:0}
+  #cc-body [data-edition="calendar"] .cmn-cal-head b{font-size:var(--normal)}
+}
+
+/* ---------- Database: a tidy ledger ---------- */
+#cc-body [data-edition="database"] .db-name{font-family:var(--display);color:var(--ink);letter-spacing:-.04em}
+#cc-body [data-edition="database"] .db-tabs{gap:var(--s2);box-shadow:inset 0 -1px 0 var(--rule);border-bottom:0}
+#cc-body [data-edition="database"] .db-tabs button[aria-pressed="true"]{
+  color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--primary)
+}
+#cc-body [data-edition="database"] .db-tools input{
+  background:color-mix(in srgb,var(--page) 70%,var(--paper));
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 14%,transparent);border-radius:var(--wh-small)
+}
+#cc-body [data-edition="database"] .db-tools button.db-on{
+  background:color-mix(in srgb,var(--primary) 12%,var(--paper));color:var(--ink);border-radius:var(--wh-small)
+}
+#cc-body [data-edition="database"] .dbv-scroll{
+  border:1px solid var(--rule);border-radius:var(--lg);
+  background:var(--paper);box-shadow:0 1px 0 var(--rule)
+}
+#cc-body [data-edition="database"] .dbv-scroll th{
+  background:color-mix(in srgb,var(--page) 75%,var(--paper));box-shadow:inset 0 -2px 0 var(--rule);
+  font-size:var(--tiny);letter-spacing:.04em;text-transform:uppercase
+}
+#cc-body [data-edition="database"] .dbv-scroll tbody tr:nth-child(even):not(:hover,:focus-within) td{background:color-mix(in srgb,var(--page) 40%,var(--paper))}
+#cc-body [data-edition="database"] .dbv-cell{color:var(--ink);font-family:var(--body)}
+#cc-body [data-edition="database"] .dbv-list>.dbv-line+.dbv-line{border-top:1px solid var(--rule)}
+#cc-body [data-edition="database"] .dbv-card{
+  border:1px solid var(--rule);border-radius:var(--lg);box-shadow:0 2px 0 var(--rule)
+}
+#cc-body [data-edition="database"] .dbv-lane{background:color-mix(in srgb,var(--page) 70%,var(--paper))}
+#cc-body [data-edition="database"] .db-start{
+  padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--lg);
+  background:color-mix(in srgb,var(--page) 55%,var(--paper))
+}
+#cc-body [data-edition="database"] .db-start b{color:var(--ink);font-family:var(--display);letter-spacing:-.03em}
+#cc-body [data-edition="database"] .db-link{
+  min-height:44px;border-bottom:1px solid var(--rule);border-radius:var(--wh-small)
+}
+#cc-body [data-edition="database"] .db-link:hover{background:color-mix(in srgb,var(--green) 8%,var(--paper))}
+#cc-body [data-edition="database"] .db-first,
+#cc-body [data-edition="database"] .db-hint,
+#cc-body [data-edition="database"] .db-pending{
+  margin-block:var(--s3);padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--lg);
+  color:var(--sub);background:color-mix(in srgb,var(--page) 45%,var(--paper))
+}
+#cc-body [data-edition="database"] .db-bottom{
+  box-shadow:inset 0 1px 0 var(--rule);padding-top:var(--s2);font-variant-numeric:tabular-nums
+}
+#cc-body [data-edition="database"] .db-bottom small{color:var(--sub)}
+@container db (max-width:260px){
+  #cc-body [data-edition="database"] .dbv-scroll th{letter-spacing:0}
+  #cc-body [data-edition="database"] .db-start{padding:var(--s3)}
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Tear-off desk calendar, 3/4 view, light from above left -->
+<defs>
+<radialGradient id="calendar-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a2420" stop-opacity=".42"/><stop offset=".6" stop-color="#2a2420" stop-opacity=".14"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient>
+<linearGradient id="calendar-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefa"/><stop offset=".6" stop-color="#f6f1e7"/><stop offset="1" stop-color="#e6dfd1"/></linearGradient>
+<linearGradient id="calendar-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4cdc0"/><stop offset="1" stop-color="#8f897e"/></linearGradient>
+<linearGradient id="calendar-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset="1" stop-color="#232528"/></linearGradient>
+<linearGradient id="calendar-silver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9297"/><stop offset=".35" stop-color="#fafbfc"/><stop offset=".7" stop-color="#b7bbbf"/><stop offset="1" stop-color="#6f7479"/></linearGradient>
+<linearGradient id="calendar-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3e43"/><stop offset="1" stop-color="#1c1e21"/></linearGradient>
+<linearGradient id="calendar-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="124" cy="186" rx="90" ry="8" fill="url(#calendar-shadow)"/>
+<!-- thickness: right edge of the pad with page edges -->
+<path d="M196 38 210 31 217 163 202 172Z" fill="url(#calendar-side)"/>
+<path d="M199 60 212 54M199.6 80 213 74M200 100 214 94M200.6 120 214.4 114M201 140 215.4 134" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>
+<path d="M196 38 210 31" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
+<path d="M42 178 202 172 217 163 205 166 44 172Z" fill="#8a8479" opacity=".55"/>
+<!-- face -->
+<path d="M36 44 196 38 202 172 42 178Z" fill="url(#calendar-paper)"/>
+<g transform="matrix(1 -.0375 .0448 1 36 44)">
+<rect width="160" height="31" fill="url(#calendar-head)"/>
+<path d="M0 31H160" stroke="#fff" stroke-opacity=".25"/>
+<text x="12" y="25" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="var(--object-accent,#f04423)">DEC</text>
+<text x="148" y="25" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#efe9dd">THU</text>
+<text x="80" y="108" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#fff" opacity=".9" transform="translate(0 1.5)">24</text>
+<text x="80" y="108" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="url(#calendar-ink)">24</text>
+<path d="M8 119H152" stroke="#8c867a" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+<rect x="116" y="123" width="34" height="11" rx="2" fill="var(--object-accent,#f04423)"/>
+<circle cx="123" cy="128.5" r="2.2" fill="#fffaf0" opacity=".85"/>
+<path d="M10 128H100" stroke="#cfc8ba" stroke-width="1.2"/>
+<!-- wire loops -->
+<g fill="none">
+<g id="calendar-loops">
+<rect x="10.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="32.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="54.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="76.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="98.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="120.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+<rect x="142.5" y="-14" width="7" height="26" rx="3.5" stroke="#1e2023" stroke-opacity=".35" stroke-width="3.6"/>
+</g>
+<g stroke="url(#calendar-silver)" stroke-width="2.6">
+<rect x="10.5" y="-15" width="7" height="26" rx="3.5"/><rect x="32.5" y="-15" width="7" height="26" rx="3.5"/><rect x="54.5" y="-15" width="7" height="26" rx="3.5"/><rect x="76.5" y="-15" width="7" height="26" rx="3.5"/><rect x="98.5" y="-15" width="7" height="26" rx="3.5"/><rect x="120.5" y="-15" width="7" height="26" rx="3.5"/><rect x="142.5" y="-15" width="7" height="26" rx="3.5"/>
+</g>
+</g>
+</g>
+<path d="M36 44 196 38 202 172 42 178Z" fill="url(#calendar-sheen)" opacity=".5"/>
+<path d="M36 44 196 38" stroke="#fff" stroke-width="1.2"/>
+<path d="M36 44 42 178" stroke="#fff" stroke-opacity=".7"/>
+<path d="M42 178 202 172" stroke="#8c8579" stroke-width="1"/>
+</svg>

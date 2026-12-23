@@ -1,0 +1,31 @@
+/* funnel research */
+/* Campaign results: a ledger of stage counts with machined meter troughs */
+#cc-body [data-edition="funnel"] .cmx-label{color:var(--sub);font-size:var(--tiny);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#cc-body [data-edition="funnel"] .cmx-chart{margin-block:var(--s2);padding:var(--s2) var(--s3);background:color-mix(in srgb,var(--paper) 82%,var(--page));border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 90%,transparent),0 1px 0 var(--rule)}
+#cc-body [data-edition="funnel"] .cmx-track{min-height:34px;gap:var(--s2);color:var(--ink);font-weight:600;border-bottom:1px dotted var(--rule)}
+#cc-body [data-edition="funnel"] .cmx-track b{color:var(--ink);font-weight:700;letter-spacing:-.02em}
+#cc-body [data-edition="funnel"] .cmx-meter{height:10px;background:color-mix(in srgb,var(--ink) 9%,var(--paper));border-radius:var(--wh-small);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 28%,transparent),0 1px 0 color-mix(in srgb,var(--paper) 90%,transparent)}
+#cc-body [data-edition="funnel"] .cmx-meter i{border-radius:inherit;background:linear-gradient(color-mix(in srgb,var(--paper) 35%,var(--green)),var(--green));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 55%,transparent)}
+#cc-body [data-edition="funnel"] .cmx-col0 i{background:linear-gradient(color-mix(in srgb,var(--paper) 35%,var(--primary)),var(--primary))}
+#cc-body [data-edition="funnel"] .cmx-line{border-top:1px dotted var(--rule);min-height:44px;color:var(--ink)}
+#cc-body [data-edition="funnel"] .cmx-start{padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--soft) 45%,var(--paper))}
+#cc-body [data-edition="funnel"] .cmx-start p{color:var(--sub);max-width:46ch;text-wrap:balance}
+#cc-body [data-edition="funnel"] .cmx-finding b{color:var(--green);font-variant-numeric:tabular-nums}
+@container widget (max-width:260px){
+  #cc-body [data-edition="funnel"] .cmx-chart{padding-inline:var(--s2)}
+  #cc-body [data-edition="funnel"] .cmx-track{grid-template-columns:minmax(0,7ch) minmax(0,1fr) auto}
+}
+
+/* Market research: a field notebook list with ruled lines and a stamped tally */
+#cc-body [data-edition="research"] .wc-status{padding:var(--s2) 0;margin-bottom:var(--s1);border-bottom:2px solid var(--ink);color:var(--sub);font:700 var(--tiny)/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+#cc-body [data-edition="research"] .wh-records button:not(.wh-add):not(.plain){min-height:44px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+#cc-body [data-edition="research"] .wh-records button:not(.wh-add):not(.plain):hover:enabled{background:color-mix(in srgb,var(--soft) 65%,var(--paper));color:var(--deep)}
+#cc-body [data-edition="research"] .wc-first{padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--wh-small);background:repeating-linear-gradient(transparent 0 23px,color-mix(in srgb,var(--rule) 55%,transparent) 23px 24px),color-mix(in srgb,var(--paper) 88%,var(--soft))}
+#cc-body [data-edition="research"] .wc-first b{color:var(--ink);font:650 var(--big)/1.2 var(--display);letter-spacing:-.025em}
+#cc-body [data-edition="research"] .wh-empty{color:var(--sub);font-size:var(--small);line-height:1.5;text-wrap:balance}
+#cc-body [data-edition="research"] .wh-foot{gap:var(--s2);margin-top:var(--s2);padding-top:var(--s2);border-top:1px dotted var(--rule)}
+#cc-body [data-edition="research"] .wh-add{min-height:44px;font-weight:650;color:var(--deep)}
+@container widget (max-width:240px){
+  #cc-body [data-edition="research"] .wc-first{padding:var(--s3) var(--s2)}
+  #cc-body [data-edition="research"] .wc-status{letter-spacing:.03em}
+}

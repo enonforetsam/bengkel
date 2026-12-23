@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Monolithic weekly timetable slate with tactile schedule blocks -->
+<defs>
+<linearGradient id="timetable-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#32353a"/><stop offset="1" stop-color="#222427"/></linearGradient>
+<linearGradient id="timetable-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eaec"/><stop offset="1" stop-color="#a9acb1"/></linearGradient>
+<linearGradient id="timetable-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9096"/><stop offset="1" stop-color="#5b5e63"/></linearGradient>
+<linearGradient id="timetable-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient>
+<linearGradient id="timetable-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4f5"/><stop offset="1" stop-color="#9ea1a7"/></linearGradient>
+<linearGradient id="timetable-acc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="var(--object-accent,#f04423)" stop-opacity=".78"/></linearGradient>
+<radialGradient id="timetable-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a3228" stop-opacity=".42"/><stop offset="1" stop-color="#3a3228" stop-opacity="0"/></radialGradient>
+<linearGradient id="timetable-gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="132" cy="181" rx="100" ry="10" fill="url(#timetable-shadow)"/>
+<!-- slate body: thickness -->
+<path d="M30 40 L40 28 H228 L218 40 Z" fill="url(#timetable-top)"/>
+<path d="M218 40 L228 28 V152 L218 166 Z" fill="url(#timetable-side)"/>
+<path d="M30 40 H218 V166 H30 Z" fill="url(#timetable-face)"/>
+<path d="M30 40 H218 V166 H30 Z" fill="url(#timetable-gloss)"/>
+<path d="M30.5 40.5 H217.5 V165.5 H30.5 Z" fill="none" stroke="#fff" stroke-opacity=".28"/>
+<path d="M30 40 L40 28 H228" fill="none" stroke="#fff" stroke-opacity=".8"/>
+<!-- column rules and day heads -->
+<g stroke="#fff" stroke-opacity=".14">
+<path d="M64 48 V158"/><path d="M96 48 V158"/><path d="M128 48 V158"/><path d="M160 48 V158"/><path d="M192 48 V158"/>
+<path d="M38 72 H210"/><path d="M38 96 H210"/><path d="M38 120 H210"/><path d="M38 144 H210"/>
+</g>
+<g fill="#d8d4cb" opacity=".75">
+<rect x="43" y="54" width="14" height="3" rx="1.5"/><rect x="73" y="54" width="14" height="3" rx="1.5"/><rect x="105" y="54" width="14" height="3" rx="1.5"/><rect x="137" y="54" width="14" height="3" rx="1.5"/><rect x="169" y="54" width="14" height="3" rx="1.5"/><rect x="198" y="54" width="9" height="3" rx="1.5"/>
+</g>
+<!-- schedule blocks -->
+<rect x="68" y="76" width="24" height="16" rx="3" fill="url(#timetable-warm)"/>
+<rect x="68" y="100" width="24" height="36" rx="3" fill="url(#timetable-silver)"/>
+<rect x="100" y="76" width="24" height="40" rx="3" fill="url(#timetable-warm)"/>
+<rect x="132" y="100" width="24" height="16" rx="3" fill="url(#timetable-silver)"/>
+<rect x="132" y="124" width="24" height="26" rx="3" fill="url(#timetable-warm)"/>
+<rect x="164" y="76" width="24" height="28" rx="3" fill="url(#timetable-silver)"/>
+<rect x="164" y="112" width="24" height="16" rx="3" fill="url(#timetable-warm)"/>
+<rect x="196" y="100" width="13" height="40" rx="3" fill="url(#timetable-warm)"/>
+<!-- the one next block -->
+<rect x="100" y="124" width="24" height="26" rx="3" fill="url(#timetable-acc)"/>
+<path d="M102 125 H122" stroke="#fff" stroke-opacity=".6"/>
+<g fill="#2b2d31" opacity=".6">
+<rect x="72" y="80" width="12" height="2" rx="1"/><rect x="72" y="105" width="14" height="2" rx="1"/><rect x="104" y="81" width="14" height="2" rx="1"/><rect x="136" y="105" width="12" height="2" rx="1"/><rect x="136" y="129" width="14" height="2" rx="1"/><rect x="168" y="81" width="12" height="2" rx="1"/><rect x="168" y="117" width="12" height="2" rx="1"/>
+</g>
+<g fill="#fff" opacity=".9"><rect x="104" y="129" width="12" height="2" rx="1"/><rect x="104" y="134" width="8" height="2" rx="1"/></g>
+<!-- time ticks -->
+<g fill="#d8d4cb" opacity=".6"><rect x="40" y="82" width="12" height="2" rx="1"/><rect x="40" y="106" width="12" height="2" rx="1"/><rect x="40" y="130" width="12" height="2" rx="1"/></g>
+<!-- screws and hanging slot -->
+<circle cx="38" cy="48" r="2.6" fill="url(#timetable-silver)"/><circle cx="210" cy="48" r="2.6" fill="url(#timetable-silver)"/>
+<path d="M36.5 48 H39.5" stroke="#555" stroke-width=".8"/><path d="M208.5 48 H211.5" stroke="#555" stroke-width=".8"/>
+<!-- chalk ledge -->
+<path d="M34 166 H222 L216 174 H28 Z" fill="url(#timetable-top)"/>
+<path d="M28 174 H216 V177 H28 Z" fill="#6c6f75"/>
+<rect x="150" y="167" width="24" height="4" rx="2" fill="#f7f1e4"/>
+</svg>

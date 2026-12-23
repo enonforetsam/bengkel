@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Smoked glass tile with an inset 3-D bar chart -->
+<defs>
+<radialGradient id="insights-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2b2723" stop-opacity=".5"/><stop offset=".6" stop-color="#2b2723" stop-opacity=".16"/><stop offset="1" stop-color="#2b2723" stop-opacity="0"/></radialGradient>
+<linearGradient id="insights-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5e64"/><stop offset=".55" stop-color="#2f3237"/><stop offset="1" stop-color="#1c1e22"/></linearGradient>
+<linearGradient id="insights-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d7177"/><stop offset=".5" stop-color="#2a2d31"/><stop offset="1" stop-color="#17181b"/></linearGradient>
+<linearGradient id="insights-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#222427"/><stop offset="1" stop-color="#0f1012"/></linearGradient>
+<linearGradient id="insights-well" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0d0f"/><stop offset="1" stop-color="#25282c"/></linearGradient>
+<linearGradient id="insights-glare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="insights-silver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#a9a7a3"/></linearGradient>
+<linearGradient id="insights-silverside" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b8a87"/><stop offset="1" stop-color="#d3d0cb"/></linearGradient>
+<linearGradient id="insights-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="var(--object-accent,#f04423)" stop-opacity=".72"/></linearGradient>
+</defs>
+<ellipse cx="132" cy="160" rx="112" ry="15" fill="url(#insights-shadow)"/>
+<!-- slab thickness -->
+<path d="M22 84 98 134 98 150 22 100Z" fill="url(#insights-left)"/>
+<path d="M98 134 234 84 234 100 98 150Z" fill="url(#insights-right)"/>
+<path d="M22 84 22 100 98 150" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/>
+<path d="M98 134 98 150" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
+<!-- top glass -->
+<path d="M22 84 158 44 234 84 98 134Z" fill="url(#insights-top)"/>
+<path d="M22 84 158 44 234 84 98 134Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+<!-- recessed chart well -->
+<path d="M45 92 162 57 206 86 90 121Z" fill="url(#insights-well)" stroke="#000" stroke-opacity=".5" stroke-width=".8"/>
+<path d="M90 121 206 86" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
+<g stroke="#fff" stroke-opacity=".12" stroke-width=".6"><path d="M58 101 175 66M70 109 188 74"/></g>
+<!-- bars, far to near -->
+<g stroke-linejoin="round">
+<path d="M171 47 184 43 174 36 160 40Z" fill="#ff8a6c"/><path d="M171 81 184 77 184 43 171 47Z" fill="#b92a10"/><path d="M160 74 171 81 171 47 160 40Z" fill="url(#insights-red)"/>
+<path d="M149 61 162 57 152 50 138 54Z" fill="url(#insights-silver)"/><path d="M149 87 162 83 162 57 149 61Z" fill="url(#insights-silverside)"/><path d="M138 80 149 87 149 61 138 54Z" fill="url(#insights-silver)"/>
+<path d="M128 78 141 74 131 67 117 71Z" fill="url(#insights-silver)"/><path d="M128 94 141 90 141 74 128 78Z" fill="url(#insights-silverside)"/><path d="M117 87 128 94 128 78 117 71Z" fill="url(#insights-silver)"/>
+<path d="M106 80 119 76 109 69 95 73Z" fill="url(#insights-silver)"/><path d="M106 100 119 96 119 76 106 80Z" fill="url(#insights-silverside)"/><path d="M95 93 106 100 106 80 95 73Z" fill="url(#insights-silver)"/>
+<path d="M84 94 97 90 87 83 73 87Z" fill="url(#insights-silver)"/><path d="M84 106 97 102 97 90 84 94Z" fill="url(#insights-silverside)"/><path d="M73 99 84 106 84 94 73 87Z" fill="url(#insights-silver)"/>
+</g>
+<!-- reflection, edge light and screws -->
+<path d="M22 84 158 44 190 61 54 112Z" fill="url(#insights-glare)" opacity=".7"/>
+<path d="M22 100 98 150" stroke="#000" stroke-opacity=".4" stroke-width=".6"/>
+<g fill="#b8b6b2" stroke="#000" stroke-opacity=".5" stroke-width=".4"><circle cx="38" cy="85" r="1.8"/><circle cx="158" cy="50" r="1.5"/><circle cx="218" cy="85" r="1.8"/><circle cx="98" cy="127" r="1.8"/></g>
+</svg>

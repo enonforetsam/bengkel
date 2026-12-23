@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Upright index book with silver fastener and side tabs -->
+<defs>
+<radialGradient id="tasks-inbox-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a342c" stop-opacity=".4"/><stop offset=".6" stop-color="#3a342c" stop-opacity="0.12"/><stop offset="1" stop-color="#3a342c" stop-opacity="0"/></radialGradient>
+<linearGradient id="tasks-inbox-cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5a5c"/><stop offset=".5" stop-color="#3a3a3d"/><stop offset="1" stop-color="#262628"/></linearGradient>
+<linearGradient id="tasks-inbox-spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18181a"/><stop offset=".6" stop-color="#2c2c2f"/><stop offset="1" stop-color="#4a4a4d"/></linearGradient>
+<linearGradient id="tasks-inbox-pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#d8d0bd"/></linearGradient>
+<linearGradient id="tasks-inbox-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#b9bcbf"/><stop offset=".7" stop-color="#e6e8e9"/><stop offset="1" stop-color="#85898c"/></linearGradient>
+<linearGradient id="tasks-inbox-label" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e5ddcb"/></linearGradient>
+<linearGradient id="tasks-inbox-gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="128" cy="186" rx="86" ry="8" fill="url(#tasks-inbox-shadow)"/>
+<!-- page block visible below cover and at right -->
+<path d="M86 178 L184 170 L184 176 L86 185 Z" fill="url(#tasks-inbox-pages)"/>
+<path d="M86 181 L184 173" stroke="#bfb7a3" stroke-width=".7"/>
+<!-- tabs -->
+<g stroke="#00000022" stroke-width=".6">
+<path d="M184 48 L199 47 L199 66 L184 67 Z" fill="var(--object-accent,#f04423)"/>
+<path d="M184 74 L198 73 L198 92 L184 93 Z" fill="#cfc8b8"/>
+<path d="M184 100 L197 99 L197 118 L184 119 Z" fill="#a9acae"/>
+<path d="M184 126 L196 125 L196 144 L184 145 Z" fill="#e8e1d1"/>
+</g>
+<path d="M185 49 L198 48" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+<!-- spine -->
+<path d="M56 42 L84 34 L84 180 L56 168 Z" fill="url(#tasks-inbox-spine)"/>
+<path d="M57 44 L83 36" stroke="#8a8a8e" stroke-width=".8" opacity=".7"/>
+<path d="M60 70 L82 66 M60 142 L82 144" stroke="#000" stroke-opacity=".35" stroke-width="1.2"/>
+<!-- front cover -->
+<path d="M84 34 L184 26 L184 172 L84 180 Z" fill="url(#tasks-inbox-cover)" stroke="#161618" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M84 34 L184 26 L184 172 L84 180 Z" fill="url(#tasks-inbox-gloss)"/>
+<path d="M85 35 L183 27" stroke="#9a9a9e" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M92 40 L92 174" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
+<path d="M93 40 L93 174" stroke="#fff" stroke-opacity=".1" stroke-width="1"/>
+<!-- label card -->
+<path d="M104 52 L166 47 L166 98 L104 103 Z" fill="url(#tasks-inbox-label)" stroke="#bdb5a1" stroke-width=".7"/>
+<path d="M112 62 L150 59" stroke="#2f2e2c" stroke-width="2.6" stroke-linecap="round"/>
+<g stroke="#b3bcc8" stroke-width=".9" stroke-linecap="round"><path d="M112 74 L158 70.5"/><path d="M112 83 L158 79.5"/><path d="M112 92 L142 89.7"/></g>
+<!-- silver strap fastener -->
+<path d="M134 120 L184 116 L184 138 L134 142 Z" fill="url(#tasks-inbox-silver)" stroke="#6f7376" stroke-width=".6"/>
+<path d="M135 122 L183 118" stroke="#fff" stroke-width="1" opacity=".8"/>
+<ellipse cx="152" cy="131" rx="7.5" ry="7.8" fill="#000" opacity=".25" transform="translate(1 1.5)"/>
+<ellipse cx="152" cy="131" rx="7.5" ry="7.8" fill="url(#tasks-inbox-silver)" stroke="#6f7376" stroke-width=".6"/>
+<ellipse cx="152" cy="130.5" rx="3.6" ry="3.8" fill="#8d9194"/>
+<ellipse cx="151" cy="129.4" rx="1.6" ry="1.4" fill="#fff" opacity=".8"/>
+<circle cx="174" cy="129" r="1.6" fill="#6f7376"/>
+</svg>

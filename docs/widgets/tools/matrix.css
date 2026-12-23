@@ -1,0 +1,54 @@
+/* Bengkel matrix: four tinted squares, each with its own flat motif. */
+.matrix-root{display:grid;gap:var(--s3);min-width:0}
+.matrix-q0{--mx:var(--primary)}.matrix-q1{--mx:var(--green)}.matrix-q2{--mx:var(--sienna)}.matrix-q3{--mx:var(--sub)}
+.matrix-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(122px,.55fr) auto;gap:var(--s2);align-items:end;min-width:0}
+.matrix-form .common-field{min-width:0}
+.matrix-axes{display:grid;grid-template-columns:1fr 1fr;font:600 var(--tiny)/1.2 var(--display);color:var(--sub);text-transform:uppercase;letter-spacing:.06em;padding:0 var(--s2)}
+.matrix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);min-width:0}
+.matrix-quad{display:grid;align-content:start;gap:var(--s2);min-width:0;padding:var(--s3);border-radius:16px;
+  background:color-mix(in srgb,var(--mx) 13%,var(--paper));border-top:4px solid var(--mx)}
+.matrix-head{display:flex;align-items:center;gap:var(--s2);min-width:0}
+.matrix-head h4{margin:0;flex:1;min-width:0;font:700 var(--medium)/1.1 var(--display);color:var(--ink)}
+.matrix-motif{width:22px;height:22px;flex:none;fill:var(--mx);stroke:none}
+.matrix-motif .matrix-cut{fill:none;stroke:var(--paper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.matrix-count{min-width:24px;padding:2px 6px;border-radius:999px;text-align:center;font:700 var(--tiny)/1.3 var(--display);background:var(--mx);color:var(--paper)}
+.matrix-hint,.matrix-empty,.matrix-foot{margin:0;font:500 var(--small)/1.35 var(--body);color:var(--sub)}
+.matrix-empty{font-style:italic}
+.matrix-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.matrix-task{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s1);min-width:0;border-top:1px solid color-mix(in srgb,var(--mx) 30%,transparent)}
+.matrix-text{flex:1 1 70px;min-width:0;font:500 var(--small)/1.3 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.matrix-task[data-matrix-checked] .matrix-text{text-decoration:line-through;color:var(--sub)}
+.matrix-acts{display:flex;align-items:center;margin-left:auto;max-width:100%;gap:var(--s1)}
+#cc-body .matrix-root select,#cc-body .matrix-root input{width:100%;min-height:44px;min-width:0;font-size:var(--small);padding-inline:var(--s2)}
+#cc-body .matrix-acts select{width:116px;color:var(--deep);background-color:var(--paper)}
+#cc-body .common-tool button.matrix-btn,.matrix-btn{
+  display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0 var(--s2);
+  background:transparent;border:0;border-radius:12px;color:var(--ink);font:700 var(--big)/1 var(--display);cursor:pointer}
+#cc-body .common-tool button.matrix-btn:hover{background:color-mix(in srgb,var(--mx,var(--primary)) 18%,transparent)}
+#cc-body .common-tool button.matrix-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#cc-body .common-tool button.matrix-add{background:var(--primary);color:var(--bt-on-accent);font-size:var(--small);padding:0 var(--s3)}
+#cc-body .common-tool button.matrix-add:hover{background:var(--deep)}
+#cc-body .common-tool button.matrix-add:disabled{opacity:.5;cursor:not-allowed}
+#cc-body .common-tool button.matrix-check span{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2px solid var(--mx);
+  font:700 var(--small)/1 var(--display);color:var(--paper)}
+#cc-body .common-tool button.matrix-check[aria-pressed="true"] span{background:var(--mx)}
+.matrix-foot{padding-top:var(--s2);border-top:1px solid var(--rule)}
+.matrix-sq.matrix-q0,.matrix-sq.matrix-q1,.matrix-sq.matrix-q2,.matrix-sq.matrix-q3{fill:color-mix(in srgb,var(--mx) 16%,var(--paper))}
+.matrix-sd{fill:var(--mx)}.matrix-sh{fill:var(--ink)}.matrix-sb{fill:var(--mx);opacity:.45}
+.wl-matrix .matrix-sample{display:block;max-width:100%;height:auto}
+@container widget (max-width:500px){
+  .matrix-grid{grid-template-columns:minmax(0,1fr)}
+  .matrix-axes{display:none}
+}
+@container widget (max-width:430px){
+  .matrix-form{grid-template-columns:minmax(0,1fr) auto}
+  .matrix-form .common-field:first-child{grid-column:1/-1}
+}
+@container widget (max-width:265px){
+  .matrix-form{grid-template-columns:minmax(0,1fr)}
+  .matrix-quad{padding:var(--s2)}
+  .matrix-head{gap:var(--s1)}
+  .matrix-head h4{overflow-wrap:anywhere}
+  .matrix-acts{width:100%}
+  #cc-body .matrix-acts select{flex:1}
+}

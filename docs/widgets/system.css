@@ -47,7 +47,7 @@
 #bk-centre .entry{font-weight:540;color:color-mix(in srgb,var(--ink) 54%,var(--sub));gap:var(--s3);margin:0;letter-spacing:-.006em}
 #bk-centre .entry:hover{color:var(--ink);background:var(--bt-tint)}
 #bk-centre .entry[aria-pressed=true]{background:var(--soft);color:var(--deep);font-weight:670}
-#bk-centre .rail-heading{margin:var(--s6) var(--s3) var(--s1);letter-spacing:.01em;text-transform:none;font-size:var(--tiny);font-weight:650}
+#bk-centre .rail-heading{margin:var(--s3) var(--s3) 2px;letter-spacing:.01em;text-transform:none;font-size:var(--tiny);font-weight:650}
 #bk-centre .entry .symbol{width:18px;height:18px;stroke-width:1.75;color:var(--sub)}
 #bk-centre .entry[aria-pressed=true] .symbol{color:var(--primary)}
 #bk-centre .persona{border-radius:var(--sm);min-height:var(--hit);background:var(--paper)}
@@ -59,7 +59,7 @@
 #cc-topright .life-ask .symbol{color:var(--primary)}
 @media(min-width:901px){
   #rail .brand{height:64px}
-  #rail .persona{margin:var(--s1) var(--s4) var(--s5)}
+  #rail .persona{margin:var(--s1) var(--s4) var(--s2)}
   #topbar{height:61px}
   #sheet{padding-top:var(--s6)}
 }
@@ -118,6 +118,11 @@
   #cc-body .pk-strip [data-pk-pick] .symbol{width:18px}
   #cc-body .pk-strip [data-pk-pick] b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
+/* Compact only the desk. Focus view, dialogs and the widget picker keep
+   their own spacing. Both grid rows and stacked columns use the same gap. */
+#cc-body>:is(.deck,.column,.wl-tiles){
+  --gap:14px;--wh-inset:clamp(12px,1.125vw,16px)
+}
 /* Keep full-size controls around the smaller header marks and action icons. */
 .widget,.wh-list,.pc-picker,.wh-heading-editor,.pc-editor,.wh-library-tabs,.wl-tools{
   --hit:var(--bt-action-height)
@@ -174,7 +179,7 @@ button.wh-heading-icon:is(:hover,:focus-visible)::before{
 }
 :is(.pc-badges,.wh-choices) button[aria-pressed=true]:hover:not(:disabled){color:var(--deep)}
 .wh-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:var(--s1)}
-.wh-help button{padding:0 var(--s2);margin-right:-8px;font-weight:610}
+.wh-help button{padding:0 var(--s2);margin-right:0;font-weight:610}
 #bk-centre :is(.pc-badges,.wh-choices) button:focus-visible{outline-offset:-2px}
 #cc-dialog .wh-input input[name=emoji]{font-size:21px;line-height:1.3}
 #cc-dialog .wh-heading-editor .wh-choices button{min-height:var(--hit)}
@@ -327,10 +332,17 @@ button.wh-heading-icon:is(:hover,:focus-visible)::before{
   padding:var(--s3) var(--s2);border:0;border-radius:var(--wh-round);
   line-height:1.45;gap:var(--s3);height:100%;align-items:start;overflow-wrap:anywhere
 }
-#cc-dialog .wh-family .pick:focus-visible{outline-offset:-3px}
+#cc-dialog .wh-family .pick:focus-visible{outline-offset:-3px;background:var(--wh-hover)}
+#cc-dialog .wh-family .pick:focus-visible[aria-pressed=true]{background:var(--soft)}
+#cc-dialog .wh-family .pick:focus-visible>.symbol:last-child{background:var(--primary);color:var(--bt-on-accent)}
+#cc-results .pick{scroll-margin:var(--s5) 0}
 #cc-dialog .wh-family .pick:hover:enabled{background:var(--wh-hover)}
 #cc-dialog .wh-family .pick[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--primary);background:var(--soft)}
 .wh-family .pick>span>b{margin:0 0 2px;font-weight:670;font-size:var(--normal)}
+.wh-family .pick{min-height:var(--hit)}
+.wh-needs{display:block;margin-top:var(--s1);font-size:var(--tiny);line-height:1.45;color:var(--sub);overflow-wrap:anywhere}
+.wh-needs>span{display:block}
+.wh-needs b{font-weight:670;color:var(--deep)}
 .wh-family .pick>:is(.wh-mark,.symbol):first-child{
   margin:0;flex:none;color:var(--primary);background:var(--soft);padding:7px;
   width:34px;height:34px;border-radius:var(--wh-round)
@@ -558,3 +570,139 @@ button.wh-heading-icon:is(:hover,:focus-visible)::before{
 .wh-pixel .wh-paper{fill:var(--paper)}
 .wh-pixel .wh-ink{fill:var(--ink)}
 #bk-centre #toggle{flex:none;min-width:var(--hit)}
+
+/* Overlay the controls on the ordinary card padding. At rest the entire
+   overlay passes clicks through to the widget, including its first row. */
+.wh-bar{display:flex;align-items:center}
+@media screen{
+  .widget>.surface:has(>.wh-strip){
+    --bar-hit:32px;--corner-clearance:max(0px,var(--bar-hit) + 6px - var(--wh-inset));
+    position:relative;padding-top:var(--wh-inset)
+  }
+  .wh-strip{
+    position:absolute;inset:0 0 auto;z-index:3;pointer-events:none
+  }
+  /* Only the controls at the end of the first line need to clear the dots.
+     Keep that line stable on hover and leave the rest of the card full width. */
+  #cc-body .surface > .wh-strip + :is(.teach-pick,.ct-row,.life-week,.studio-brief),
+  #cc-body .wh-strip + .ins-snapshot > :first-child,
+  #cc-body .wh-strip + :is(.wh-records,.db-tool,.cmx,.stu-panel)
+    > :is(.wc-status,.db-head,.cmx-month,.cmx-roster,.life-week,.stu-weekbar,.stu-books):first-child,
+  #cc-body .wh-strip + .common-tool :is(.common-entry,.common-meter,.converter-cats,.mood-strip,
+    .ql-head,.fu-head,.tb-head,.qt-head,.mt-head,.rp-top):first-child{
+    margin-inline-end:var(--corner-clearance)
+  }
+  #cc-body .wh-strip + :is(.studio-lead,.stock-row),
+  #cc-body .wh-strip + .stu-panel :is(.stu-meter,.stu-cap):first-child,
+  #cc-body .wh-strip + .tut-widget > .tut-entry:first-child,
+  #cc-body .wh-strip + .cmx :is(.cmx-ledger > .cmx-pair,.cmx-main > .cmx-sheet > .cmx-num):first-child,
+  #cc-body .wh-strip + .common-tool .flashcards-empty .flashcards-text{
+    padding-inline-end:var(--corner-clearance)
+  }
+  #cc-body .wh-strip + .common-tool textarea:is([data-common-text],[data-common-html]){
+    padding-inline-end:max(var(--s2),var(--corner-clearance))
+  }
+  .wh-bar{padding-inline:2px}
+  .wh-bar .wh-trigger{pointer-events:auto}
+  .wh-bar .wh-trigger[aria-expanded=false]::before{
+    inset:3px;border-radius:50%;background:var(--paper);
+    box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 13%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--rule) 64%,transparent)
+  }
+  .wh-bar .wh-trigger[aria-expanded=false]:hover::before{background:var(--soft)}
+  .wh-bar:has(.wh-trigger[aria-expanded=true]){
+    pointer-events:auto;background:var(--paper);border-radius:var(--wh-panel) var(--wh-panel) 0 0;
+    box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 10%,transparent)
+  }
+  #bk-centre .wh-bar .widget-head:not(:has(.wh-trigger[aria-expanded=true])) :is(.wh-heading-icon,h3,.wh-actions > [data-wh-focus]){
+    display:none
+  }
+}
+@media (hover:hover) and (pointer:fine){
+  #bk-centre .widget:not(:hover) .wh-bar .wh-trigger[aria-expanded=false]:not(:focus-visible){
+    opacity:0;pointer-events:none
+  }
+}
+.wh-bar .tool{min-width:var(--hit);min-height:var(--hit)}
+.wh-bar .tool .symbol{width:16px;height:16px}
+.wh-bar .wh-trigger .symbol{width:18px;height:18px}
+#bk-centre #cc-body .wh-bar .widget-head{
+  --hit:var(--bar-hit);min-height:0;flex:1;min-width:0;gap:2px;margin:0;border:0
+}
+#bk-centre .wh-bar .wh-heading-icon{margin:0}
+#bk-centre .wh-bar .wh-heading-icon :is(.wh-mark,.symbol){width:17px;height:17px}
+#bk-centre .wh-bar .wh-heading-icon .wh-emoji{font-size:17px}
+#bk-centre .wh-bar .wh-heading-icon .wc-compact{width:24px}
+#bk-centre #cc-body .wh-bar h3{min-width:0;font-size:14px;letter-spacing:-.012em}
+#bk-centre .wh-bar h3 button{min-width:0;padding:0 4px}
+.wh-bar h3 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bk-centre .wh-bar .wh-actions{margin:0 0 0 auto}
+@media screen and (pointer:coarse){
+  .widget>.surface:has(>.wh-strip){--bar-hit:44px}
+}
+@media print{
+  #bk-centre .wh-strip .widget-head{display:flex;margin-bottom:var(--s2)}
+  #bk-centre .wh-bar h3 span{white-space:normal}
+}
+
+/* Basic work widgets share the same rows and dates as All work. */
+#cc-body .widget [data-work-list]{
+  min-width:0;container:work-list / inline-size;line-height:1.4;
+  --bw-line:1px solid var(--rule);--bw-late:var(--wh-warning)
+}
+:root[data-theme=dark] #cc-body .widget [data-work-list]{--bw-late:#ffc197}
+#cc-body [data-work-list] :is(.bw-heading,.bw-feedback){
+  display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere
+}
+#cc-body [data-work-list] .bw-heading{padding:0 0 10px;font-size:16px}
+#cc-body [data-work-list] .bw-heading b{min-width:0}
+#cc-body [data-work-list] small{font-size:12px;color:var(--sub);line-height:1.45;font-weight:500}
+#cc-body [data-work-list] .bw-heading small{flex:none;font-variant-numeric:tabular-nums;color:var(--primary)}
+#cc-body [data-work-list] .bw-empty{margin:0;padding:12px 0;border-top:var(--bw-line);font-size:14px;color:var(--sub)}
+#cc-body [data-work-list] .bw-row{
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;border-top:var(--bw-line)
+}
+#cc-body [data-work-list] button{
+  min-width:0;min-height:44px;background:none;border:0;border-radius:var(--wh-small);color:var(--primary);
+  padding:4px 8px;font-size:13px;line-height:1.35;box-shadow:none;gap:5px
+}
+#cc-body [data-work-list] button:hover{background:var(--wf-tint)}
+#cc-body [data-work-list] .symbol{width:16px;height:16px;flex:none}
+#cc-body [data-work-list] .bw-open{
+  display:block;text-align:left;overflow-wrap:anywhere;white-space:normal;padding:10px 4px;color:var(--ink)
+}
+#cc-body .bw-open b{display:block;font-size:14px;font-weight:620}
+#cc-body [data-work-list] .bw-open small{display:block;margin-top:3px}
+#cc-body [data-work-list] [data-overdue] small{color:var(--bw-late)}
+#cc-body [data-work-list] [data-complete] b{color:var(--sub);text-decoration:line-through}
+#cc-body [data-work-list] [data-work-done],#cc-body .bw-sheet{display:grid;place-items:center;padding:0}
+#cc-body .bw-sheet{color:var(--sub)}
+#cc-body [data-work-done] span{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:5px;border:1.5px solid var(--sub)
+}
+#cc-body [data-work-done]:hover span{border-color:var(--primary)}
+#cc-body [data-complete] [data-work-done] span{background:var(--primary);border-color:var(--primary);color:var(--bt-on-accent)}
+#cc-body .bw-feedback{border-top:var(--bw-line);font-size:13px;color:var(--sub)}
+#cc-body [data-work-list] .bw-all{margin-left:auto}
+#cc-body [data-work-list] .bw-quick{
+  display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:6px;
+  padding-top:12px;border-top:var(--bw-line);align-items:center
+}
+#cc-body [data-work-list] .bw-quick input{
+  min-width:0;width:100%;max-width:100%;min-height:44px;padding:6px 9px;box-sizing:border-box;
+  background:var(--paper);color:var(--ink);border:var(--bw-line);border-radius:var(--wh-small);font-size:14px
+}
+#cc-body [data-work-list] .bw-submit{background:var(--primary);color:var(--bt-on-accent);padding-inline:12px}
+#cc-body [data-work-list] .bw-submit:hover{background:var(--primary);filter:brightness(.92)}
+@container work-list (max-width:390px){
+  #cc-body [data-work-list] .bw-quick{grid-template-columns:minmax(0,1fr) auto}
+  #cc-body [data-work-list] [data-work-title]{grid-column:1/-1}
+  #cc-body [data-work-list] [data-work-tomorrow]{font-size:12px;padding:0 2px}
+  #cc-body [data-work-list] [data-work-tomorrow] .symbol{display:none}
+}
+@container work-list (max-width:235px){
+  #cc-body [data-work-list] .bw-quick{grid-template-columns:minmax(0,1fr)}
+  #cc-body [data-work-list] .bw-heading{flex-wrap:wrap}
+}
+@media (pointer:coarse){
+  #cc-body [data-work-list] .bw-quick input{font-size:16px}
+}

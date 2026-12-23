@@ -1,0 +1,29 @@
+/* The Basic finish is a sample interface. Match the edition art's viewport so
+   switching finishes never moves the title, description or colour controls. */
+#cc-body .wl-card .wl-basic svg.basic-art{
+  --wb-paper:var(--paper,var(--wl-bg));
+  --wb-soft:color-mix(in srgb,var(--wl-label) 6%,var(--wb-paper));
+  --wb-rule:color-mix(in srgb,var(--wl-label) 15%,var(--wb-paper));
+  --wb-mid:color-mix(in srgb,var(--wl-label) 39%,var(--wb-paper));
+  --wb-muted:color-mix(in srgb,var(--wl-label) 72%,var(--wb-paper));
+  --wb-tint:color-mix(in srgb,var(--object-accent,#f04423) 13%,var(--wb-paper));
+  --wb-strong:color-mix(in srgb,var(--object-accent,#f04423) 76%,#191a1d);
+  --wb-ink:color-mix(in srgb,var(--object-accent,#f04423) 57%,var(--wl-label));
+  position:absolute;inset:8% 11% 6%;width:78cqi;height:86%;pointer-events:none;
+  color:var(--wl-label);font-family:var(--body);font-weight:500;
+  font-variant-numeric:tabular-nums;letter-spacing:normal;text-transform:none;text-shadow:none
+}
+:root[data-theme=dark] #cc-body .wl-card .wl-basic svg.basic-art{
+  --wb-paper:color-mix(in srgb,var(--wl-label) 6%,var(--wl-tile));
+  --wb-accent:color-mix(in srgb,var(--object-accent,#f04423) 72%,var(--wl-label));
+  --wb-ink:color-mix(in srgb,var(--object-accent,#f04423) 40%,var(--wl-label));
+  --wb-tint:color-mix(in srgb,var(--wb-ink) 15%,var(--wb-paper))
+}
+.basic-art .wb-display{font-family:var(--display);font-weight:640;letter-spacing:-.045em}
+.basic-art .wb-label{font-family:var(--bt-mono);font-weight:500;letter-spacing:.06em}
+.basic-art .wb-mono{font-family:var(--bt-mono);font-weight:500;letter-spacing:-.025em}
+.basic-art .wb-bold{font-weight:670;letter-spacing:-.02em}
+.basic-art .wb-tick{stroke-linecap:round;stroke-linejoin:round}
+@media (forced-colors:active){
+  .wl-basic svg.basic-art{forced-color-adjust:none;--wl-label:CanvasText;--object-accent:Highlight;--paper:Canvas}
+}

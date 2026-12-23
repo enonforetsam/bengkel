@@ -1,0 +1,24 @@
+/* deskclock.css: the 3D desk clock for World Clock. Every rule is scoped to the 3D finish. */
+#cc-body [data-finish="3d"] .worldclock-root{gap:var(--s2);justify-items:center}
+#cc-body [data-finish="3d"] .deskclock{display:block;width:100%;max-width:440px;min-width:0;margin-inline:auto}
+#cc-body [data-finish="3d"] .deskclock>svg{display:block;width:100%;height:auto;overflow:visible}
+#cc-body [data-finish="3d"] .deskclock .dc-dot{fill:var(--object-accent,#f04423)}
+#cc-body [data-finish="3d"] .deskclock text,#cc-body [data-finish="3d"] .deskclock tspan{font-family:"Helvetica Neue",Arial,sans-serif}
+/* The sky and the sun follow the city's own phase. */
+#cc-body [data-finish="3d"] .deskclock .dc-moon{display:none}
+#cc-body [data-finish="3d"] .deskclock .dc-stars{opacity:0}
+#cc-body [data-finish="3d"] .deskclock .dc-sky{opacity:.55}
+#cc-body [data-finish="3d"] .deskclock[data-phase="dawn"] .dc-sky,#cc-body [data-finish="3d"] .deskclock[data-phase="dusk"] .dc-sky{opacity:1}
+#cc-body [data-finish="3d"] .deskclock[data-phase="dawn"] .dc-stars,#cc-body [data-finish="3d"] .deskclock[data-phase="dusk"] .dc-stars{opacity:.5}
+#cc-body [data-finish="3d"] .deskclock[data-phase="night"] .dc-sun{display:none}
+#cc-body [data-finish="3d"] .deskclock[data-phase="night"] .dc-moon{display:inline}
+#cc-body [data-finish="3d"] .deskclock[data-phase="night"] .dc-stars{opacity:1}
+#cc-body [data-finish="3d"] .deskclock[data-phase="night"] .dc-sky{opacity:.2}
+/* The clock face carries the time, so the plain reading stays for assistive tech only. */
+#cc-body [data-finish="3d"] .worldclock-time{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#cc-body [data-finish="3d"] .worldclock-read{width:100%;gap:var(--s1)}
+#cc-body [data-finish="3d"] .worldclock-part{letter-spacing:.08em;border-radius:6px;background:var(--primary);color:var(--bt-on-accent)}
+#cc-body [data-finish="3d"] .worldclock-date{color:var(--ink)}
+#cc-body [data-finish="3d"] .worldclock-meta{color:var(--sub)}
+#cc-body [data-finish="3d"] .worldclock-root select{min-height:44px;width:100%;box-sizing:border-box}
+#cc-body [data-finish="3d"] .worldclock-root select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}

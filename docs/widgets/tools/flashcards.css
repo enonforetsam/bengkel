@@ -1,0 +1,60 @@
+/* Bengkel flashcards: a ruled index card with a folded corner, sitting on a
+   stack whose coloured edges show how many cards are left. */
+.flashcards-root{display:grid;gap:var(--s3);min-width:0}
+.flashcards-form{display:grid;gap:var(--s2);min-width:0}
+.flashcards-stage{position:relative;min-width:0;padding-bottom:6px}
+.flashcards-stage[data-behind="1"]{padding-bottom:12px}
+.flashcards-stage[data-behind="2"]{padding-bottom:18px}
+.flashcards-stage[data-behind="3"]{padding-bottom:24px}
+.flashcards-edge{position:absolute;left:0;right:0;height:30px;bottom:0;border-radius:4px 4px 8px 8px;background:var(--primary);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.flashcards-edge[data-depth="1"]{left:4px;right:4px}
+.flashcards-edge[data-depth="2"]{left:8px;right:8px}
+.flashcards-edge[data-depth="3"]{left:12px;right:12px}
+.flashcards-edge[data-tone="s"]{background:var(--sienna)}
+.flashcards-edge[data-tone="g"]{background:var(--green)}
+.flashcards-edge[data-tone="d"]{background:var(--deep)}
+.flashcards-stage[data-behind="1"] .flashcards-edge[data-depth="1"]{bottom:6px}
+.flashcards-stage[data-behind="2"] .flashcards-edge[data-depth="1"]{bottom:12px}
+.flashcards-stage[data-behind="2"] .flashcards-edge[data-depth="2"]{bottom:6px}
+.flashcards-stage[data-behind="3"] .flashcards-edge[data-depth="1"]{bottom:18px}
+.flashcards-stage[data-behind="3"] .flashcards-edge[data-depth="2"]{bottom:12px}
+.flashcards-stage[data-behind="3"] .flashcards-edge[data-depth="3"]{bottom:6px}
+#cc-body .common-tool button.flashcards-card,.flashcards-card{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:var(--s2);
+  width:100%;min-height:150px;margin:0;padding:var(--s3) var(--s4) var(--s4) calc(var(--s4) + 24px);text-align:left;
+  color:var(--ink);cursor:pointer;border:1px solid var(--rule);border-radius:8px;
+  background:
+    linear-gradient(90deg,transparent 28px,var(--sienna) 28px,var(--sienna) 29px,transparent 29px),
+    repeating-linear-gradient(180deg,transparent 0 25px,var(--rule) 25px 26px),var(--paper);
+  background-position:0 0,0 30px,0 0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);
+}
+#cc-body .common-tool button.flashcards-card[data-side="a"]{background-color:var(--soft)}
+#cc-body .common-tool button.flashcards-card:hover{border-color:var(--primary)}
+.flashcards-card:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.flashcards-fold{position:absolute;right:0;bottom:0;width:24px;height:24px;background:var(--primary);clip-path:polygon(100% 0,0 100%,0 0);opacity:.9}
+.flashcards-card[data-tone="s"] .flashcards-fold{background:var(--sienna)}
+.flashcards-card[data-tone="g"] .flashcards-fold{background:var(--green)}
+.flashcards-card[data-tone="d"] .flashcards-fold{background:var(--deep)}
+.flashcards-tag{white-space:normal;font:600 var(--tiny)/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.flashcards-text{display:block;font:600 1.1rem/26px var(--display);
+  color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.flashcards-card[data-side="a"] .flashcards-text{font-family:var(--body);font-weight:500}
+.flashcards-empty{cursor:default;display:flex}
+.flashcards-empty .flashcards-text{font:500 var(--small)/26px var(--body);color:var(--sub)}
+.common-actions.flashcards-bar{display:grid;grid-template-columns:44px 1fr 44px;gap:var(--s2);align-items:center}
+#cc-body .common-tool .flashcards-bar button,.flashcards-bar button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);cursor:pointer}
+.flashcards-bar button:focus-visible,.flashcards-form button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.flashcards-bar button:disabled,.flashcards-form button:disabled{opacity:.45;cursor:not-allowed}
+#cc-body .common-tool .flashcards-form textarea{
+  resize:vertical;min-height:64px;line-height:1.5;padding:var(--s2) var(--s3);
+  background:var(--page);border:1px solid var(--rule)
+}
+.flashcards-form .common-actions button{min-height:44px;display:inline-flex;align-items:center;gap:var(--s1)}
+.wl-flashcards{display:inline-grid;place-items:center}
+.wl-flashcards .flashcards-sample{display:block;max-width:100%;height:auto}
+.fs-g{fill:var(--green)}.fs-d{fill:var(--deep)}.fs-s{fill:var(--sienna)}.fs-p{fill:var(--primary)}
+.fs-paper{fill:var(--paper);stroke:var(--rule);stroke-width:1}
+.fs-fold{fill:var(--primary)}.fs-ink{fill:var(--ink)}
+.fs-red{fill:none;stroke:var(--sienna);stroke-width:1.2}.fs-rule{fill:none;stroke:var(--rule);stroke-width:1.2}

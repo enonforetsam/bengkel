@@ -1,0 +1,57 @@
+/* proofs: approval sheets with stamped status */
+#cc-body [data-edition="proofs"] .studio-doc{
+  display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);padding:var(--s3);
+  background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 90%,var(--ink)));
+  border:1px solid var(--rule);border-radius:var(--wh-small);
+  box-shadow:0 1px 0 var(--paper) inset,0 2px 0 -1px var(--rule),0 3px 6px -3px color-mix(in srgb,var(--ink) 30%,transparent)}
+#cc-body [data-edition="proofs"] .studio-dochead{
+  align-self:flex-start;padding:2px var(--s2);margin-bottom:var(--s1);color:var(--primary);
+  border:1.5px solid var(--primary);border-radius:var(--wh-small);transform:rotate(-1.5deg);
+  font-size:var(--tiny);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#cc-body [data-edition="proofs"] .studio-doc strong{font:650 var(--normal)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+#cc-body [data-edition="proofs"] .studio-doc small{color:var(--sub);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="proofs"] .studio-field{
+  margin-top:var(--s2);padding-top:var(--s2);border-top:1px dashed var(--rule);color:var(--ink);font-size:var(--small);line-height:1.4}
+#cc-body [data-edition="proofs"] .studio-field small{padding:0 0 2px;color:var(--sub);font-size:var(--tiny);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#cc-body [data-edition="proofs"] .studio-blank-proofs{
+  padding:var(--s4);background:color-mix(in srgb,var(--paper) 94%,var(--ink));border:1px dashed var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="proofs"] .studio-blank-proofs i{
+  background:var(--soft);border:1px solid var(--rule);box-shadow:0 2px 4px -2px color-mix(in srgb,var(--ink) 35%,transparent)}
+#cc-body [data-edition="proofs"] .studio-blank-proofs i:last-child{background:var(--paper)}
+#cc-body [data-edition="proofs"] .studio-blank-proofs i:last-child:before{background:var(--primary);width:26px;height:26px;margin-top:20px}
+#cc-body [data-edition="proofs"] .studio-blank-proofs b{color:var(--ink);font:650 var(--big)/1.25 var(--display)}
+#cc-body [data-edition="proofs"] .studio-blank-proofs p{color:var(--sub)}
+#cc-body [data-edition="proofs"] .studio-brief b{font:650 var(--normal)/1.25 var(--display);color:var(--ink)}
+#cc-body [data-edition="proofs"] .studio-brief span{color:var(--sub);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="proofs"] .studio-cover{border:1px solid var(--rule);box-shadow:0 3px 6px -3px color-mix(in srgb,var(--ink) 40%,transparent)}
+#cc-body [data-edition="proofs"] .studio-tag{color:var(--green);font-weight:700}
+#cc-body [data-edition="proofs"] .studio-pending{color:var(--sienna)}
+@container widget (max-width:260px){
+  #cc-body [data-edition="proofs"] .studio-doc{padding:var(--s2)}
+  #cc-body [data-edition="proofs"] .studio-blank-proofs{gap:var(--s2);padding:var(--s3)}
+}
+
+/* scope: change order sheet with annotated amendments */
+#cc-body [data-edition="scope"] .studio-lead b{font:650 var(--big)/1.2 var(--display);letter-spacing:-.025em;color:var(--ink)}
+#cc-body [data-edition="scope"] .studio-lead small{color:var(--sub);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="scope"] .studio-scope{
+  padding:var(--s2) var(--s4);margin:var(--s2) 0 var(--s3);
+  background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 92%,var(--ink)));
+  border:1px solid var(--rule);border-radius:var(--wh-small);
+  box-shadow:3px 3px 0 -1px var(--paper),3px 3px 0 0 var(--rule),6px 6px 0 -1px var(--paper),6px 6px 0 0 var(--rule)}
+#cc-body [data-edition="scope"] .studio-scope .studio-pair{
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);padding:var(--s2) 0;border-top:1px dashed var(--rule)}
+#cc-body [data-edition="scope"] .studio-scope .studio-pair:first-child{border-top:0}
+#cc-body [data-edition="scope"] .studio-scope .studio-pair>span{color:var(--sub);font-size:var(--tiny);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#cc-body [data-edition="scope"] .studio-scope .studio-pair b{color:var(--ink);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="scope"] .studio-scope .studio-warn b{color:var(--sienna);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:3px}
+#cc-body [data-edition="scope"] .studio-label{color:var(--sub);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#cc-body [data-edition="scope"] .studio-note{
+  padding:var(--s3);color:var(--sub);background:color-mix(in srgb,var(--paper) 94%,var(--ink));border:1px dashed var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="scope"] .studio-link{color:var(--primary);font-weight:650}
+#cc-body [data-edition="scope"] .studio-entry small{color:var(--sub);font-variant-numeric:tabular-nums}
+@container widget (max-width:260px){
+  #cc-body [data-edition="scope"] .studio-scope{padding:var(--s1) var(--s3)}
+  #cc-body [data-edition="scope"] .studio-scope .studio-pair{grid-template-columns:1fr}
+  #cc-body [data-edition="scope"] .studio-scope .studio-pair b{text-align:left}
+}

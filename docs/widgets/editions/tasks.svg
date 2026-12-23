@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- White task slip with press-stud check, 3/4 view -->
+<defs>
+<radialGradient id="tasks-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a342c" stop-opacity=".38"/><stop offset=".6" stop-color="#3a342c" stop-opacity=".12"/><stop offset="1" stop-color="#3a342c" stop-opacity="0"/></radialGradient>
+<linearGradient id="tasks-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#f6f1e7"/><stop offset="1" stop-color="#e6dfd1"/></linearGradient>
+<linearGradient id="tasks-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d1c0"/><stop offset="1" stop-color="#a69d8a"/></linearGradient>
+<linearGradient id="tasks-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#bfc2c4"/><stop offset=".7" stop-color="#e4e6e7"/><stop offset="1" stop-color="#8d9194"/></linearGradient>
+<radialGradient id="tasks-dome" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a6c"/><stop offset=".45" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="#a8230e"/></radialGradient>
+<linearGradient id="tasks-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="130" cy="183" rx="94" ry="9" fill="url(#tasks-shadow)"/>
+<!-- thickness -->
+<path d="M52 172 L208 160 L209 165 L53 178 Z" fill="url(#tasks-edge)"/>
+<path d="M208 160 L209 165 L211 163 L210 158 Z" fill="#b8af9d"/>
+<!-- slip -->
+<path d="M60 34 L192 24 L208 160 L52 172 Z" fill="url(#tasks-paper)" stroke="#d4ccba" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M60 34 L192 24 L208 160 L52 172 Z" fill="url(#tasks-sheen)" opacity=".55"/>
+<path d="M61 35 L191 25" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+<!-- perforation -->
+<path d="M57 60 L199 49" stroke="#cfc6b3" stroke-width="1" stroke-dasharray="2 3"/>
+<!-- title bar of the slip -->
+<path d="M114 43 L178 38" stroke="#2f2e2c" stroke-width="3" stroke-linecap="round"/>
+<path d="M114 51 L152 48" stroke="#9a9588" stroke-width="2" stroke-linecap="round"/>
+<!-- ruled lines -->
+<g stroke="#b9c3cf" stroke-width="1" stroke-linecap="round">
+<path d="M100 72 L184 66"/><path d="M100 94 L184 88"/><path d="M100 116 L184 110"/><path d="M100 138 L184 132"/><path d="M70 160 L184 151"/>
+</g>
+<!-- task ticks -->
+<g fill="none" stroke="#8c8678" stroke-width="1.2">
+<ellipse cx="80" cy="69" rx="5" ry="4.6"/><ellipse cx="79" cy="91" rx="5" ry="4.6"/><ellipse cx="78" cy="113" rx="5" ry="4.6"/><ellipse cx="77" cy="135" rx="5" ry="4.6"/>
+</g>
+<path d="M77 69 L79.4 71.4 L83.5 66.6" fill="none" stroke="#2f2e2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- press stud -->
+<ellipse cx="85" cy="49" rx="17" ry="16" fill="#000" opacity=".16" transform="translate(1.5 3)"/>
+<ellipse cx="85" cy="49" rx="17" ry="16" fill="url(#tasks-silver)"/>
+<ellipse cx="85" cy="49" rx="14" ry="13" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+<ellipse cx="85" cy="49" rx="10.5" ry="9.8" fill="url(#tasks-dome)"/>
+<ellipse cx="82" cy="44.5" rx="5" ry="2.8" fill="#fff" opacity=".35"/>
+<path d="M79.5 49.5 L83.6 53.6 L91 44.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

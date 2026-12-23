@@ -1,0 +1,193 @@
+/* Frequently used tools stay together above the starter collections. */
+#cc-dialog .wh-common>div{grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s2)}
+#cc-dialog .wh-common .pick{
+  position:relative;min-width:0;min-height:112px;gap:6px;flex-direction:column;
+  padding:19px 4px 10px;align-items:center;justify-content:center;text-align:center;
+  background:var(--bt-tint);box-shadow:inset 0 0 0 1px var(--rule)
+}
+#cc-dialog .wh-common .pick>.wc-object{align-self:center;width:62px;height:46px;margin:0}
+#cc-dialog .wh-common .pick>span{flex:none}
+#cc-dialog .wh-common .pick>span>b{margin:0}
+#cc-dialog .wh-common .pick>span>small{
+  position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px
+}
+#cc-dialog .wh-common .pick>.symbol:last-child{
+  position:absolute;top:6px;right:6px;background:transparent;width:22px;height:22px;padding:3px
+}
+#cc-dialog .wh-common .pick:is(:hover:enabled,[aria-pressed=true])>.symbol:last-child{background:var(--primary)}
+#cc-dialog .wh-common .pick>small{position:absolute;top:3px;right:8px;font-size:var(--tiny)}
+@media(max-width:760px){
+  #cc-dialog .wh-common>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #cc-dialog .wh-common .pick{min-height:94px;gap:2px;padding-top:22px}
+  #cc-dialog .wh-common .pick>.wc-object{width:50px;height:38px}
+  #cc-dialog .wh-common .pick>span>b{font-size:var(--small)}
+  #cc-dialog .wh-common .pick>.symbol:last-child{top:3px;right:3px}
+}
+@media(max-width:375px){
+  #cc-dialog .wh-common>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Page-local writing tools. */
+.common-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2);min-width:0}
+#cc-body .common-tool textarea{
+  display:block;min-width:0;width:100%;padding:var(--s2);border:0;box-shadow:none;resize:vertical;
+  min-height:148px;font:500 var(--normal)/28px var(--body);color:var(--ink);border-radius:var(--wh-small)
+}
+#cc-body .common-tool textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+#cc-body .common-tool[data-common-kind=notepad] textarea{
+  background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px) 0 var(--s2);
+}
+.common-count,.common-palette,.common-meter,.common-codebar,.common-line,.common-entry{
+  display:flex;align-items:center;gap:var(--s2);min-width:0
+}
+.common-tool small{color:var(--sub);font-size:var(--tiny);line-height:1.5}
+.common-count{justify-content:space-between;font-variant-numeric:tabular-nums}
+.common-tool [data-paper=lemon]{--sheet:#fff0ab}
+.common-tool [data-paper=peach]{--sheet:#ffd3b4}
+.common-tool [data-paper=rose]{--sheet:#ffcdda}
+.common-tool [data-paper=lilac]{--sheet:#e5d9ff}
+.common-tool [data-paper=sky]{--sheet:#cfe9ff}
+.common-tool [data-paper=mint]{--sheet:#c5f3db}
+.common-tool [data-paper=graphite]{--sheet:#d9dbde}
+.common-sheet{
+  background:var(--sheet);position:relative;border-radius:var(--wh-small);padding:6px 6px 16px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)
+}
+.common-sheet::after{content:'';position:absolute;right:0;bottom:0;width:20px;height:20px;background:#44331b20}
+#cc-body .common-sheet textarea{background:transparent;color:#252432;font-size:var(--medium);resize:none;outline-offset:-2px}
+#cc-body .common-sheet textarea::placeholder{color:#555060;opacity:1}
+.common-palette{justify-content:center;gap:0;flex-wrap:wrap}
+#cc-body .common-palette button{flex:0 1 44px;min-height:44px;min-width:0;padding:0}
+.common-palette [data-paper]{
+  width:min(22px,75%);aspect-ratio:1;border-radius:50%;background:var(--sheet);
+  box-shadow:inset 0 0 0 1px #34234217
+}
+.common-palette [aria-pressed=true] span{outline:2px solid var(--ink);outline-offset:2px}
+.common-meter progress{min-width:0;flex:1;accent-color:var(--primary);height:10px}
+.common-meter small{font-variant-numeric:tabular-nums}
+.common-line{gap:0;border-bottom:var(--wh-border)}
+.common-line label{display:grid;place-items:center;margin:0;width:36px;min-height:44px;cursor:pointer}
+#cc-body .common-line input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--primary);cursor:pointer}
+#cc-body .common-tool :is([data-common-entry],[data-common-label]){min-width:0;flex:1;min-height:44px}
+.common-wrap{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0}
+/* The hidden copy sizes each editable prompt, including on narrow boards. */
+#cc-body .common-line .common-wrap::after,#cc-body .common-line [data-common-label]{
+  grid-area:1/1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 6px;
+  background:transparent;border:0;box-shadow:none;color:var(--ink);font:500 var(--small)/1.6 var(--body);
+  letter-spacing:normal;word-spacing:normal;resize:none
+}
+#cc-body .common-line [data-common-label]{field-sizing:content}
+#cc-body .common-line .common-wrap::after{content:attr(data-size) " ";visibility:hidden;padding-inline-end:calc(6px + 1ch)}
+#cc-body .common-line:has(:checked) [data-common-label]{text-decoration:line-through;color:var(--sub)}
+#cc-body .common-tool button{color:var(--deep);min-height:44px}
+#cc-body .common-line button,#cc-body .common-entry button{width:44px;padding:0;flex:none}
+#cc-body .common-line button{color:var(--sub)}
+#cc-body .common-entry button{background:var(--soft)}
+.common-undo{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3,12px);padding:var(--s2,8px) 0;border-bottom:var(--wh-border)}
+.common-undo span{flex:1;min-width:0}
+#cc-body .common-undo button{width:auto;min-width:44px;padding:0 var(--s3,12px);background:var(--soft);font-weight:600;text-decoration:underline}
+#cc-body .common-tool [data-common-html]{background:var(--bt-tint);font:500 var(--small)/1.6 var(--bt-mono);padding:var(--s3);min-height:160px}
+.common-codebar{justify-content:flex-end;flex-wrap:wrap}
+.common-codebar small{flex:1 1 140px}
+.common-preview{overflow:auto;max-height:480px;min-height:100px;overflow-wrap:anywhere;font:500 var(--normal)/1.6 var(--body)}
+#cc-body .common-preview :is(h1,h2,h3,h4,h5,h6){display:block;margin:0 0 .5em;font:670 var(--medium)/1.25 var(--display)}
+#cc-body .common-preview h1{font-size:1.65em}
+#cc-body .common-preview h2{font-size:1.35em}
+#cc-body .common-preview :is(p,ul,ol,pre,blockquote){margin:0 0 .6em;color:inherit;font-size:inherit}
+.common-preview :is(ul,ol){padding-inline-start:1.5em}
+.common-preview blockquote{padding:var(--s3);background:var(--page);border-radius:var(--wh-small)}
+.common-preview pre{white-space:pre-wrap}
+.common-preview :is(pre,code,kbd){font-family:var(--bt-mono)}
+
+/* Follow the colour and dot grid of each Widget Library illustration. */
+.common-stage{
+  --ct-ink:var(--primary);position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:var(--s2);justify-items:center;align-content:center;text-align:center;min-width:0;
+  min-height:188px;padding:var(--s3);border-radius:var(--wh-small);overflow-wrap:anywhere;
+  background-color:color-mix(in srgb,var(--ct-ink) 7%,var(--paper));
+  background-image:radial-gradient(color-mix(in srgb,var(--ct-ink) 13%,transparent) 1px,transparent 1px);
+  background-size:var(--s3) var(--s3);background-position:center
+}
+.common-stage>*{min-width:0;max-width:100%}
+.common-stage small{font-weight:620;color:var(--ink)}
+.common-stage small .symbol{width:14px;height:14px;vertical-align:-2px;margin-inline-end:var(--s1)}
+.common-big{font:670 clamp(30px,13cqi,42px)/1.07 var(--display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.common-big span{font:550 var(--medium)/1.4 var(--body);letter-spacing:normal;color:var(--sub)}
+/* Keep the native progress indicators for assistive technology. */
+.common-stage progress{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+
+.common-focus[data-mode=done]{--ct-ink:var(--green)}
+.common-dial{
+  width:min(100%,136px);aspect-ratio:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;container-type:inline-size;
+  color:var(--ct-ink);background:var(--paper);border-radius:50%;box-shadow:var(--bt-shadow)
+}
+.common-dial svg,.common-dial .common-big{grid-area:1/1}
+.common-dial svg{width:100%;height:auto}
+.common-dial .common-big{font-size:23cqi;white-space:nowrap}
+.common-dial .common-big:is([data-digits="7"],[data-digits="8"]){font-size:14cqi}
+.common-focus[data-mode=done] .common-arc{stroke-dashoffset:0}
+.common-focus[data-mode=done] [data-common-status]{color:var(--green)}
+
+.common-countdown{--ct-ink:var(--sienna);padding-block:var(--s5)}
+.common-leaf{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;
+  gap:var(--s1);position:relative;width:min(100%,236px);min-height:140px;padding:var(--s3);
+  color:var(--ink);background:var(--paper);border-radius:var(--sm);border-top:var(--s3) solid var(--ct-ink);
+  box-shadow:0 3px 0 -1px var(--rule),0 6px 0 -2px var(--paper),var(--bt-shadow)
+}
+.common-leaf::before,.common-leaf::after{
+  content:"";position:absolute;top:-17px;width:var(--s1);height:14px;border-radius:var(--sm);
+  background:var(--ink);box-shadow:0 0 0 1px var(--paper)
+}
+.common-leaf::before{left:18%}.common-leaf::after{right:18%}
+.common-leaf>span{font:650 var(--small)/1.25 var(--body);color:var(--ct-ink)}
+.common-leaf time{border-top:1px dashed var(--rule);width:100%;padding-top:var(--s2);margin-top:var(--s1);font-size:var(--tiny);color:var(--sub)}
+.common-start p{margin:0;color:var(--sub);font:550 var(--normal)/1.4 var(--body);max-width:19ch}
+.common-start .wc-object{width:72px;height:50px;justify-self:center;--primary:var(--ct-ink)}
+
+.common-goal{--ct-ink:var(--green);gap:var(--s1)}
+.common-goal .common-big{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:var(--s1) var(--s2)}
+.common-trail{display:block;width:min(100%,268px);height:auto;color:var(--ct-ink)}
+.common-goal small:last-child{color:var(--ct-ink);font-size:var(--small);font-variant-numeric:tabular-nums}
+
+.common-actions,.common-stepper{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:var(--s2);min-width:0}
+.common-stepper{flex-wrap:nowrap}
+.common-stepper .common-field{flex:1;text-align:center}
+.common-field{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);min-width:0}
+.common-field small{font-weight:620}
+#cc-body .common-field input{
+  width:100%;min-width:0;min-height:44px;padding:0 var(--s3);margin:0;box-sizing:border-box;color:var(--ink);
+  background:var(--page);border:1px solid var(--rule);border-radius:var(--wh-small);font:500 var(--normal)/1.4 var(--body)
+}
+#cc-body .common-field input:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+#cc-body .common-field input:disabled{opacity:.6}
+#cc-body .common-stepper input{appearance:textfield;text-align:center;font-weight:670;padding-inline:var(--s1)}
+#cc-body .common-stepper input::-webkit-inner-spin-button{appearance:none}
+#cc-body .common-tool .common-actions button{flex:1 1 0;min-width:44px;padding:var(--s1);text-align:center;gap:var(--s1)}
+#cc-body .common-tool .common-stepper button{flex:none;width:44px;padding:0;background:var(--soft)}
+#cc-body .common-stepper button:hover:enabled{background:var(--primary);color:var(--bt-on-accent)}
+#cc-body .common-tool button[data-common-toggle]{background:var(--primary);color:var(--bt-on-accent);font-weight:650}
+#cc-body .common-tool button[data-common-toggle]:hover{background:var(--deep)}
+#cc-body .common-actions button[data-common-reset]{border-color:var(--rule);color:var(--ink)}
+#cc-body .common-actions[role=group]{gap:var(--s1);background:var(--bt-tint);padding:var(--s1);border-radius:var(--sm)}
+#cc-body .common-actions button[data-common-preset]{color:var(--ink)}
+#cc-body .common-actions button[aria-pressed=true]{background:var(--soft);font-weight:650;box-shadow:inset 0 0 0 2px var(--primary)}
+#cc-body .common-actions button:disabled{opacity:.55}
+@container widget (max-width:270px){
+  #cc-body .common-field input{padding-inline:var(--s1)}
+  #cc-body .common-actions button{font-size:var(--tiny)}
+  .common-leaf .common-big{font-size:24px}
+}
+@media(pointer:coarse){
+  #cc-body .common-field input{font-size:var(--medium)}
+}
+@media(forced-colors:active),(prefers-contrast:more),print{
+  .common-stage{background:none}
+  .common-leaf,.common-dial{box-shadow:none}
+  .common-leaf{outline:1px solid currentColor}
+}
+@media print{
+  .common-stage{color:CanvasText;--ct-ink:CanvasText}
+  .common-stage :is(small,strong,span,time),.common-trail,.common-dial,.common-leaf{color:CanvasText;background:none}
+  .common-actions,.common-stepper,.common-field{display:none}
+}

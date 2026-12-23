@@ -1,0 +1,58 @@
+/* requests usage */
+
+/* ---- Feature queue: a short stack of tickets with priority tabs ---- */
+#cc-body [data-edition="requests"] .studio-lanes{gap:var(--s5)}
+#cc-body [data-edition="requests"] .studio-label{
+  display:block;padding-bottom:var(--s2);margin-bottom:var(--s3);
+  color:var(--sub);font:600 var(--tiny)/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+#cc-body [data-edition="requests"] .studio-entry{
+  position:relative;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s2);
+  padding:var(--s3) var(--s3) var(--s3) var(--s2);min-height:44px;
+  color:var(--ink);background:color-mix(in srgb,var(--paper) 94%,var(--ink));
+  border:1px solid var(--rule);border-radius:var(--small);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 70%,transparent),0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+#cc-body [data-edition="requests"] .studio-entry:hover{background:color-mix(in srgb,var(--paper) 88%,var(--primary))}
+#cc-body [data-edition="requests"] .studio-entry:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#cc-body [data-edition="requests"] .studio-entry .symbol:first-child{
+  box-sizing:content-box;flex:none;padding:var(--s1) var(--s2);margin-top:1px;
+  color:var(--bt-on-accent);background:var(--primary);border-radius:var(--wh-small)}
+#cc-body [data-edition="requests"] .studio-entry b{display:block;font:650 var(--normal)/1.3 var(--display);letter-spacing:-.01em}
+#cc-body [data-edition="requests"] .studio-context{margin-top:var(--s1);color:var(--sub);font-weight:400;line-height:1.45;-webkit-line-clamp:2}
+#cc-body [data-edition="requests"] .studio-entry small{display:block;margin-top:var(--s2);color:var(--sub);font-size:var(--tiny)}
+#cc-body [data-edition="requests"] .studio-note{
+  margin:0 0 var(--s3);padding:var(--s3);color:var(--sub);line-height:1.5;
+  border:1px dashed var(--rule);border-radius:var(--small);background:color-mix(in srgb,var(--paper) 96%,var(--ink))}
+#cc-body [data-edition="requests"] .wh-add{min-height:44px;margin-top:var(--s2)}
+@container widget (max-width:260px){
+  #cc-body [data-edition="requests"] .studio-entry{padding:var(--s2);gap:var(--s2)}
+  #cc-body [data-edition="requests"] .studio-lanes{gap:var(--s4)}
+}
+
+/* ---- Model usage: a ledger of runs with a rack-style spend meter ---- */
+#cc-body [data-edition="usage"] .studio-detail{
+  padding:var(--s3);margin:var(--s3) 0;gap:0;
+  background:color-mix(in srgb,var(--paper) 94%,var(--ink));
+  border:1px solid var(--rule);border-radius:var(--small);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
+#cc-body [data-edition="usage"] .studio-label{
+  color:var(--sub);font:600 var(--tiny)/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;padding-bottom:var(--s2)}
+#cc-body [data-edition="usage"] .studio-spend{
+  height:14px;padding:3px;box-sizing:border-box;margin:var(--s2) 0 var(--s3);border-radius:7px;
+  background:color-mix(in srgb,var(--ink) 12%,var(--paper));
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 35%,transparent)}
+#cc-body [data-edition="usage"] .studio-spend i{border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,var(--paper))}
+#cc-body [data-edition="usage"] .studio-spend i:first-child{background:var(--primary);box-shadow:0 0 6px color-mix(in srgb,var(--primary) 60%,transparent)}
+#cc-body [data-edition="usage"] .studio-spend i:nth-child(2){background:var(--green)}
+#cc-body [data-edition="usage"] .studio-pair{padding:var(--s2) 0;border-top:1px dotted var(--rule)}
+#cc-body [data-edition="usage"] .studio-total{
+  margin-top:var(--s1);padding-top:var(--s3);border-top:2px solid var(--ink)}
+#cc-body [data-edition="usage"] .studio-total b{font:700 var(--big)/1.2 var(--display);letter-spacing:-.03em}
+#cc-body [data-edition="usage"] .studio-check{padding:var(--s2) 0;border-top:1px dotted var(--rule)}
+#cc-body [data-edition="usage"] .studio-note{
+  padding:var(--s3);color:var(--sub);line-height:1.5;border:1px dashed var(--rule);border-radius:var(--small)}
+#cc-body [data-edition="usage"] .wh-add{min-height:44px}
+@container widget (max-width:260px){
+  #cc-body [data-edition="usage"] .studio-detail{padding:var(--s2)}
+  #cc-body [data-edition="usage"] .studio-total b{font-size:var(--medium)}
+}

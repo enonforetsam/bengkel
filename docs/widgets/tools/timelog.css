@@ -1,0 +1,115 @@
+/* Bengkel timelog: flat weekly timesheet. Colours come from the host with fallbacks. */
+#cc-body .common-tool[data-common-kind=timelog]{
+  --tl-ink:var(--ink,#18202f);--tl-muted:var(--muted,#5b6678);--tl-paper:var(--paper,#fff);
+  --tl-rule:var(--rule,#dde1e8);--tl-accent:var(--primary,#345fff);--tl-on:var(--bt-on-accent,#fff);
+  display:block;min-width:0;color:var(--tl-ink);overflow-wrap:anywhere;
+}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-root{container:timelog/inline-size;display:grid;gap:10px;min-width:0;font-size:13px;line-height:1.35}
+#cc-body .common-tool[data-common-kind=timelog] :is(.timelog-root,.timelog-root *){box-sizing:border-box;min-width:0}
+#cc-body .common-tool[data-common-kind=timelog] :is(ul,ol,p){margin:0;padding:0;list-style:none}
+#cc-body .common-tool[data-common-kind=timelog] :is(.timelog-time,.timelog-total,.timelog-share,.timelog-days){font-variant-numeric:tabular-nums}
+#cc-body .common-tool[data-common-kind=timelog] small,
+#cc-body .common-tool[data-common-kind=timelog] .timelog-note,
+#cc-body .common-tool[data-common-kind=timelog] .timelog-share{font-size:11px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Week switcher and total */
+#cc-body .common-tool[data-common-kind=timelog] .timelog-week{display:flex;align-items:center;gap:6px;border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-range{flex:1;display:grid;text-align:center}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-range strong{font-weight:620}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-total{color:var(--ink);font-size:28px;font-weight:650;line-height:1.1;letter-spacing:-.02em}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-sum span{font-size:11px;color:var(--tl-muted)}
+
+/* Seven day bars, Monday to Sunday */
+#cc-body .common-tool[data-common-kind=timelog] .timelog-bars{display:block;width:100%;height:40px;border-bottom:1px solid var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-bar{fill:var(--tl-muted);opacity:.4}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-bar.is-zero{opacity:.18}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-bar.is-today{fill:var(--tl-accent);opacity:1}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:-6px;text-align:center;font-size:10px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-days li{position:relative}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-days .is-today{color:var(--tl-accent);font-weight:700}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-d1{display:none;font-weight:inherit}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-d3{font-weight:inherit}
+
+/* Projects and entries */
+#cc-body .common-tool[data-common-kind=timelog] .timelog-projects{display:grid;gap:2px}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-projects li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.5em;gap:8px;align-items:baseline}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-more{display:block;font-size:11px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-time{text-align:right;font-weight:600;white-space:nowrap}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-list{max-height:16rem;overflow:auto;border-top:1px solid var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-dayhead{display:flex;justify-content:space-between;gap:8px;padding:8px 0 3px;font-size:11px;font-weight:650;color:var(--tl-muted);text-transform:uppercase;letter-spacing:.04em}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 0;border-top:1px solid var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-dayhead+.timelog-entry{border-top:0}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-main{display:grid}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-main span{font-size:12px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-ask{font-size:11px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-empty{display:grid;justify-items:start;gap:4px;padding:10px 0;border-top:1px solid var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-empty span{font-size:12px;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-empty .timelog-btn{margin-top:4px}
+
+/* Entry form: one flat section, no nested card */
+#cc-body .common-tool[data-common-kind=timelog] .timelog-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-field{display:grid;gap:3px;min-width:0}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-field small{font-weight:620;color:var(--tl-ink)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-field input{
+  width:100%;min-height:34px;padding:4px 8px;font:inherit;color:var(--tl-ink);background:var(--tl-paper);
+  border:1px solid var(--tl-rule);border-radius:6px;
+}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-field input::placeholder{color:var(--tl-muted);opacity:.8}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-error{min-height:0;font-size:12px;font-weight:600;color:var(--tl-ink)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-error:not(:empty){padding-left:8px;border-left:0;text-decoration:underline;text-decoration-color:var(--tl-accent);text-underline-offset:3px}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-row:empty{display:none}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-row{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Buttons */
+#cc-body .common-tool[data-common-kind=timelog] .timelog-btn{
+  min-height:32px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;color:var(--tl-ink);background:transparent;
+  border:1px solid var(--tl-rule);border-radius:6px;cursor:pointer;box-shadow:none;touch-action:manipulation;
+}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-btn:hover:enabled{border-color:var(--tl-accent);color:var(--tl-accent)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-btn:active:enabled{transform:translateY(1px);background:var(--tl-rule)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-btn:disabled{opacity:.45;cursor:not-allowed}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-primary{background:var(--tl-accent);border-color:var(--tl-accent);color:var(--tl-on)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-primary:hover:enabled{background:var(--tl-accent);color:var(--tl-on);filter:brightness(1.08)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-primary:active:enabled{background:var(--tl-accent);filter:brightness(.9)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-danger{border-color:var(--tl-ink);font-weight:700}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-icon{min-width:32px;padding:4px 0;font-size:16px;line-height:1}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-quiet{border-color:transparent;color:var(--tl-accent)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-entry .timelog-btn{min-height:28px;padding:2px 8px;border-color:transparent;color:var(--tl-muted)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-entry .timelog-btn:hover:enabled{border-color:var(--tl-rule);color:var(--tl-ink)}
+#cc-body .common-tool[data-common-kind=timelog] .timelog-entry .timelog-danger{border-color:var(--tl-ink);color:var(--tl-ink)}
+#cc-body .common-tool[data-common-kind=timelog] :is(.timelog-btn,.timelog-field input,.timelog-list):focus-visible{outline:2px solid var(--tl-accent);outline-offset:1px}
+
+/* Container sizes */
+@container timelog (min-width:300px){
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-wide{grid-column:1/-1}
+}
+@container timelog (min-width:380px){
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-entry{grid-template-columns:minmax(0,1fr) auto auto}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-acts{grid-column:auto}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-total{font-size:32px}
+}
+@container timelog (max-width:240px){
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-d3{display:none}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-d1{display:inline}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-projects li{grid-template-columns:minmax(0,1fr) auto}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-share{display:none}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-total{font-size:24px}
+}
+@media (pointer:coarse){
+  #cc-body .common-tool[data-common-kind=timelog] :is(.timelog-btn,.timelog-entry .timelog-btn){min-height:44px}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-icon{min-width:44px}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-field input{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){#cc-body .common-tool[data-common-kind=timelog] .timelog-btn{transition:none}}
+@media (forced-colors:active){
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-bar{fill:CanvasText}
+  #cc-body .common-tool[data-common-kind=timelog] .timelog-bar.is-today{fill:Highlight}
+}
+
+/* Picker sample (static, no live content) */
+.timelog-sample{display:block;color:var(--ink,#18202f)}
+.timelog-sample .timelog-sample-hot{fill:var(--primary,#345fff)}

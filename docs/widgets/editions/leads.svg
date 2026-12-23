@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Fanned rolodex on a graphite cradle -->
+<defs>
+<linearGradient id="leads-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e8e1d3"/></linearGradient>
+<linearGradient id="leads-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e3d6"/><stop offset="1" stop-color="#c6bdac"/></linearGradient>
+<linearGradient id="leads-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a7ab"/><stop offset="1" stop-color="#686c71"/></linearGradient>
+<linearGradient id="leads-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5e63"/><stop offset=".6" stop-color="#34373b"/><stop offset="1" stop-color="#202225"/></linearGradient>
+<linearGradient id="leads-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbf9"/><stop offset=".5" stop-color="#b7babc"/><stop offset="1" stop-color="#7a7e82"/></linearGradient>
+<radialGradient id="leads-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a241c" stop-opacity=".5"/><stop offset="1" stop-color="#2a241c" stop-opacity="0"/></radialGradient>
+<clipPath id="leads-clip"><rect width="256" height="156"/></clipPath>
+</defs>
+<ellipse cx="128" cy="183" rx="104" ry="9" fill="url(#leads-sh)"/>
+<g clip-path="url(#leads-clip)"><g transform="translate(136 160)">
+<g transform="rotate(-30)"><rect x="-48" y="-120" width="28" height="16" rx="3" fill="#b9b09e" stroke="#7d7566" stroke-opacity=".5"/><rect x="-56" y="-112" width="112" height="104" rx="6" fill="url(#leads-back)" stroke="#7d7566" stroke-opacity=".5"/><path d="M-50 -111h100" stroke="#fff" stroke-opacity=".7"/></g>
+<g transform="rotate(-19)"><rect x="-18" y="-120" width="28" height="16" rx="3" fill="#c4bba9" stroke="#7d7566" stroke-opacity=".5"/><rect x="-56" y="-112" width="112" height="104" rx="6" fill="url(#leads-back)" stroke="#7d7566" stroke-opacity=".5"/><path d="M-50 -111h100" stroke="#fff" stroke-opacity=".7"/></g>
+<g transform="rotate(-8)"><rect x="14" y="-120" width="28" height="16" rx="3" fill="#b9b09e" stroke="#7d7566" stroke-opacity=".5"/><rect x="-56" y="-112" width="112" height="104" rx="6" fill="#dcd5c6" stroke="#7d7566" stroke-opacity=".5"/><path d="M-50 -111h100" stroke="#fff" stroke-opacity=".8"/></g>
+<g transform="rotate(7)">
+<rect x="20" y="-121" width="30" height="16" rx="3" fill="var(--object-accent,#f04423)"/><path d="M24 -119.500h22" stroke="#fff" stroke-opacity=".45" stroke-width="1.500"/>
+<rect x="-53" y="-110" width="112" height="104" rx="6" fill="#a79f8e"/>
+<rect x="-56" y="-112" width="112" height="104" rx="6" fill="url(#leads-card)" stroke="#8d8576" stroke-opacity=".55"/>
+<path d="M-50 -111h100" stroke="#fff" stroke-width="1.500"/>
+<circle cx="-27" cy="-76" r="16.500" fill="#fff"/><circle cx="-28" cy="-77" r="16" fill="#e4dccd" stroke="#bfb6a5"/>
+<circle cx="-28" cy="-82" r="5.500" fill="#fff" fill-opacity=".9"/><circle cx="-28" cy="-83" r="5.500" fill="#c9c0af"/>
+<path d="M-38 -66q10 -13 20 0Z" fill="#c9c0af"/><path d="M-37 -92a16 16 0 0 1 17 -3" fill="none" stroke="#fff" stroke-width="1.500" stroke-opacity=".9"/>
+<rect x="-6" y="-91" width="50" height="7" rx="3.500" fill="#fff"/><rect x="-6" y="-92" width="50" height="7" rx="3.500" fill="#6f695d"/>
+<rect x="-6" y="-77" width="40" height="4.500" rx="2.200" fill="#fff"/><rect x="-6" y="-78" width="40" height="4.500" rx="2.200" fill="#a9a190"/>
+<rect x="-6" y="-67" width="30" height="4.500" rx="2.200" fill="#fff"/><rect x="-6" y="-68" width="30" height="4.500" rx="2.200" fill="#b9b19f"/>
+<path d="M-44 -50h88" stroke="#d3cab9"/><path d="M-44 -49h88" stroke="#fff"/>
+<circle cx="-38" cy="-38" r="3.200" fill="#8f8777"/><rect x="-28" y="-40" width="56" height="4.500" rx="2.200" fill="#b0a897"/>
+<circle cx="-38" cy="-25" r="3.200" fill="#8f8777"/><rect x="-28" y="-27" width="44" height="4.500" rx="2.200" fill="#b9b19f"/>
+</g></g></g>
+<path d="M52 142h152l14 12H38Z" fill="url(#leads-top)"/>
+<path d="M52 142h152" stroke="#fff" stroke-opacity=".55"/>
+<rect x="38" y="154" width="180" height="23" rx="5" fill="url(#leads-front)"/>
+<path d="M42 154.500h172" stroke="#fff" stroke-opacity=".4"/>
+<rect x="98" y="160" width="60" height="10" rx="2.500" fill="#1c1e20" stroke="#7a7e82" stroke-opacity=".7"/>
+<path d="M104 165h22M130 165h8" stroke="#d9d4c8" stroke-width="2" stroke-linecap="round" stroke-opacity=".8"/>
+<circle cx="52" cy="165.500" r="5.500" fill="url(#leads-metal)"/><circle cx="204" cy="165.500" r="5.500" fill="url(#leads-metal)"/>
+<path d="M49.500 165.500h5M201.500 165.500h5" stroke="#4a4d51" stroke-width="1.200"/>
+</svg>

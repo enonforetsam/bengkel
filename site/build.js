@@ -5,7 +5,10 @@ const path = require('node:path');
 const dist = path.join(__dirname, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
-for (const file of ['index.html', '404.html', 'landing.css', 'emoji-theme.css', 'landing.js', 'sample.js', 'icon.svg']) {
+for (const file of ['liquidGL.js','LICENSE']) {
+  fs.copyFileSync(path.join(__dirname,'vendor/liquidGL',file),path.join(dist,file==='LICENSE'?'liquidGL-LICENSE.txt':file));
+}
+for (const file of ['index.html', '404.html', 'landing.css', 'emoji-theme.css', 'landing.js', 'glass.js', 'sample.js', 'icon.svg']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(dist, file));
 }
 fs.cpSync(path.join(__dirname, '../web/fonts'), path.join(dist,'assets/fonts'), { recursive: true });

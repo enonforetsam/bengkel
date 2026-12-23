@@ -1,0 +1,37 @@
+/* orders batches */
+
+/* Orders: dispatch schedule as a stack of manifest slips */
+#cc-body [data-edition="orders"] .cmx-start strong{font-size:clamp(18px,3.4cqi,24px);color:var(--ink)}
+#cc-body [data-edition="orders"] .cmx-start p{max-width:36ch;color:var(--sub);padding-block:var(--s2) var(--s3)}
+#cc-body [data-edition="orders"] .cmx-manifest{grid-template-columns:minmax(52px,17%) minmax(0,1fr) auto;gap:var(--s3);padding-block:var(--s3);border-top:1px dashed var(--rule);border-radius:var(--wh-small);transition:none}
+#cc-body [data-edition="orders"] .cmx-manifest:first-child{border-top:0}
+#cc-body [data-edition="orders"] .cmx-date{justify-self:start;align-self:start;padding:2px var(--s2);border:1px solid var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--paper) 70%,var(--soft));color:var(--primary);font:650 var(--tiny)/1.4 var(--display);letter-spacing:.02em;text-transform:uppercase;box-shadow:0 1px 0 var(--rule)}
+#cc-body [data-edition="orders"] .cmx-shipment{gap:3px}
+#cc-body [data-edition="orders"] .cmx-title{color:var(--ink);font:670 var(--normal)/1.3 var(--display);letter-spacing:-.015em}
+#cc-body [data-edition="orders"] .cmx-quantity{padding:0 var(--s2);border-radius:var(--wh-small);background:var(--soft);color:var(--ink);font:680 var(--small)/1.5 var(--display);min-width:0;overflow-wrap:anywhere}
+#cc-body [data-edition="orders"] .cmx-flag{color:var(--sienna);font-weight:640;letter-spacing:.01em}
+#cc-body [data-edition="orders"] .cmx-state2 .cmx-date{color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+#cc-body [data-edition="orders"] .cmx-state2 .cmx-title{color:var(--sub);font-weight:600}
+#cc-body [data-edition="orders"] .cmx-manifest:hover:not(:disabled) .cmx-date{border-color:var(--primary)}
+@container widget (max-width:380px){
+  #cc-body [data-edition="orders"] .cmx-manifest{grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}
+  #cc-body [data-edition="orders"] .cmx-date{grid-column:1}
+}
+
+/* Batches: packing progress with parcel tally */
+#cc-body [data-edition="batches"] .cmx-start strong,#cc-body [data-edition="batches"] .cmx-feature{color:var(--ink);letter-spacing:-.035em}
+#cc-body [data-edition="batches"] .cmx-start p{max-width:36ch;color:var(--sub)}
+#cc-body [data-edition="batches"] .cmx-label{color:var(--sub);font:650 var(--tiny)/1.4 var(--display);letter-spacing:.08em;text-transform:uppercase}
+#cc-body [data-edition="batches"] .cmx-num strong{color:var(--ink);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="batches"] .cmx-meter{height:10px;border-radius:var(--wh-small);background:color-mix(in srgb,var(--ink) 12%,var(--paper));box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+#cc-body [data-edition="batches"] .cmx-meter i{background:linear-gradient(var(--green),color-mix(in srgb,var(--green) 70%,var(--ink)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 45%,transparent)}
+#cc-body [data-edition="batches"] .cmx-parcels{margin-block:var(--s2);border-radius:var(--wh-small);background:color-mix(in srgb,var(--soft) 55%,var(--paper));border-block:1px solid var(--rule);padding-block:var(--s3)}
+#cc-body [data-edition="batches"] .cmx-parcels b{color:var(--ink);font:650 var(--small)/1.2 var(--display)}
+#cc-body [data-edition="batches"] .cmx-packed svg,#cc-body [data-edition="batches"] .cmx-packed small{color:var(--green)}
+#cc-body [data-edition="batches"] .cmx-waiting svg,#cc-body [data-edition="batches"] .cmx-waiting small{color:var(--sienna)}
+#cc-body [data-edition="batches"] .cmx-checks .cmx-done{color:var(--green)}
+#cc-body [data-edition="batches"] .cmx-flag{color:var(--sienna);font-weight:640}
+@container widget (max-width:300px){
+  #cc-body [data-edition="batches"] .cmx-parcels,#cc-body [data-edition="batches"] .cmx-checks{grid-template-columns:minmax(0,1fr)}
+  #cc-body [data-edition="batches"] .cmx-parcels>span+span,#cc-body [data-edition="batches"] .cmx-checks>span+span{border-left:0;border-top:1px solid var(--rule)}
+}

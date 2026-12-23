@@ -1,0 +1,86 @@
+/* Saved panel finishes. Leave all original workspace and quick-add widgets alone. */
+#cc-body .widget[data-finish]{
+  --primary:var(--wf-light);--deep:var(--primary);--wh-accent:var(--primary);--wh-action:var(--primary);
+  --bt-accent:var(--primary);--bt-on-accent:#fff;--wf-edge:color-mix(in srgb,var(--object-accent) 20%,var(--rule));
+  --wf-tint:color-mix(in srgb,var(--object-accent) 7%,var(--paper));--bt-tint:var(--wf-tint)
+}
+:root[data-theme=dark] #cc-body .widget[data-finish]{--primary:var(--wf-dark);--bt-on-accent:#16191c}
+#cc-body .widget[data-finish] :is(input,progress,meter){accent-color:var(--primary)}
+#cc-body .widget[data-finish] .common-stage:not([data-mode=done]){--ct-ink:var(--primary)}
+#cc-body .widget[data-finish] [data-wc-area]{--wc-ink:var(--primary)}
+#cc-body .widget[data-finish] .wh-add{color:var(--deep)}
+#cc-body .widget[data-finish] button[data-common-toggle]{background-color:var(--primary);color:var(--bt-on-accent)}
+#cc-body .widget[data-finish] :is(textarea,input,select):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#cc-body .widget[data-finish] .common-tool .common-field input:focus-visible{border-color:var(--primary)}
+#cc-body .widget[data-finish] [data-common-kind=sticky] .common-sheet{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--object-accent) 76%,transparent)}
+#cc-body .widget[data-finish] .wh-strip .wh-trigger{color:var(--deep)}
+/* Neutral paper. Preserve state colours, the editable paper colour and data imagery. */
+#cc-body .widget[data-finish=basic]{
+  border:1px solid var(--wf-edge);border-radius:12px;background:var(--paper);
+  box-shadow:none;--wh-small:6px;--wh-round:7px;--wh-panel:10px
+}
+#cc-body .widget[data-finish=basic]>.surface{background:var(--paper);border-radius:inherit;box-shadow:none}
+#cc-body .widget[data-finish=basic] :is(.common-stage,.common-dial,.common-leaf,.cmx-start,.stu-empty,.teach-empty,.tut-empty,.wc-first,.rk-empty,.db-start){
+  border:none;background:none;box-shadow:none;color:var(--ink)
+}
+#cc-body .widget[data-finish=basic] .common-dial{color:var(--primary)}
+#cc-body .widget[data-finish=basic] .common-dial .common-big{color:var(--ink)}
+#cc-body .widget[data-finish=basic] .common-leaf{padding:var(--s1)}
+#cc-body .widget[data-finish=basic] .common-leaf::before,
+#cc-body .widget[data-finish=basic] .common-leaf::after,
+#cc-body .widget[data-finish=basic] :is(.wc-object,.common-trail,.cmx-art,.ins-art),#cc-body .widget[data-finish=basic] .common-sheet::after{display:none}
+#cc-body .widget[data-finish=basic] .wc-first{display:block;padding:var(--s2) 0}
+#cc-body .widget[data-finish=basic] .common-tool[data-common-kind=notepad] textarea{background:var(--paper);border:1px solid var(--wf-edge)}
+#cc-body .widget[data-finish=basic] :is(.common-tool,.common-tool button,.common-focus,.common-entry,.common-sheet,.common-tool input){
+  box-shadow:none;text-shadow:none;background-image:none
+}
+#cc-body .widget[data-finish=basic] .common-tool button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+#cc-body .widget[data-finish=basic] .common-tool [data-common-preset][aria-pressed=true]{
+  background-color:var(--wf-tint);color:var(--primary);border:1px solid var(--primary)
+}
+/* Basic retains the clock hands and numerical readouts without the scenery. */
+#cc-body .widget[data-finish=basic] .worldclock-dial{max-width:138px}
+#cc-body .widget[data-finish=basic] .worldclock-hand-m path:not(.worldclock-halo){stroke:var(--object-accent)}
+#cc-body .widget[data-finish=basic] .worldclock-dial :is(.worldclock-clouds,.worldclock-sun,.worldclock-sky,.worldclock-stars,.worldclock-moon,.worldclock-hill-b,.worldclock-hill-f){display:none}
+#cc-body .widget[data-finish=basic] .common-goal progress{position:static;clip-path:none;height:9px;width:min(72%,220px)}
+#cc-body .widget[data-finish=basic] .common-stage{min-height:0;padding-block:var(--s4)}
+#cc-body .widget[data-finish=basic] .common-dial{width:min(100%,152px)}
+#cc-body .widget[data-finish] .common-actions [data-common-preset][aria-pressed=true]{
+  background:var(--wf-tint);color:var(--primary);outline:1px solid var(--primary);outline-offset:-1px
+}
+#cc-body .widget[data-finish] .common-actions [data-common-preset]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* Satin shell and contrasting key edges. Depth remains inside the board footprint. */
+#cc-body .widget[data-finish="3d"]{
+  --wf-glint:rgb(255 255 255/.78);
+  border:1px solid color-mix(in srgb,var(--ink) 20%,var(--wf-edge));border-radius:20px;
+  background:linear-gradient(154deg,var(--paper) 35%,var(--wf-tint));
+  box-shadow:inset 0 1px 1px var(--wf-glint),inset 0 -3px 1px rgb(18 19 21/.13),
+    0 1px 1px rgb(15 17 22/.23),0 9px 19px -11px rgb(15 17 22/.4)
+}
+:root[data-theme=dark] #cc-body .widget[data-finish="3d"]{--wf-glint:rgb(255 255 255/.15)}
+#cc-body .widget[data-finish="3d"]>.surface{
+  border-radius:inherit;background:transparent;box-shadow:inset 0 1px 0 var(--wf-glint)
+}
+#cc-body .widget[data-finish="3d"] :is(.wc-beside,.wc-first,.cmx-start,.stu-empty,.teach-empty,.tut-empty,.rk-empty,.teach-lead)>.wc-object.edition-art{
+  width:clamp(72px,30cqi,162px);height:auto;max-width:42%;padding:0;background:transparent;overflow:visible
+}
+#cc-body .widget[data-finish="3d"] :is(.wc-first,.cmx-start,.stu-empty,.teach-empty,.tut-empty,.rk-empty,.teach-lead)>.wc-object.edition-art{
+  max-width:none;width:clamp(68px,27cqi,150px)
+}
+#cc-body .widget[data-finish="3d"] .wc-status>.wc-object{width:clamp(48px,18cqi,78px)}
+#cc-body .widget[data-finish="3d"] .common-actions button:enabled{
+  box-shadow:inset 0 1px 0 var(--wf-glint),inset 0 -2px 1px rgb(0 0 0/.18),0 2px 2px rgb(0 0 0/.08)
+}
+#cc-body .widget[data-finish="3d"] .common-actions button:enabled:active{box-shadow:inset 0 2px 3px rgb(0 0 0/.22)}
+@container widget (max-width:260px){
+  #cc-body .widget[data-finish="3d"] .surface .wc-object.edition-art{width:56px}
+}
+/* Widget settings */
+.wf-options{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-block:var(--s3)}
+#cc-dialog .wf-options label{margin:0;min-width:0;display:grid;gap:var(--s1);font:var(--wh-label)}
+#cc-dialog .wf-options select{min-height:44px;width:100%;min-width:0;margin:0}
+.wf-choice{position:relative;display:block;min-width:0}
+.wf-choice i{position:absolute;top:50%;left:12px;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;pointer-events:none}
+#cc-dialog .wf-choice select{padding-left:34px}
+@media(max-width:440px){.wf-options{grid-template-columns:1fr}}
+@media print{#cc-body .widget[data-finish]{box-shadow:none}}

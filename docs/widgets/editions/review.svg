@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Black code terminal, 3/4 view, lit from above left -->
+<defs>
+<radialGradient id="review-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="review-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3b3f"/><stop offset=".5" stop-color="#202125"/><stop offset="1" stop-color="#121316"/></linearGradient>
+<linearGradient id="review-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a5c62"/><stop offset="1" stop-color="#2e3035"/></linearGradient>
+<linearGradient id="review-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17181b"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+<linearGradient id="review-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1114"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+<linearGradient id="review-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="review-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8f94"/><stop offset="1" stop-color="#4b4d52"/></linearGradient>
+</defs>
+<ellipse cx="128" cy="174" rx="104" ry="11" fill="url(#review-shadow)"/>
+<!-- feet -->
+<path d="M56 156l30-2v10l-30 2z" fill="url(#review-foot)"/>
+<path d="M150 150l30-2v10l-30 2z" fill="url(#review-foot)"/>
+<!-- side, top, front -->
+<path d="M180 40l34-10v110l-34 10z" fill="url(#review-side)"/>
+<path d="M40 52l140-12 34-10-140 12z" fill="url(#review-top)"/>
+<path d="M40 52l140-12v110L40 160z" fill="url(#review-front)"/>
+<path d="M40 52l140-12 34-10" fill="none" stroke="#c9cbd0" stroke-opacity=".7" stroke-width="1"/>
+<path d="M41 54v104" stroke="#8d8f94" stroke-opacity=".5"/>
+<path d="M180 40v110" stroke="#000" stroke-opacity=".6"/>
+<!-- screen -->
+<path d="M50 62l120-10v76L50 138z" fill="#000" stroke="#4a4c51" stroke-width="1.2"/>
+<path d="M53 65l114-9.5v69.5L53 134.5z" fill="url(#review-screen)"/>
+<g transform="matrix(1 -.083 0 1 53 65)" font-family="monospace">
+<rect x="6" y="8" width="38" height="3.5" rx="1.7" fill="#8b8f96"/>
+<rect x="0" y="16" width="114" height="10" fill="#c9d1d9" fill-opacity=".07"/>
+<rect x="6" y="19" width="62" height="3.5" rx="1.7" fill="#b9bec6"/>
+<rect x="0" y="27" width="114" height="10" fill="#e0654c" fill-opacity=".28"/>
+<rect x="0" y="27" width="2.5" height="10" fill="var(--object-accent,#f04423)"/>
+<rect x="6" y="30" width="54" height="3.5" rx="1.7" fill="var(--object-accent,#f04423)"/>
+<rect x="0" y="38" width="114" height="10" fill="#4fbf8a" fill-opacity=".24"/>
+<rect x="0" y="38" width="2.5" height="10" fill="#6fd6a2"/>
+<rect x="6" y="41" width="30" height="3.5" rx="1.7" fill="#8fe3b8"/>
+<rect x="38" y="41" width="22" height="3.5" rx="1.7" fill="#c9f2dc"/>
+<rect x="0" y="49" width="114" height="10" fill="#4fbf8a" fill-opacity=".24"/>
+<rect x="0" y="49" width="2.5" height="10" fill="#6fd6a2"/>
+<rect x="6" y="52" width="70" height="3.5" rx="1.7" fill="#8fe3b8"/>
+<rect x="6" y="63" width="20" height="3.5" rx="1.7" fill="#8b8f96"/>
+<rect x="30" y="62" width="3" height="6" fill="#d7dbe0"/>
+</g>
+<path d="M50 62l120-10v76L50 138z" fill="url(#review-glass)"/>
+<!-- chin hardware -->
+<path d="M44 146l132-11.6" stroke="#000" stroke-opacity=".55" stroke-width="1"/>
+<circle cx="60" cy="150" r="2.6" fill="var(--object-accent,#f04423)"/>
+<circle cx="59.4" cy="149.4" r=".9" fill="#fff" fill-opacity=".7"/>
+<path d="M124 146.5l44-3.8M124 150l44-3.8M124 153.5l44-3.8" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7"/>
+<path d="M124 147.4l44-3.8" stroke="#fff" stroke-opacity=".12"/>
+</svg>

@@ -1,0 +1,109 @@
+/* A small paper object on the same dot grid as the timer. All dimensions inside
+   the sample are relative to its type so the narrow library keeps the drawing. */
+.wl-art:has(>.wl-sample){
+  height:144px;padding-top:var(--s4);
+  background-color:color-mix(in srgb,var(--wl-tone) 8%,var(--paper));
+  background-image:radial-gradient(color-mix(in srgb,var(--wl-tone) 18%,transparent) 1px,transparent 1px);
+  background-size:12px 12px
+}
+.wl-art.wl-notepad{--wl-tone:var(--bt-cobalt)}
+.wl-art.wl-sticky{--wl-tone:var(--bt-clay)}
+.wl-art.wl-checklist,.wl-art.wl-insights{--wl-tone:var(--bt-jade)}
+.wl-art.wl-htmlbox{--wl-tone:var(--bt-iris)}
+.wl-art.wl-calendar{--wl-tone:var(--bt-rose)}
+.wl-art.wl-database{--wl-tone:var(--primary)}
+.wl-art>.wl-sample{
+  --wl-pale:color-mix(in srgb,var(--wl-tone) 13%,var(--paper));
+  position:relative;display:grid;pointer-events:none;white-space:nowrap;
+  font:600 12px/1.25 var(--body);letter-spacing:-.015em;font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--paper);border-radius:var(--wh-small);box-shadow:var(--bt-shadow)
+}
+.wl-card:has(.wl-mark small) .wl-art:has(>.wl-sample){padding-top:32px}
+
+/* A top-bound pocket pad and a pencil with an exposed lead. */
+.wl-notepad>.wl-sample{
+  width:7em;height:7em;padding:1.15em .9em .65em;transform:rotate(-5deg);
+  background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),var(--wl-pale) calc(1.5em - 1px) 1.5em) 0 .9em,var(--paper)
+}
+.wl-notepad>.wl-sample::before{
+  content:"";position:absolute;top:-.35em;left:1em;width:5em;height:.9em;
+  background:radial-gradient(ellipse .13em .45em,var(--sub) 90%,transparent) 0 0/1em 100%
+}
+.wl-notepad>.wl-sample::after{
+  content:"";position:absolute;right:.15em;bottom:.2em;width:.68em;height:5.3em;
+  border-radius:.14em;transform:rotate(35deg);
+  clip-path:polygon(0 0,100% 0,100% 81%,50% 100%,0 81%);
+  background:linear-gradient(var(--bt-rose) 10%,var(--rule) 10% 17%,var(--wl-tone) 17% 81%,var(--bt-clay) 81% 93%,var(--ink) 93%)
+}
+.wl-notepad>.wl-sample b{font:680 1.18em/1 var(--display)}
+.wl-notepad>.wl-sample i{height:.25em;border-radius:1em;align-self:center;background:var(--sub);opacity:.56}
+.wl-notepad>.wl-sample i:nth-child(3){width:76%}
+.wl-notepad>.wl-sample i:last-child{width:49%}
+
+/* Lemon paper matches the actual sticky note, including the turned corner. */
+.wl-sticky>.wl-sample{
+  --wl-lemon:#fff0ab;--wl-pen:#252432;
+  transform:rotate(6deg);background:none;box-shadow:none;filter:drop-shadow(0 .35em .35em rgb(36 23 8 / .13))
+}
+.wl-sticky>.wl-sample>span{
+  display:grid;align-content:center;text-align:center;width:6.1em;height:5.7em;
+  color:var(--wl-pen);font:600 1.2em/1.3 var(--display);letter-spacing:-.035em;
+  background:linear-gradient(color-mix(in srgb,var(--wl-lemon) 75%,var(--wl-pen)) 0 0) bottom right/1.32em 1.32em no-repeat,var(--wl-lemon);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 1.32em),calc(100% - 1.32em) 100%,0 100%)
+}
+.wl-sticky>.wl-sample::after{
+  content:"";position:absolute;top:-.44em;left:25%;width:50%;height:1em;
+  transform:rotate(-12deg);background:color-mix(in srgb,var(--bt-clay) 24%,var(--paper));opacity:.8
+}
+.wl-sticky>.wl-sample b{font-size:1.6em}
+
+.wl-checklist>.wl-sample{padding:.85em 1.2em;gap:.65em}
+.wl-checklist>.wl-sample>span{display:flex;gap:.65em;align-items:center}
+.wl-checklist>.wl-sample>span::before{
+  content:"";width:1.28em;height:1.28em;box-sizing:border-box;border-radius:.35em;border:1px solid var(--sub)
+}
+.wl-checklist>.wl-sample>span:not(:last-child){color:var(--sub);text-decoration:line-through}
+.wl-checklist>.wl-sample>span:not(:last-child)::before{
+  content:"✓";text-align:center;font-weight:750;color:var(--bt-on-accent);background:var(--wl-tone);border:0
+}
+
+.wl-htmlbox>.wl-sample{width:10.5em;overflow:hidden;text-align:center}
+.wl-htmlbox>.wl-sample::before{
+  content:"";height:1.5em;background:
+    radial-gradient(circle at 1em 50%,var(--bt-rose) .2em,transparent .24em),
+    radial-gradient(circle at 1.8em 50%,var(--bt-clay) .2em,transparent .24em),
+    radial-gradient(circle at 2.6em 50%,var(--bt-jade) .2em,transparent .24em),var(--wl-pale)
+}
+.wl-htmlbox>.wl-sample>span{padding:.63em 0;font:600 .98em/1.25 var(--bt-mono);color:var(--wl-tone);border-bottom:var(--wh-border)}
+.wl-htmlbox>.wl-sample b{color:var(--ink)}
+.wl-htmlbox>.wl-sample strong{font:680 1.85em/1.45 var(--display);letter-spacing:-.05em}
+
+.wl-calendar>.wl-sample{width:10.5em;text-align:center}
+.wl-calendar>.wl-sample b{
+  border-radius:inherit;border-end-start-radius:0;border-end-end-radius:0;
+  background:var(--wl-tone);color:var(--bt-on-accent);font:680 1.1em/1.85 var(--display)
+}
+.wl-calendar>.wl-sample>span{display:grid;grid-template-columns:repeat(7,1fr);padding:.45em;font-size:.87em;line-height:1.55}
+.wl-calendar>.wl-sample>span>span:nth-child(12){border-radius:50%;background:var(--wl-tone);color:var(--bt-on-accent)}
+
+.wl-database>.wl-sample{width:10em;grid-template-columns:1fr auto;overflow:hidden;gap:1px;background:var(--rule)}
+.wl-database>.wl-sample>*{background:var(--paper);padding:.32em .87em}
+.wl-database>.wl-sample>b{background:var(--wl-pale);color:var(--wl-tone)}
+.wl-database>.wl-sample>:nth-child(even){text-align:right}
+
+.wl-insights>.wl-sample{width:10em;grid-template-columns:1fr auto;align-items:center;padding:.75em 1em}
+.wl-insights>.wl-sample>span:first-child{grid-column:1/-1;color:var(--sub)}
+.wl-insights>.wl-sample>b{font:680 1.9em/1.3 var(--display);letter-spacing:-.05em}
+.wl-insights>.wl-sample>span:nth-child(3){font-size:.87em;color:var(--wl-tone);background:var(--wl-pale);border-radius:1em;padding:.25em .5em}
+.wl-insights .wl-bars{display:flex;grid-column:1/-1;align-items:end;gap:.28em;height:1.8em;margin-top:.25em}
+.wl-insights .wl-bars i{flex:1;height:45%;border-radius:.18em .18em 0 0;background:var(--wl-tone)}
+.wl-insights .wl-bars i:nth-child(even){height:68%}
+.wl-insights .wl-bars i:nth-child(3){height:34%}
+.wl-insights .wl-bars i:nth-child(5){height:81%}
+.wl-insights .wl-bars i:last-child{height:100%}
+
+@container work (max-width:610px){
+  .wl-art:has(>.wl-sample),.wl-card:has(.wl-mark small) .wl-art:has(>.wl-sample){height:auto;padding:var(--s2)}
+  .wl-art>.wl-sample{font-size:7px}
+  .wl-art:is(.wl-notepad,.wl-sticky,.wl-checklist)>.wl-sample{font-size:9px}
+}

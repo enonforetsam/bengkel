@@ -1,0 +1,29 @@
+/* Anchor to the slash, outside the clipping regions of a reader or board. */
+#pg-slash{
+  position:fixed;z-index:5010;display:flex;flex-direction:column;width:292px;padding:5px;
+  background:var(--paper);color:var(--ink);border:var(--wh-frame,var(--edge));
+  border-radius:var(--wh-popup);box-shadow:var(--wh-elevation);user-select:none;-webkit-user-select:none
+}
+.pg-slash-head{
+  display:flex;justify-content:space-between;align-items:center;padding:6px 10px 9px;
+  color:var(--sub);font-size:var(--tiny);font-weight:600
+}
+.pg-slash-head span{font-weight:500}
+#pg-options{min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#pg-options [role=option]{
+  cursor:pointer;display:flex;align-items:center;gap:11px;min-height:39px;padding:6px 10px;
+  border-radius:var(--sm);color:var(--ink);font-size:var(--small);font-weight:500;line-height:1.35
+}
+#pg-options [aria-selected=true]{background:var(--soft);color:var(--deep)}
+#pg-options i{
+  display:grid;place-items:center;width:24px;flex:none;font-size:15px;
+  font-style:normal;font-weight:700;letter-spacing:-.04em
+}
+#pg-options [role=option]>span{overflow-wrap:anywhere}
+#pg-options small{margin-left:auto;display:flex;flex:none;align-items:center;color:var(--sub);font:500 var(--tiny)/1.2 ui-monospace,monospace}
+#pg-options small .symbol{width:14px;height:14px}
+@media(pointer:coarse){
+  #pg-options [role=option]{min-height:44px}
+  .pg-slash-head span{display:none}
+}
+@media(forced-colors:active){#pg-options [aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

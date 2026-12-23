@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- receipt printer feeding a rippled, perforated paper strip -->
+<defs>
+<radialGradient id="receipts-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2b2723" stop-opacity=".4"/><stop offset=".6" stop-color="#2b2723" stop-opacity=".15"/><stop offset="1" stop-color="#2b2723" stop-opacity="0"/></radialGradient>
+<linearGradient id="receipts-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d9d6"/><stop offset=".5" stop-color="#bfbfbc"/><stop offset="1" stop-color="#a5a5a2"/></linearGradient>
+<linearGradient id="receipts-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a48"/><stop offset=".5" stop-color="#383736"/><stop offset="1" stop-color="#262524"/></linearGradient>
+<linearGradient id="receipts-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2e2d"/><stop offset="1" stop-color="#1c1b1a"/></linearGradient>
+<linearGradient id="receipts-paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ece6da"/></linearGradient>
+<linearGradient id="receipts-wave" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="108" spreadMethod="repeat"><stop offset="0" stop-color="#6b6254" stop-opacity="0"/><stop offset=".5" stop-color="#6b6254" stop-opacity=".2"/><stop offset="1" stop-color="#6b6254" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="124" cy="192" rx="92" ry="6" fill="url(#receipts-sh)"/>
+<!-- printer body -->
+<polygon points="200,44 224,26 224,74 200,92" fill="url(#receipts-side)"/>
+<rect x="36" y="44" width="164" height="48" rx="4" fill="url(#receipts-front)"/>
+<polygon points="36,44 60,26 224,26 200,44" fill="url(#receipts-top)"/>
+<polyline points="36,44 200,44 224,26" fill="none" stroke="#fff" stroke-opacity=".7"/>
+<rect x="48" y="45" width="140" height="7" rx="2" fill="#0f0e0d"/>
+<circle cx="186" cy="74" r="4" fill="var(--object-accent,#f04423)"/>
+<circle cx="186" cy="74" r="4" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<rect x="46" y="72" width="26" height="5" rx="2.5" fill="#6d6b68"/>
+<rect x="46" y="72" width="26" height="1.5" rx=".75" fill="#fff" opacity=".25"/>
+<g fill="#131211"><rect x="150" y="68" width="22" height="2"/><rect x="150" y="73" width="22" height="2"/><rect x="150" y="78" width="22" height="2"/></g>
+<!-- paper strip -->
+<path d="M58,50 L176,50 C179,80 172,102 176,128 C180,152 172,172 177,186 L167,191 L157,186 L147,191 L137,186 L127,191 L117,186 L107,191 L97,186 L87,191 L77,186 L67,191 L57,186 C53,168 61,150 55,126 C51,100 59,76 58,50 Z" fill="url(#receipts-paper)"/>
+<path d="M58,50 L176,50 C179,80 172,102 176,128 C180,152 172,172 177,186 L57,186 C53,168 61,150 55,126 C51,100 59,76 58,50 Z" fill="url(#receipts-wave)"/>
+<path d="M58,50 C59,76 51,100 55,126 C61,150 53,168 57,186" fill="none" stroke="#fff" stroke-width="1.2"/>
+<line x1="56" y1="170" x2="177" y2="170" stroke="#9a9182" stroke-width="1" stroke-dasharray="2 3"/>
+<!-- printed lines -->
+<g fill="#3a3733">
+<rect x="70" y="66" width="46" height="3" rx="1"/>
+<rect x="70" y="78" width="56" height="2.4" rx="1" opacity=".7"/><rect x="146" y="78" width="18" height="2.4" rx="1" opacity=".7"/>
+<rect x="70" y="88" width="48" height="2.4" rx="1" opacity=".7"/><rect x="146" y="88" width="18" height="2.4" rx="1" opacity=".7"/>
+<rect x="70" y="98" width="52" height="2.4" rx="1" opacity=".7"/><rect x="150" y="98" width="14" height="2.4" rx="1" opacity=".7"/>
+<rect x="70" y="112" width="94" height="1" opacity=".5"/>
+</g>
+<text x="70" y="132" font-family="monospace" font-size="9" font-weight="700" fill="#3a3733">TOTAL</text>
+<text x="164" y="132" text-anchor="end" font-family="monospace" font-size="11" font-weight="700" fill="var(--object-accent,#f04423)">24.50</text>
+<g fill="#3a3733"><rect x="70" y="144" width="1.4" height="14"/><rect x="73" y="144" width="2.6" height="14"/><rect x="78" y="144" width="1.4" height="14"/><rect x="82" y="144" width="3.6" height="14"/><rect x="88" y="144" width="1.4" height="14"/><rect x="92" y="144" width="2.4" height="14"/><rect x="97" y="144" width="1.4" height="14"/><rect x="101" y="144" width="3" height="14"/><rect x="107" y="144" width="1.4" height="14"/><rect x="111" y="144" width="2.6" height="14"/></g>
+</svg>

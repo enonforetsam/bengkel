@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Graphite release console with three recessed indicator lights -->
+<defs>
+<radialGradient id="tests-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="tests-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6d73"/><stop offset=".55" stop-color="#46484d"/><stop offset="1" stop-color="#34363a"/></linearGradient>
+<linearGradient id="tests-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c2d31"/><stop offset="1" stop-color="#1f2024"/></linearGradient>
+<linearGradient id="tests-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17181b"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+<radialGradient id="tests-well" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#050506"/><stop offset="1" stop-color="#1b1c1f"/></radialGradient>
+<radialGradient id="tests-glow" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#e9e2cf"/><stop offset="1" stop-color="#a9a28f"/></radialGradient>
+<radialGradient id="tests-glow3" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd9cf"/><stop offset=".5" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="#a3200c"/></radialGradient>
+<linearGradient id="tests-knob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f0"/><stop offset="1" stop-color="#9c9ea3"/></linearGradient>
+</defs>
+<ellipse cx="130" cy="150" rx="108" ry="19" fill="url(#tests-shadow)"/>
+<!-- body thickness -->
+<path d="M28 92l80 32v30L28 122z" fill="url(#tests-left)"/>
+<path d="M108 124l122-40v30l-122 40z" fill="url(#tests-right)"/>
+<path d="M108 124v30" stroke="#000" stroke-opacity=".6"/>
+<path d="M28 92v30" stroke="#9a9ca1" stroke-opacity=".5"/>
+<path d="M28 122l80 32 122-40" fill="none" stroke="#000" stroke-opacity=".5"/>
+<!-- top deck -->
+<path d="M28 92L150 58l80 26-122 40z" fill="url(#tests-top)"/>
+<path d="M28 92L150 58l80 26" fill="none" stroke="#d7d8dc" stroke-opacity=".75"/>
+<path d="M28 92l80 32 122-40" fill="none" stroke="#fff" stroke-opacity=".18"/>
+<!-- recessed lights -->
+<g>
+<ellipse cx="82.5" cy="95" rx="16" ry="8.6" fill="#8a8c92"/>
+<ellipse cx="82.5" cy="93.4" rx="15" ry="8" fill="url(#tests-well)"/>
+<ellipse cx="82.5" cy="94" rx="10.5" ry="5.6" fill="url(#tests-glow)"/>
+<ellipse cx="79.5" cy="92" rx="4" ry="1.7" fill="#fff" fill-opacity=".8"/>
+<ellipse cx="113" cy="86.6" rx="16" ry="8.6" fill="#8a8c92"/>
+<ellipse cx="113" cy="85" rx="15" ry="8" fill="url(#tests-well)"/>
+<ellipse cx="113" cy="85.6" rx="10.5" ry="5.6" fill="url(#tests-glow)"/>
+<ellipse cx="110" cy="83.6" rx="4" ry="1.7" fill="#fff" fill-opacity=".8"/>
+<ellipse cx="143.5" cy="78" rx="16" ry="8.6" fill="#8a8c92"/>
+<ellipse cx="143.5" cy="76.4" rx="15" ry="8" fill="url(#tests-well)"/>
+<ellipse cx="143.5" cy="77" rx="10.5" ry="5.6" fill="url(#tests-glow3)"/>
+<ellipse cx="140.5" cy="75" rx="4" ry="1.7" fill="#fff" fill-opacity=".75"/>
+</g>
+<!-- slider slot and knob -->
+<path d="M104 110l85-24" stroke="#fff" stroke-opacity=".22" stroke-width="8" stroke-linecap="round"/>
+<path d="M104 109l85-24" stroke="#08090a" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="146" cy="95" rx="9" ry="5.5" fill="url(#tests-knob)"/>
+<ellipse cx="146" cy="93.6" rx="9" ry="5" fill="url(#tests-knob)" stroke="#fff" stroke-opacity=".7" stroke-width=".7"/>
+<path d="M143 94.4l6-1.8" stroke="#3b3d41" stroke-width="1.2" stroke-linecap="round"/>
+<!-- tick marks and screws -->
+<path d="M70 111l1.5.6M82 115l1.5.6M94 119l1.5.6M200 80l1.5-.5M212 76.4l1.5-.5" stroke="#d7d8dc" stroke-opacity=".6" stroke-width="1.3"/>
+<circle cx="46" cy="94" r="2" fill="#1d1e21"/><path d="M45 94l2-.6" stroke="#8b8d92" stroke-width=".6"/>
+<circle cx="210" cy="82" r="2" fill="#1d1e21"/><path d="M209 82l2-.6" stroke="#8b8d92" stroke-width=".6"/>
+<!-- front vents -->
+<path d="M44 108l48 19.2M44 113l48 19.2" stroke="#050506" stroke-width="2" stroke-linecap="round"/>
+<path d="M44 109.2l48 19.2" stroke="#fff" stroke-opacity=".08"/>
+</svg>

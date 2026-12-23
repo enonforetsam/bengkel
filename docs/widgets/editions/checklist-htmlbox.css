@@ -1,0 +1,27 @@
+/* checklist htmlbox */
+/* Checklist: enamel ledger rows with machined square tick keys */
+#cc-body [data-edition="checklist"] .common-meter{padding-block:var(--s2);gap:var(--s3);border-bottom:2px solid var(--ink)}
+#cc-body [data-edition="checklist"] .common-meter small{font:700 var(--tiny)/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+#cc-body [data-edition="checklist"] .common-meter progress{height:8px;accent-color:var(--primary);border-radius:2px}
+#cc-body [data-edition="checklist"] .common-line{border-bottom:1px solid var(--rule);transition:none}
+#cc-body [data-edition="checklist"] .common-line:has(:checked){background:color-mix(in srgb,var(--primary) 6%,transparent)}
+#cc-body [data-edition="checklist"] .common-line input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:var(--wh-small);border:1.5px solid var(--ink);background:linear-gradient(160deg,var(--paper),var(--soft));box-shadow:0 2px 0 var(--rule),inset 0 1px 0 var(--paper);display:grid;place-content:center}
+#cc-body [data-edition="checklist"] .common-line input[type=checkbox]:checked{background:var(--primary);border-color:var(--primary);box-shadow:0 1px 0 var(--rule),inset 0 1px 0 color-mix(in srgb,var(--bt-on-accent) 40%,transparent)}
+#cc-body [data-edition="checklist"] .common-line input[type=checkbox]:checked::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--bt-on-accent);border-width:0 3px 3px 0;transform:rotate(45deg)}
+#cc-body [data-edition="checklist"] .common-line input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cc-body [data-edition="checklist"] .common-line label{width:44px;flex:none}
+#cc-body [data-edition="checklist"] .common-entry{margin-top:var(--s2);padding:var(--s1) var(--s2);border:1.5px dashed var(--rule);border-radius:var(--wh-small);background:var(--page)}
+#cc-body [data-edition="checklist"] .common-entry:focus-within{border-style:solid;border-color:var(--ink)}
+#cc-body [data-edition="checklist"] .common-entry [data-common-entry]{font:500 var(--normal)/1.4 var(--body)}
+#cc-body [data-edition="checklist"] .common-entry button:not(:disabled){background:var(--primary);color:var(--bt-on-accent);border-radius:var(--wh-small)}
+/* HTML box: machined editor and printed-page preview */
+#cc-body [data-edition="htmlbox"] .common-tool [data-common-html]{font:500 var(--small)/1.6 var(--bt-mono,monospace);color:var(--ink);background:var(--page);border:1.5px solid var(--ink);border-radius:var(--wh-small);padding:var(--s3);box-shadow:inset 0 2px 0 var(--rule);tab-size:2}
+#cc-body [data-edition="htmlbox"] .common-tool [data-common-html]::placeholder{color:var(--sub)}
+#cc-body [data-edition="htmlbox"] .common-tool [data-common-html]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#cc-body [data-edition="htmlbox"] .common-preview{padding:var(--s4);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:var(--wh-small);box-shadow:0 2px 0 var(--rule)}
+#cc-body [data-edition="htmlbox"] .common-preview :is(pre,code){background:var(--soft);border-radius:var(--wh-small);padding:.1em .4em}
+#cc-body [data-edition="htmlbox"] .common-preview blockquote{margin-inline:0;background:var(--soft)}
+#cc-body [data-edition="htmlbox"] .common-codebar{gap:var(--s3);padding-top:var(--s2);border-top:2px solid var(--ink);flex-wrap:wrap}
+#cc-body [data-edition="htmlbox"] .common-codebar small{flex:1 1 12ch;min-width:0;color:var(--sub);font:var(--tiny)/1.4 var(--body)}
+#cc-body [data-edition="htmlbox"] .common-codebar button{min-height:44px;padding-inline:var(--s4);font-weight:650;border:1.5px solid var(--ink);border-radius:var(--wh-small);background:var(--soft);color:var(--ink)}
+#cc-body [data-edition="htmlbox"] .common-codebar button:hover{background:var(--primary);border-color:var(--primary);color:var(--bt-on-accent)}

@@ -1,0 +1,80 @@
+/* due revision */
+
+/* Due: a typed assignment slip with a ledger-style meter and ruled rows. */
+#cc-body [data-edition="due"] .stu-meter {
+  gap:var(--s1) var(--s3);padding:var(--s3);margin-bottom:var(--s3);color:var(--ink);
+  background:linear-gradient(color-mix(in srgb,var(--paper) 88%,var(--page)),color-mix(in srgb,var(--paper) 70%,var(--soft)));
+  border:1px solid var(--rule);border-radius:var(--wh-small);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 90%,white),0 1px 0 var(--rule),0 3px 0 -1px color-mix(in srgb,var(--rule) 55%,transparent)
+}
+#cc-body [data-edition="due"] .stu-caption {
+  color:var(--sub);font-size:var(--tiny);font-weight:650;letter-spacing:.08em;text-transform:uppercase
+}
+#cc-body [data-edition="due"] .stu-meter>b {
+  color:var(--ink);font-family:var(--display);font-size:var(--big);letter-spacing:-.02em;font-variant-numeric:tabular-nums
+}
+#cc-body [data-edition="due"] .stu-meter progress {
+  height:8px;margin-top:var(--s1);border-radius:var(--wh-small);background:color-mix(in srgb,var(--rule) 80%,var(--page));
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 22%,transparent)
+}
+#cc-body [data-edition="due"] .stu-meter progress::-webkit-progress-bar {background:color-mix(in srgb,var(--rule) 80%,var(--page));border-radius:var(--wh-small)}
+#cc-body [data-edition="due"] .stu-meter progress::-webkit-progress-value {
+  background:linear-gradient(var(--primary),color-mix(in srgb,var(--primary) 78%,var(--deep)));border-radius:var(--wh-small)
+}
+#cc-body [data-edition="due"] .stu-meter progress::-moz-progress-bar {background:var(--primary);border-radius:var(--wh-small)}
+#cc-body [data-edition="due"] .stu-line {
+  min-height:44px;padding:var(--s3) var(--s2);border-top:1px dashed var(--rule);border-radius:var(--wh-small);
+  color:var(--ink);gap:var(--s3);align-items:center
+}
+#cc-body [data-edition="due"] .stu-line:hover {background:color-mix(in srgb,var(--primary) 8%,transparent)}
+#cc-body [data-edition="due"] .stu-line b {color:var(--ink);font-family:var(--display);font-weight:640;line-height:1.3}
+#cc-body [data-edition="due"] .stu-line small {color:var(--sub);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="due"] .stu-line .stu-priority {color:var(--sienna);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#cc-body [data-edition="due"] .stu-empty {
+  padding:var(--s4);margin-bottom:var(--s3);gap:var(--s1);text-align:center;justify-items:center;
+  border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--paper) 80%,var(--soft))
+}
+#cc-body [data-edition="due"] .stu-empty b {font-family:var(--display);font-size:var(--big);color:var(--ink)}
+#cc-body [data-edition="due"] .stu-empty p {color:var(--sub);max-width:34ch}
+#cc-body [data-edition="due"] .stu-add {margin-top:var(--s2);justify-content:center;border-radius:var(--wh-small)}
+@container widget (max-width:240px) {
+  #cc-body [data-edition="due"] .stu-meter {padding:var(--s2)}
+  #cc-body [data-edition="due"] .stu-meter>b {font-size:var(--big)}
+  #cc-body [data-edition="due"] .stu-line {padding-inline:var(--s1)}
+}
+
+/* Revision: a flash card on a small stack, with a ruled scratch area. */
+#cc-body [data-edition="revision"] .stu-face {
+  padding:var(--s3) var(--s4);color:var(--ink);
+  background:linear-gradient(color-mix(in srgb,var(--paper) 92%,white),var(--paper));
+  border:1px solid var(--rule);border-radius:var(--wh-small);
+  box-shadow:0 2px 0 -0px var(--paper),0 3px 0 var(--rule),0 6px 0 -2px var(--paper),0 7px 0 -2px var(--rule)
+}
+#cc-body [data-edition="revision"] .stu-cap {
+  flex-wrap:wrap;color:var(--sub);font-size:var(--tiny);font-weight:650;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px dashed var(--rule);padding-bottom:var(--s2)
+}
+#cc-body [data-edition="revision"] .stu-cap span:last-child {color:var(--primary);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="revision"] .stu-face strong {
+  color:var(--ink);font-family:var(--display);line-height:1.3;margin-block:var(--s4)
+}
+#cc-body [data-edition="revision"] .stu-back {background:linear-gradient(var(--paper),color-mix(in srgb,var(--green) 8%,var(--paper)))}
+#cc-body [data-edition="revision"] .stu-back small {color:var(--sub);letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+#cc-body [data-edition="revision"] .stu-back b {color:var(--green)}
+#cc-body [data-edition="revision"] .stu-response {color:var(--ink);line-height:1.45}
+#cc-body [data-edition="revision"] .stu-attempt textarea {
+  min-height:44px;color:var(--ink);background:color-mix(in srgb,var(--page) 70%,var(--paper));
+  border:1px solid var(--rule);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 14%,transparent)
+}
+#cc-body [data-edition="revision"] .stu-actions {padding-block:var(--s4) var(--s2);gap:var(--s2)}
+#cc-body [data-edition="revision"] .stu-open {color:var(--sub);border-top:1px dashed var(--rule);border-radius:0}
+#cc-body [data-edition="revision"] .stu-empty {
+  padding:var(--s4);margin-bottom:var(--s3);gap:var(--s1);border:1px dashed var(--rule);
+  border-radius:var(--wh-small);background:color-mix(in srgb,var(--paper) 80%,var(--soft))
+}
+#cc-body [data-edition="revision"] .stu-empty b {font-family:var(--display);font-size:var(--big);color:var(--ink)}
+#cc-body [data-edition="revision"] .stu-empty p {color:var(--sub)}
+@container widget (max-width:240px) {
+  #cc-body [data-edition="revision"] .stu-face {padding:var(--s2) var(--s3)}
+  #cc-body [data-edition="revision"] .stu-actions button {flex-basis:100%}
+}

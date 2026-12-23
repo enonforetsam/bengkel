@@ -1,0 +1,31 @@
+/* balance hours */
+
+/* Outstanding: an invoice ledger on paper, with a ruled total */
+#cc-body [data-edition="balance"] .studio-lead b{font:650 var(--big)/1.2 var(--display);letter-spacing:-.02em}
+#cc-body [data-edition="balance"] .studio-label{color:var(--sub);font-size:var(--tiny);font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+#cc-body [data-edition="balance"] .studio-ledger{
+  padding:var(--s2) var(--s3);margin-bottom:var(--s3);border:1px solid var(--rule);border-radius:6px;
+  background:linear-gradient(var(--paper),color-mix(in srgb,var(--paper) 90%,var(--soft)));
+  box-shadow:0 1px 0 var(--rule),inset 0 1px 0 color-mix(in srgb,var(--paper) 60%,#fff)}
+#cc-body [data-edition="balance"] .studio-pair{border-top:1px dotted var(--rule);padding:var(--s2) 0;color:var(--ink)}
+#cc-body [data-edition="balance"] .studio-pair>span{color:var(--sub)}
+#cc-body [data-edition="balance"] .studio-total{border-top:2px solid var(--ink);margin-top:var(--s1);padding-top:var(--s3)}
+#cc-body [data-edition="balance"] .studio-total b{font-size:var(--big);color:var(--primary)}
+#cc-body [data-edition="balance"] .studio-link{min-height:44px;color:var(--primary);font-weight:600}
+#cc-body [data-edition="balance"] .studio-note{padding:var(--s3);margin-bottom:var(--s3);border:1px dashed var(--rule);border-radius:6px;background:color-mix(in srgb,var(--soft) 55%,transparent)}
+
+/* Retainer hours: a dial-like week strip and a tidy allowance sheet */
+#cc-body [data-edition="hours"] .studio-hours{gap:var(--s3);margin-bottom:var(--s3)}
+#cc-body [data-edition="hours"] .studio-label{color:var(--sub);font-size:var(--tiny);font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+#cc-body [data-edition="hours"] .studio-days{margin-top:var(--s2);border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--paper) 92%,var(--soft))}
+#cc-body [data-edition="hours"] .studio-days>span{color:var(--sub);min-width:0}
+#cc-body [data-edition="hours"] .studio-days b{font:650 var(--normal)/1.1 var(--display);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="hours"] .studio-booking{min-height:44px;color:var(--bt-on-accent);background:var(--primary);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 28%,transparent)}
+#cc-body [data-edition="hours"] .studio-pair{border-top:1px dotted var(--rule);padding:var(--s2) 0}
+#cc-body [data-edition="hours"] .studio-ledger{padding:var(--s2) 0 var(--s3);border-top:2px solid var(--ink)}
+#cc-body [data-edition="hours"] .studio-total b{font-size:var(--big);color:var(--primary)}
+#cc-body [data-edition="hours"] .studio-note{padding-left:var(--s3);color:var(--sub)}
+@container widget (max-width:300px){
+  #cc-body [data-edition="hours"] .studio-days>span{font-size:var(--tiny)}
+  #cc-body [data-edition="hours"] .studio-days b{font-size:var(--small)}
+}

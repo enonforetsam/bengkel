@@ -1,0 +1,42 @@
+/* Bengkel worldclock: flat filled dial. Night keeps a dark sky and golden moon in either theme. */
+.worldclock-root{display:grid;gap:var(--s3);min-width:0;container-type:inline-size}
+.worldclock-dial{display:block;width:100%;max-width:240px;height:auto;margin-inline:auto;overflow:visible}
+.worldclock-ring{fill:var(--paper);stroke:var(--rule);stroke-width:2}
+.worldclock-tick{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.worldclock-tick-q{stroke-width:3.5}
+.worldclock-sky{fill:var(--soft)}
+[data-phase="dawn"] .worldclock-sky,[data-phase="dusk"] .worldclock-sky{fill:var(--soft);fill:color-mix(in srgb,var(--sienna) 38%,var(--paper))}
+[data-phase="night"] .worldclock-sky{fill:#182244}
+.worldclock-sun{fill:var(--sienna)}
+[data-phase="day"] .worldclock-sun{fill:#ed9034}
+.worldclock-glow{opacity:.3}
+.worldclock-moon{fill:#f9e5ae}
+.worldclock-crater{fill:#ddc993}
+.worldclock-stars{fill:#fff;display:none}
+[data-phase="night"] .worldclock-stars{display:block}
+.worldclock-clouds{fill:var(--paper);display:none}
+[data-phase="day"] .worldclock-clouds{display:block}
+.worldclock-hill-b{fill:var(--green);opacity:.7}
+.worldclock-hill-f{fill:var(--green)}
+[data-phase="night"] .worldclock-hill-b{fill:#4657ac;opacity:1}
+[data-phase="night"] .worldclock-hill-f{fill:#213d63}
+.worldclock-hand path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.worldclock-hand-h path{stroke-width:6}
+.worldclock-hand path.worldclock-halo{stroke:var(--paper);stroke-width:8}
+.worldclock-hand-h path.worldclock-halo{stroke-width:10}
+.worldclock-pin{fill:var(--primary);stroke:var(--paper);stroke-width:2}
+.worldclock-read{display:grid;gap:2px;justify-items:center;text-align:center;min-width:0}
+.worldclock-clockline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s1) var(--s2)}
+.worldclock-time{font:700 clamp(2rem,17cqw,3.4rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.worldclock-part{font:600 var(--tiny)/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--primary);color:var(--bt-on-accent)}
+.worldclock-date{margin:0;font:500 var(--small)/1.35 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.worldclock-date strong{font:700 var(--small)/1.35 var(--display)}
+.worldclock-meta{color:var(--sub);font:500 var(--tiny)/1.3 var(--body)}
+.worldclock-root select{min-height:44px;width:100%;box-sizing:border-box}
+.worldclock-root select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.wl-worldclock{display:inline-grid;place-items:center}
+.wl-worldclock .worldclock-sample{display:block;max-width:100%;height:auto}
+.worldclock-s-time{font:700 24px var(--display);fill:var(--ink)}
+.worldclock-s-day{font:600 8px var(--display);letter-spacing:.08em;fill:var(--ink)}
+.worldclock-s-city{font:500 8px var(--body);fill:var(--sub)}
+.worldclock-s-rule{fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round}

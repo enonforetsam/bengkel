@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Compact silver flip clock with a small next marker -->
+<defs>
+<linearGradient id="lesson-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#c3c6ca"/><stop offset="1" stop-color="#868a90"/></linearGradient>
+<linearGradient id="lesson-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset="1" stop-color="#cfd1d4"/></linearGradient>
+<linearGradient id="lesson-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a5a8ad"/><stop offset="1" stop-color="#6d7075"/></linearGradient>
+<linearGradient id="lesson-well" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1d20"/><stop offset="1" stop-color="#3b3d42"/></linearGradient>
+<linearGradient id="lesson-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464b"/><stop offset="1" stop-color="#2a2c30"/></linearGradient>
+<linearGradient id="lesson-card2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset="1" stop-color="#1f2023"/></linearGradient>
+<radialGradient id="lesson-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a3228" stop-opacity=".45"/><stop offset="1" stop-color="#3a3228" stop-opacity="0"/></radialGradient>
+<linearGradient id="lesson-acc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="var(--object-accent,#f04423)" stop-opacity=".8"/></linearGradient>
+</defs>
+<ellipse cx="128" cy="178" rx="92" ry="10" fill="url(#lesson-shadow)"/>
+<!-- feet -->
+<rect x="52" y="160" width="22" height="10" rx="3" fill="#4d5055"/><rect x="182" y="160" width="22" height="10" rx="3" fill="#4d5055"/>
+<!-- housing: top, side, front -->
+<path d="M30 52 L44 36 H234 L222 52 Z" fill="url(#lesson-top)"/>
+<path d="M222 52 L234 36 V146 L222 162 Z" fill="url(#lesson-side)"/>
+<rect x="30" y="52" width="192" height="110" rx="10" fill="url(#lesson-body)"/>
+<rect x="30.5" y="52.5" width="191" height="109" rx="10" fill="none" stroke="#fff" stroke-opacity=".8"/>
+<path d="M30 52 L44 36 H234" fill="none" stroke="#fff"/>
+<!-- brushed lines -->
+<g stroke="#fff" stroke-opacity=".25"><path d="M40 58 H212"/><path d="M40 62 H212"/><path d="M40 150 H212"/><path d="M40 154 H212"/></g>
+<!-- window well -->
+<rect x="42" y="70" width="168" height="74" rx="6" fill="url(#lesson-well)"/>
+<rect x="42.5" y="70.5" width="167" height="73" rx="6" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<!-- flip cards: 10 : 30 -->
+<g>
+<rect x="50" y="77" width="34" height="60" rx="4" fill="url(#lesson-card)"/><rect x="50" y="107" width="34" height="30" rx="4" fill="url(#lesson-card2)"/>
+<rect x="88" y="77" width="34" height="60" rx="4" fill="url(#lesson-card)"/><rect x="88" y="107" width="34" height="30" rx="4" fill="url(#lesson-card2)"/>
+<rect x="130" y="77" width="34" height="60" rx="4" fill="url(#lesson-card)"/><rect x="130" y="107" width="34" height="30" rx="4" fill="url(#lesson-card2)"/>
+<rect x="168" y="77" width="34" height="60" rx="4" fill="url(#lesson-card)"/><rect x="168" y="107" width="34" height="30" rx="4" fill="url(#lesson-card2)"/>
+</g>
+<g fill="none" stroke="#f1ece1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M62 86 V128"/>
+<path d="M104 86 H98 V128 H110 V86 Z" stroke-width="4.5"/>
+<path d="M138 87 H156 M156 87 V107 H138 M156 107 V127 H138" stroke-width="4.5"/>
+<path d="M176 87 H194 V128 H176 Z" stroke-width="4.5"/>
+</g>
+<circle cx="126" cy="97" r="2.2" fill="#f1ece1"/><circle cx="126" cy="118" r="2.2" fill="#f1ece1"/>
+<!-- card hinge splits and sheen -->
+<g stroke="#000" stroke-opacity=".7" stroke-width="1.6"><path d="M50 107 H84"/><path d="M88 107 H122"/><path d="M130 107 H164"/><path d="M168 107 H202"/></g>
+<g stroke="#fff" stroke-opacity=".18"><path d="M50 108.5 H84"/><path d="M88 108.5 H122"/><path d="M130 108.5 H164"/><path d="M168 108.5 H202"/></g>
+<path d="M44 72 H208 L196 100 H44 Z" fill="#fff" opacity=".07"/>
+<!-- hardware: side hinge pins, knob, next marker -->
+<circle cx="36" cy="107" r="3" fill="#6d7075"/><circle cx="216" cy="107" r="3" fill="#6d7075"/>
+<circle cx="52" cy="62" r="3" fill="url(#lesson-acc)"/><path d="M50 61 H54" stroke="#fff" stroke-opacity=".7"/>
+<rect x="150" y="56" width="22" height="3" rx="1.5" fill="#8d9096"/>
+<rect x="178" y="56" width="22" height="3" rx="1.5" fill="#8d9096"/>
+<circle cx="204" cy="63" r="0" fill="none"/>
+<path d="M98 160 h56" stroke="#6d7075" stroke-width="1" opacity=".6"/>
+</svg>

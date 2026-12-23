@@ -278,7 +278,7 @@
     },
     {
       "key": "week",
-      "title": "This week",
+      "title": "Planner",
       "sources": []
     },
     {
@@ -621,6 +621,183 @@
       "sources": [
         "decisions"
       ]
+    },
+    {
+      "key": "tasks-inbox",
+      "title": "Tasks",
+      "sources": [
+        "inbox"
+      ]
+    },
+    {
+      "key": "notepad",
+      "title": "Notepad",
+      "sources": []
+    },
+    {
+      "key": "sticky",
+      "title": "Sticky notes",
+      "sources": []
+    },
+    {
+      "key": "checklist",
+      "title": "Checklist",
+      "sources": []
+    },
+    {
+      "key": "htmlbox",
+      "title": "HTML box",
+      "sources": []
+    },
+    {
+      "key": "calendar",
+      "title": "Calendar",
+      "sources": []
+    },
+    {
+      "key": "database",
+      "title": "Database",
+      "sources": []
+    },
+    {
+      "key": "insights",
+      "title": "Insights",
+      "sources": []
+    },
+    {
+      "key": "focus",
+      "title": "Focus timer",
+      "sources": []
+    },
+    {
+      "key": "countdown",
+      "title": "Countdown",
+      "sources": []
+    },
+    {
+      "key": "goal",
+      "title": "Goal tracker",
+      "sources": []
+    },
+    {
+      "key": "habit",
+      "title": "Habit tracker",
+      "sources": []
+    },
+    {
+      "key": "palette",
+      "title": "Colour palette",
+      "sources": []
+    },
+    {
+      "key": "flashcards",
+      "title": "Flashcards",
+      "sources": []
+    },
+    {
+      "key": "split",
+      "title": "Bill splitter",
+      "sources": []
+    },
+    {
+      "key": "worldclock",
+      "title": "World clock",
+      "sources": []
+    },
+    {
+      "key": "wheel",
+      "title": "Decision wheel",
+      "sources": []
+    },
+    {
+      "key": "bookshelf",
+      "title": "Bookshelf",
+      "sources": []
+    },
+    {
+      "key": "water",
+      "title": "Water tracker",
+      "sources": []
+    },
+    {
+      "key": "matrix",
+      "title": "Priority matrix",
+      "sources": []
+    },
+    {
+      "key": "converter",
+      "title": "Unit converter",
+      "sources": []
+    },
+    {
+      "key": "mood",
+      "title": "Mood journal",
+      "sources": []
+    },
+    {
+      "key": "typeproof",
+      "title": "Type specimen",
+      "sources": []
+    },
+    {
+      "key": "followups",
+      "title": "Follow-ups",
+      "sources": []
+    },
+    {
+      "key": "timelog",
+      "title": "Time log",
+      "sources": []
+    },
+    {
+      "key": "links",
+      "title": "Quick links",
+      "sources": []
+    },
+    {
+      "key": "replies",
+      "title": "Saved replies",
+      "sources": []
+    },
+    {
+      "key": "expenses",
+      "title": "Expense claims",
+      "sources": []
+    },
+    {
+      "key": "quote",
+      "title": "Quote builder",
+      "sources": []
+    },
+    {
+      "key": "meetings",
+      "title": "Meeting notes",
+      "sources": []
+    },
+    {
+      "key": "blocks",
+      "title": "Time blocks",
+      "sources": []
+    },
+    {
+      "key": "capture",
+      "title": "Quick capture",
+      "sources": []
+    },
+    {
+      "key": "search",
+      "title": "Universal search",
+      "sources": []
+    },
+    {
+      "key": "daily",
+      "title": "Daily notes",
+      "sources": []
+    },
+    {
+      "key": "recent",
+      "title": "Recent notes",
+      "sources": []
     }
   ],
   "modules": [
@@ -671,6 +848,7 @@
     "releases",
     "feedback",
     "usage",
-    "decisions"
+    "decisions",
+    "inbox"
   ]
 }

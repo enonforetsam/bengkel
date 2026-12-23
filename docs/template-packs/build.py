@@ -60,10 +60,51 @@ def build(raw, entry):
         patch(page[page.index(start):page.index(end)+len(end)],embedded)
     else:
         patch('</head>',embedded+'\n</head>')
+    if 'aria-labelledby="wh-title-${key}" data-widget="${key}" data-edition=' not in page:
+        patch('aria-labelledby="wh-title-${key}" data-widget="${key}"',
+              'aria-labelledby="wh-title-${key}" data-widget="${key}" data-edition="${w.key.startsWith("tasks-")?"tasks-inbox":w.key}"')
+    # Route the existing shortcut through the active workspace. Keep the fallback for sample workspaces.
+    keyhook="if(screen==='notes'){e.preventDefault();work.querySelector('#nb-search')?.focus();return;}"
+    if 'if(p?.live){e.preventDefault();openUniversalSearch();return;}' not in page:
+        patch(keyhook,"if(p?.live){e.preventDefault();openUniversalSearch();return;}\n      "+keyhook)
     # A workshop already carrying these hooks only needs its embedded assets refreshed.
-    widget_files=('student','teacher','tutor','commerce','studio','counter','system','layout','badge-picker','personalise','pages','sidebar','page-actions')
+    widget_files=('student','teacher','tutor','commerce','studio','counter','system','layout','badge-picker','personalise','pages','sidebar','page-actions','notebook','start','page-import','page-writing','character')
+    # Keep tool order consistent across the picker, library and offline exports.
+    tools=('habit','palette','flashcards','split','worldclock','wheel','bookshelf','water','matrix','converter','mood','typeproof','followups','timelog','links','replies','expenses','quote','meetings','blocks','daily','recent')
+    widget_files+=('infinity','common-calendar','insights')
+    widget_files+=('quick-capture','universal-search','notes-actions','turn-task')
+    widget_files+=tuple('tools/'+key for key in tools)+('common',)
+    widget_files+=('database-views','database-editor','database-import','database')
+    widget_files+=('page-commands','backup-guide','daily-backups','library-samples','finish','basic','instruments','deskclock','library')
+    # Only the reviewed pairs in this manifest are part of an offline build.
+    editions=HERE.parent/'widgets'/'editions'
+    parts=json.loads((editions/'index.json').read_text())
+    art_keys=parts['objects']+[key for pair in parts['pairs'] for key in pair]
+    if len(set(art_keys))!=len(art_keys) or not all(re.fullmatch(r'[a-z]+(-[a-z]+)?',key) for key in art_keys):
+        raise ValueError('Duplicate or invalid widget object')
+    objects={k:(editions/(k+'.svg')).read_text().strip() for k in art_keys}
     def widgets(ext):
-        return '\n'.join(read('../widgets/'+name+'.'+ext) for name in widget_files)
+        files = (('database-model','database-browser','database-disk','database-archive') if ext=='js' else ()) + widget_files + (('note-markdown','note-layout','note-graph') if ext=='js' else ())
+        embedded = '\n'.join(read('../widgets/'+name+'.'+ext) for name in files)
+        if ext=='js':
+            if embedded.count('__WIDGET_OBJECTS__')!=1:
+                raise ValueError('Missing or duplicate widget art')
+            embedded=embedded.replace('__WIDGET_OBJECTS__',dumps(objects))
+            if embedded.count('__DATABASE_WASM__') != 1:
+                raise ValueError('Missing or duplicate Rust database engine')
+            wasm=(HERE/'../../app/records/database.wasm').read_bytes()
+            embedded=embedded.replace('__DATABASE_WASM__',base64.b64encode(wasm).decode('ascii'))
+            editor = read('../widgets/editor/codemirror.js')
+            if '</script' in editor.lower():
+                raise ValueError('Unsafe inline editor bundle')
+            return editor+'\n'+embedded+'\n'+read('../widgets/page-live.js')
+        treatments='\n'.join((editions/('-'.join(pair)+'.css')).read_text() for pair in parts['pairs'])
+        # The original edition rules still apply to existing workspaces.
+        treatments=treatments.replace('#cc-body [data-edition=', '#cc-body :where(:not([data-finish="basic"]))[data-edition=')
+        treatments+='\n'+'\n'.join(read('../widgets/'+name+'.css') for name in ('devices','panels'))
+        if '</style' in treatments.lower():
+            raise ValueError('Unsafe markup in widget CSS')
+        return embedded+'\n'+treatments
     if 'const render=key.startsWith' not in raw or 'widgetDeck(cols,counter)' not in raw:
         raise ValueError('Use the workshop with the modular dashboard hooks.')
     stylesheet='/* pack-styles-start */\n'+scenes+read('packs.css')+widgets('css')+'/* pack-styles-end */'

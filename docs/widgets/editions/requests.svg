@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Short tray of upright request tickets with colour priority tabs -->
+<defs>
+<linearGradient id="requests-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5d62"/><stop offset=".45" stop-color="#383a3e"/><stop offset="1" stop-color="#232427"/></linearGradient>
+<linearGradient id="requests-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#77797e"/><stop offset="1" stop-color="#4a4c50"/></linearGradient>
+<linearGradient id="requests-inner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17181a"/><stop offset="1" stop-color="#2c2d30"/></linearGradient>
+<linearGradient id="requests-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e9e2d5"/></linearGradient>
+<linearGradient id="requests-paper2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe5"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
+<linearGradient id="requests-plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#bfc1c3"/><stop offset="1" stop-color="#e3e4e5"/></linearGradient>
+<radialGradient id="requests-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a342b" stop-opacity=".42"/><stop offset=".6" stop-color="#3a342b" stop-opacity=".14"/><stop offset="1" stop-color="#3a342b" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="136" cy="170" rx="112" ry="12" fill="url(#requests-shadow)"/>
+<!-- back wall and right inner wall -->
+<path d="M64 94H240V140H64Z" fill="url(#requests-inner)"/>
+<path d="M40 118L64 94V140L40 164Z" fill="#1d1e21"/>
+<path d="M40 118L64 94" stroke="#8b8e92" stroke-width="1.4" stroke-linecap="round"/>
+<!-- back ticket -->
+<rect x="86" y="46" width="124" height="80" rx="4" fill="url(#requests-paper2)" stroke="#cfc6b6" stroke-width=".8"/>
+<rect x="164" y="37" width="34" height="10" rx="3" fill="#6f9a86" stroke="#4f7c68" stroke-width=".6"/>
+<rect x="96" y="51" width="46" height="3" rx="1.5" fill="#b9b0a0"/>
+<!-- middle ticket -->
+<rect x="76" y="58" width="124" height="80" rx="4" fill="url(#requests-paper2)" stroke="#d3cabb" stroke-width=".8"/>
+<rect x="124" y="49" width="34" height="10" rx="3" fill="#e3a53a" stroke="#b9801f" stroke-width=".6"/>
+<rect x="86" y="63" width="56" height="3" rx="1.5" fill="#b9b0a0"/>
+<path d="M77 59.5H199" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+<!-- front ticket -->
+<rect x="66" y="70" width="124" height="80" rx="4" fill="url(#requests-paper)" stroke="#d8d0c2" stroke-width=".8"/>
+<rect x="76" y="61" width="36" height="11" rx="3" fill="var(--object-accent,#f04423)" stroke="#b92c12" stroke-width=".6"/>
+<path d="M79 64.5H108" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M67 71.5H189" stroke="#fff" stroke-width=".9"/>
+<rect x="78" y="82" width="70" height="5" rx="2.5" fill="#3b3d41"/>
+<rect x="78" y="93" width="92" height="3" rx="1.5" fill="#b3aa9a"/>
+<rect x="78" y="101" width="76" height="3" rx="1.5" fill="#c6bdad"/>
+<circle cx="172" cy="85" r="5" fill="none" stroke="#b3aa9a" stroke-width="1.3"/>
+<path d="M170 85l1.5 1.6 2.8-3.2" fill="none" stroke="#6f9a86" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- tray front wall -->
+<path d="M40 118H216V160Q216 164 212 164H44Q40 164 40 160Z" fill="url(#requests-front)"/>
+<path d="M40 121Q40 118 43 118H213Q216 118 216 121" fill="none" stroke="#a4a7ab" stroke-width="1.4"/>
+<path d="M41 164H215" stroke="#111214" stroke-opacity=".6" stroke-width="1"/>
+<!-- right outer wall -->
+<path d="M216 118L240 94V140L216 164Z" fill="url(#requests-side)"/>
+<path d="M216 118L240 94" stroke="#c9cbce" stroke-width="1.4" stroke-linecap="round"/>
+<!-- label plate -->
+<rect x="92" y="135" width="72" height="17" rx="3" fill="url(#requests-plate)" stroke="#8d8f92" stroke-width=".7"/>
+<rect x="104" y="141" width="48" height="2.6" rx="1.3" fill="#6b6d70"/>
+<rect x="110" y="146" width="28" height="2.2" rx="1.1" fill="#8a8c8f"/>
+<circle cx="98" cy="143.5" r="1.6" fill="#85878a"/>
+<circle cx="158" cy="143.5" r="1.6" fill="#85878a"/>
+</svg>

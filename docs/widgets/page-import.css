@@ -1,0 +1,13 @@
+#cc-dialog .pg-import{display:grid;gap:10px;overflow-wrap:anywhere}
+#cc-dialog .pg-import p{margin:0 0 8px;line-height:1.55}
+#cc-dialog .pg-import label{min-width:0;gap:8px}
+#cc-dialog #page-files{width:100%;min-width:0;max-width:100%;padding:6px;cursor:pointer}
+#page-files::file-selector-button{
+  border:0;border-radius:var(--bt-radius-small);padding:0 14px;min-height:44px;
+  background:var(--soft);color:var(--deep);font:inherit;font-weight:650;cursor:pointer;margin-inline-end:12px
+}
+#page-files:enabled:hover::file-selector-button{background:var(--primary);color:var(--bt-on-accent)}
+#cc-dialog #page-files:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#cc-dialog #page-files:disabled{cursor:progress;opacity:.6}
+.pg-import small:empty{display:none}
+#page-import-error{color:var(--sienna)}

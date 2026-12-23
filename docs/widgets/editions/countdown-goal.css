@@ -1,0 +1,59 @@
+/* countdown goal */
+
+/* Countdown: a desk-calendar leaf with a split-flap numeral */
+#cc-body [data-edition="countdown"] .common-leaf{
+  gap:var(--s2);background:linear-gradient(var(--paper),color-mix(in srgb,var(--ct-ink) 5%,var(--paper)));
+  box-shadow:0 2px 0 -1px var(--rule),0 5px 0 -2px color-mix(in srgb,var(--rule) 60%,var(--paper)),var(--bt-shadow)
+}
+#cc-body [data-edition="countdown"] .common-leaf>small{
+  font:650 var(--tiny)/1.3 var(--body);letter-spacing:.01em;color:var(--sub);
+  max-width:100%;overflow-wrap:anywhere
+}
+#cc-body [data-edition="countdown"] .common-big{
+  position:relative;min-width:2ch;max-width:100%;padding:var(--s1) var(--s3);border-radius:var(--sm);
+  color:var(--ink);font-variant-numeric:tabular-nums;
+  background:linear-gradient(color-mix(in srgb,var(--ink) 7%,var(--paper)) 50%,color-mix(in srgb,var(--ink) 12%,var(--paper)) 50%);
+  box-shadow:inset 0 0 0 1px var(--rule),inset 0 -2px 0 color-mix(in srgb,var(--ink) 10%,transparent)
+}
+#cc-body [data-edition="countdown"] .common-big::after{
+  content:"";position:absolute;inset-inline:0;top:50%;height:1px;background:var(--rule);box-shadow:0 1px 0 var(--paper)
+}
+#cc-body [data-edition="countdown"] .common-leaf>span{letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#cc-body [data-edition="countdown"] .common-leaf time{
+  border-top:1px dashed var(--rule);color:var(--sub);font-size:var(--tiny);line-height:1.35;text-wrap:balance
+}
+#cc-body [data-edition="countdown"] .common-start{gap:var(--s2);padding-block:var(--s2)}
+#cc-body [data-edition="countdown"] .common-start p{color:var(--sub);font:550 var(--normal)/1.4 var(--body);text-wrap:balance}
+#cc-body [data-edition="countdown"] .common-field input{min-height:44px;font-variant-numeric:tabular-nums}
+@container widget (max-width:240px){
+  #cc-body [data-edition="countdown"] .common-big{padding-inline:var(--s2)}
+  #cc-body [data-edition="countdown"] .common-leaf{padding:var(--s2)}
+}
+
+/* Goal tracker: figures on paper, a printed route, a plain status pill */
+#cc-body [data-edition="goal"] .common-goal>small:first-child{
+  font:650 var(--tiny)/1.3 var(--body);letter-spacing:.01em;color:var(--sub);max-width:100%
+}
+#cc-body [data-edition="goal"] .common-big{
+  color:var(--ink);font-variant-numeric:tabular-nums;text-wrap:balance;
+  padding-bottom:var(--s1);border-bottom:1px solid var(--rule);width:min(100%,236px);
+  box-shadow:0 1px 0 var(--paper)
+}
+#cc-body [data-edition="goal"] .common-big span{color:var(--sub);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+#cc-body [data-edition="goal"] .common-trail{
+  width:min(100%,260px);padding:var(--s1);border-radius:var(--sm);
+  background:color-mix(in srgb,var(--paper) 70%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 70%,transparent)
+}
+#cc-body [data-edition="goal"] .common-goal>small:last-child{
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--s1);max-width:100%;
+  min-height:28px;padding:var(--s1) var(--s3);border-radius:999px;
+  background:color-mix(in srgb,var(--ct-ink) 12%,var(--paper));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ct-ink) 28%,transparent)
+}
+#cc-body [data-edition="goal"] .common-stepper button{min-width:44px;min-height:44px}
+#cc-body [data-edition="goal"] .common-field input{min-height:44px;font-variant-numeric:tabular-nums}
+@container widget (max-width:240px){
+  #cc-body [data-edition="goal"] .common-trail{padding:0;box-shadow:none}
+  #cc-body [data-edition="goal"] .common-goal>small:last-child{padding-inline:var(--s2)}
+}

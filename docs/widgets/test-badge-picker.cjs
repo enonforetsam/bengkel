@@ -77,15 +77,15 @@ const url=process.env.PICKER_URL||pathToFileURL(path.resolve(base,'Bengkel.html'
     await click('[data-personalise]');await click('.pc-label [data-browse-emoji]');
     await style('fun');await pick('fun:harimau');await click('[data-save-centre]');await settle();
     await page.reload();await badge('fun');
-    const person=q('#cc-person');
-    await person.selectOption('entrepreneur');await q(opener).waitFor();
+    await page.goto(url+'#centre-entrepreneur');
+    await page.waitForFunction(()=>document.querySelector('#cc-person').value==='entrepreneur');
+    await q(opener).waitFor();
     assert.equal(await page.locator(opener+' .pc-glyph').count(),0);
     await open();await style('plain');await pick('plain:liftoff');await settle();await badge('plain');
-    await person.selectOption('student');await badge('fun');
+    await page.goto(url+'#centre-student');await badge('fun');
 
     const data=async()=>{
-      if(!await q('#cc-modules').isVisible())await click('#toggle');
-      await click('#cc-modules [data-life-data]');
+      await click('[data-preferences]');await click('#cc-dialog[open] [data-life-data]');
     };
     const restore=async backup=>{
       await q('#life-file').setInputFiles({name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});

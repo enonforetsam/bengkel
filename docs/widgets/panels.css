@@ -1,0 +1,295 @@
+/* panels.css — 3D finish for the functional panels.
+   Soft studio light; aluminium, stone, charcoal and restrained copper.
+   --object-accent (preview colour) is decorative; --primary stays the accessible colour for text and fills. */
+
+/* Shared material tokens (custom properties only) */
+#cc-body .widget[data-finish="3d"]{
+  --p3-acc:var(--object-accent,var(--primary));
+  --p3-cu:color-mix(in srgb,var(--object-accent) 75%,#855337);--p3-cu-d:var(--primary);
+  --p3-ch:#25272a;--p3-ch-2:#34373b;--p3-stone:#eeebe5;
+  --p3-edge:#8f969d;--p3-hair:color-mix(in srgb,var(--rule) 70%,#8f969d);
+  --p3-al:linear-gradient(180deg,#f7f8f9,#cfd3d8 52%,#e4e7ea);
+  --p3-key:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 rgba(37,39,42,.28)
+}
+/* Keyboard focus on every live control in these panels */
+#cc-body .widget[data-finish="3d"] :is(button,select,input):focus-visible{
+  outline:2px solid var(--primary);outline-offset:2px
+}
+
+/* ---------- Notepad: a spiral-bound pad over the working textarea ---------- */
+#cc-body [data-finish="3d"][data-edition="notepad"] .common-tool textarea{
+  color:#25272a;border:1px solid #b9bcc0;
+  background:
+    radial-gradient(circle at 9px 4px,#1f2124 0 2px,#8d949b 2.4px 3.4px,transparent 3.8px) 0 0/18px 8px repeat-x,
+    linear-gradient(180deg,#d6d9dd,#eceef0) 0 0/100% 8px no-repeat,
+    repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--p3-acc) 30%,#c9c5bc) 27px 28px) 0 var(--s2)/100% 100% local,
+    linear-gradient(#fcfaf6,#f3efe7);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #d7d2c8,0 8px 12px -10px rgba(37,39,42,.55)
+}
+#cc-body [data-finish="3d"][data-edition="notepad"] .common-tool textarea::placeholder{color:#5b6068;opacity:1}
+#cc-body [data-finish="3d"][data-edition="notepad"] .common-count{
+  background:linear-gradient(var(--p3-ch-2),var(--p3-ch));color:#eceae6;border-top:2px solid var(--p3-cu);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)
+}
+#cc-body [data-finish="3d"][data-edition="notepad"] .common-count small{color:#c9cdd2}
+#cc-body [data-finish="3d"][data-edition="notepad"] .common-count small:last-child{color:#f0c9a4}
+
+/* ---------- Sticky: a lifted sheet with a lit adhesive strip ---------- */
+#cc-body [data-finish="3d"][data-edition="sticky"] .common-sheet{
+  border-radius:var(--wh-small);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.42) 0 9px,rgba(0,0,0,.07) 9px 10px,transparent 10px),
+    linear-gradient(172deg,color-mix(in srgb,var(--sheet) 82%,#fff),var(--sheet) 55%,color-mix(in srgb,var(--sheet) 88%,#6b4f10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 1px rgba(37,39,42,.3),0 12px 14px -10px rgba(37,39,42,.55)
+}
+#cc-body [data-finish="3d"][data-edition="sticky"] .common-palette{border-top:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="sticky"] .common-palette [data-paper]{
+  border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(74,58,8,.2),0 0 0 2px #d4d7db,0 0 0 3px var(--p3-edge)
+}
+#cc-body [data-finish="3d"][data-edition="sticky"] .common-palette [aria-pressed=true] span{outline:2px solid var(--p3-cu-d);outline-offset:4px}
+
+/* ---------- Checklist: a machined clip on a ledger of square tick keys ---------- */
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter{position:relative;padding-right:40px;border-bottom:2px solid var(--p3-ch)}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter::before,
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter::after{
+  content:"";position:absolute;pointer-events:none;border:2px solid var(--p3-edge);
+  box-shadow:0 1px 0 rgba(255,255,255,.7),1px 2px 2px rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter::before{top:-7px;right:var(--s3);width:14px;height:30px;border-radius:8px}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter::after{top:-3px;right:calc(var(--s3) + 4px);width:6px;height:21px;border-radius:4px;border-color:#b3b9bf}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter progress{background:#d3d6da;border-radius:3px;box-shadow:inset 0 1px 3px rgba(37,39,42,.4)}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter progress::-webkit-progress-bar{background:#d3d6da;border-radius:3px;box-shadow:inset 0 1px 3px rgba(37,39,42,.4)}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter progress::-webkit-progress-value{background:linear-gradient(color-mix(in srgb,#fff 25%,var(--primary)),var(--primary));border-radius:3px}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-meter progress::-moz-progress-bar{background:var(--primary);border-radius:3px}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-line{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-line input[type=checkbox]{
+  background:var(--p3-al);border:1.5px solid #6e757c;box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-line input[type=checkbox]:checked{
+  background:linear-gradient(color-mix(in srgb,#fff 18%,var(--primary)),var(--primary));border-color:var(--p3-ch);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--bt-on-accent) 35%,transparent),0 1px 0 rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-entry{
+  border:1px solid var(--p3-edge);border-style:solid;background:linear-gradient(#e9ebee,#f7f6f2);
+  box-shadow:inset 0 2px 3px rgba(37,39,42,.18)
+}
+#cc-body [data-finish="3d"][data-edition="checklist"] .common-entry button:not(:disabled){
+  background:linear-gradient(color-mix(in srgb,#fff 18%,var(--primary)),var(--primary));box-shadow:0 2px 0 rgba(37,39,42,.35)
+}
+
+/* ---------- HTML box: a silver monitor with a charcoal screen ---------- */
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-tool [data-common-html]{
+  color:#e9e7e2;caret-color:#e2a46f;background:linear-gradient(#202225,#2a2c30);
+  border:1px solid #6e757c;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 1px 0 #fff
+}
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-tool [data-common-html]::placeholder{color:#a9aeb4;opacity:1}
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-preview{
+  margin:6px 6px 8px;color:#25272a;background:linear-gradient(#fdfcf9,#f6f4ee);border:1px solid #6e757c;
+  box-shadow:0 0 0 6px #d8dbdf,0 0 0 7px var(--p3-edge),inset 0 2px 5px rgba(37,39,42,.2),0 14px 14px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-codebar{border-top:2px solid var(--p3-ch)}
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-codebar button{
+  background:var(--p3-al);color:#1f2124;border-color:#6e757c;box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"][data-edition="htmlbox"] .common-codebar button:hover{
+  background:linear-gradient(color-mix(in srgb,#fff 18%,var(--primary)),var(--primary));color:var(--bt-on-accent);border-color:var(--p3-ch)
+}
+
+/* ---------- Calendar and Week: an enamel spine over paper leaves ---------- */
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-mast{
+  border-top:6px solid var(--p3-acc);border-radius:var(--wh-small) var(--wh-small) 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 -1px 0 rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-days button[aria-pressed="true"] .cmn-cal-number{
+  background:linear-gradient(color-mix(in srgb,#fff 18%,var(--primary)),var(--primary));
+  box-shadow:0 0 0 2px #d4d7db,0 0 0 3px var(--p3-edge),0 3px 4px rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-days button[aria-current="date"]:not([aria-pressed="true"]) .cmn-cal-number{
+  background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--p3-cu)
+}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-agenda{border-top:2px solid var(--p3-ch)}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-leaf{
+  background:linear-gradient(var(--paper),color-mix(in srgb,var(--page) 80%,var(--paper)));
+  box-shadow:inset 0 3px 0 var(--p3-cu),inset 0 0 0 1px var(--p3-hair),0 3px 0 var(--p3-hair),0 5px 7px rgba(37,39,42,.18)
+}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-row{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"]:is([data-edition="calendar"],[data-edition="week"]) .cmn-cal-add{
+  background:var(--p3-al);color:#1f2124;box-shadow:var(--p3-key)
+}
+
+/* ---------- Database: a charcoal-headed ledger on stone ---------- */
+#cc-body [data-finish="3d"][data-edition="database"] .db-tabs{box-shadow:inset 0 -1px 0 var(--p3-edge)}
+#cc-body [data-finish="3d"][data-edition="database"] .db-tabs button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--p3-cu)}
+#cc-body [data-finish="3d"][data-edition="database"] .db-tools input{
+  background:linear-gradient(#e9ebee,#f6f5f1);border:1px solid var(--p3-edge);box-shadow:inset 0 2px 3px rgba(37,39,42,.2)
+}
+#cc-body [data-finish="3d"][data-edition="database"] .db-tools button.db-on{
+  background:var(--p3-al);color:#1f2124;box-shadow:inset 0 2px 3px rgba(37,39,42,.3)
+}
+#cc-body [data-finish="3d"][data-edition="database"] .dbv-scroll{
+  border:1px solid var(--p3-edge);border-radius:var(--wh-small);box-shadow:0 0 0 3px #e1e4e7,0 8px 12px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"][data-edition="database"] .dbv-scroll th{
+  background:linear-gradient(var(--p3-ch-2),var(--p3-ch));color:#f2efe9;box-shadow:inset 0 -2px 0 var(--p3-cu)
+}
+#cc-body [data-finish="3d"][data-edition="database"] .dbv-scroll tbody tr:nth-child(even):not(:hover,:focus-within) td{background:color-mix(in srgb,var(--p3-stone) 55%,var(--paper))}
+#cc-body [data-finish="3d"][data-edition="database"] :is(.dbv-card,.dbv-lane){
+  border:1px solid var(--p3-edge);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 rgba(37,39,42,.16)
+}
+#cc-body [data-finish="3d"][data-edition="database"] .db-bottom{box-shadow:inset 0 1px 0 var(--p3-edge)}
+
+/* ---------- Insights: smoked glass readouts in charcoal housings ---------- */
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-snapshot dl>div{
+  background:linear-gradient(165deg,#3a3d42,#26282b);border:1px solid #17181a;border-radius:var(--wh-small);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px #d4d7db,0 3px 6px rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-snapshot dt{color:#b9bec4}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-snapshot strong{color:#f6f3ec;border-bottom:2px solid var(--p3-cu)}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-snapshot em{color:#d2d5d9;border-color:#6e757c}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-snapshot dd small{color:#c4c8cd}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-next{
+  background:linear-gradient(#f9f8f5,var(--p3-stone));color:#25272a;border:1px solid var(--p3-edge);
+  box-shadow:inset 0 1px 0 #fff
+}
+#cc-body [data-finish="3d"][data-edition="insights"] .ins-actions button{box-shadow:var(--p3-key)}
+
+/* ---------- Tasks, Inbox, Next and Research: ruled slips with an aluminium tab ---------- */
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"],[data-edition="next"],[data-edition="research"]) .wc-status{border-bottom:2px solid var(--p3-ch);color:var(--sub)}
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"]) .row{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"]) .row:hover{background:color-mix(in srgb,var(--p3-acc) 8%,var(--paper))}
+#cc-body [data-finish="3d"][data-edition="tasks-inbox"] .wh-records{
+  border:1px solid var(--p3-edge);box-shadow:inset 0 -2px 0 rgba(37,39,42,.1)
+}
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"],[data-edition="next"],[data-edition="research"]) .wc-first{
+  border:1px solid var(--p3-edge);border-style:solid;box-shadow:0 3px 0 rgba(37,39,42,.12)
+}
+#cc-body [data-finish="3d"]:is([data-edition="next"],[data-edition="research"]) .wh-records button:not(.wh-add):not(.plain){border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"],[data-edition="next"],[data-edition="research"],[data-edition="requests"],[data-edition="usage"],[data-edition="social"],[data-edition="campaign"],[data-edition="catchup"],[data-edition="stock"]) .wh-add{
+  background:var(--p3-al);color:#1f2124;border:1px solid #6e757c;border-radius:var(--wh-small);box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"]:is([data-edition="tasks"],[data-edition="tasks-inbox"],[data-edition="next"],[data-edition="research"]) .wh-foot{border-top:1px solid var(--p3-hair)}
+
+/* ---------- POS: a charcoal till with aluminium product keys ---------- */
+#cc-body [data-finish="3d"][data-edition="pos"] .rk-till{
+  background:linear-gradient(var(--p3-ch-2),#1f2124);border:1px solid #111;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 2px #d4d7db,0 8px 12px -8px rgba(37,39,42,.6)
+}
+#cc-body [data-finish="3d"][data-edition="pos"] .rk-till button{
+  background:var(--p3-al);color:#1f2124;border:1px solid #6e757c;box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"][data-edition="pos"] .rk-till button:active:not(:disabled){box-shadow:inset 0 2px 4px rgba(37,39,42,.4)}
+#cc-body [data-finish="3d"][data-edition="pos"] .basket{
+  background:linear-gradient(#fdfcf9,#f5f2eb);color:#25272a;border-top:2px dashed var(--p3-edge);box-shadow:0 8px 10px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"][data-edition="pos"] .basket button:not(.plain):not(.text-button){
+  background:linear-gradient(color-mix(in srgb,#fff 18%,var(--primary)),var(--primary));box-shadow:0 2px 0 rgba(37,39,42,.35)
+}
+#cc-body [data-finish="3d"][data-edition="pos"] .rk-empty{border-color:var(--p3-edge)}
+
+/* ---------- Sales: an LCD counter in a charcoal bezel with tactile tabs ---------- */
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-summary{
+  margin-inline:4px;color:#1b251a;border:1px solid #5c6658;
+  background:linear-gradient(#d3dcca,#bcc7b2);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 0 0 4px var(--p3-ch),0 0 0 5px var(--p3-edge)
+}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-summary strong{color:#1b251a;font-family:var(--bt-mono,monospace)}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-summary small{color:#2f3b2e}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-tabs button{background:var(--p3-al);color:#1f2124;box-shadow:var(--p3-key)}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-tabs button[aria-pressed="true"]{
+  background:linear-gradient(var(--p3-ch-2),var(--p3-ch));color:#f2efe9;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)
+}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-pay{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-pay meter{background:#d3d6da;box-shadow:inset 0 1px 3px rgba(37,39,42,.4)}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-chart{border-bottom:2px solid var(--p3-ch)}
+#cc-body [data-finish="3d"][data-edition="sales"] .ct-chart i{
+  background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 40%),linear-gradient(var(--p3-acc),color-mix(in srgb,var(--primary) 70%,var(--p3-ch)));
+  border-radius:2px 2px 0 0
+}
+
+/* ---------- Low stock: shelf tags with a copper-edged count ---------- */
+#cc-body [data-finish="3d"][data-edition="stock"] .stock-row{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="stock"] .stock-row:hover:enabled{background:color-mix(in srgb,var(--p3-stone) 70%,transparent)}
+#cc-body [data-finish="3d"][data-edition="stock"] .stock-row strong{
+  color:#7d3418;background:linear-gradient(#fbf8f2,#ebe5da);border:1px solid #b9a58f;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(37,39,42,.14)
+}
+
+/* ---------- Recent sales: a till roll with mono figures on perforations ---------- */
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-row{border-bottom:2px solid var(--p3-ch)}
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-method select{background:var(--p3-al);color:#1f2124;border:1px solid #6e757c;box-shadow:var(--p3-key)}
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-sale{border-bottom:1px dashed var(--p3-edge)}
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-sale:hover:enabled{background:color-mix(in srgb,var(--p3-stone) 70%,transparent)}
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-sale b:last-of-type{font-family:var(--bt-mono,monospace);color:var(--ink)}
+#cc-body [data-finish="3d"][data-edition="receipts"] .ct-actions{border-top:2px solid var(--p3-ch)}
+
+/* ---------- Family panels: student, teacher, tutor ---------- */
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="reading"],[data-edition="due"],[data-edition="revision"],[data-edition="assessment"],[data-edition="catchup"],[data-edition="classroom"],[data-edition="handouts"],[data-edition="timetable"],[data-edition="lesson"],[data-edition="availability"],[data-edition="fees"]) :is(.stu-line,.teach-row,.teach-check,.tut-entry,.tut-option,.tut-step){
+  border-bottom:1px solid var(--p3-hair)
+}
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="reading"],[data-edition="due"],[data-edition="revision"],[data-edition="assessment"],[data-edition="catchup"],[data-edition="classroom"],[data-edition="handouts"],[data-edition="timetable"],[data-edition="lesson"],[data-edition="availability"],[data-edition="fees"]) :is(.stu-line,.teach-row,.tut-entry,.tut-option):hover:not(:disabled){
+  background:color-mix(in srgb,var(--p3-acc) 8%,var(--paper))
+}
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="reading"],[data-edition="due"],[data-edition="revision"],[data-edition="assessment"],[data-edition="catchup"],[data-edition="classroom"],[data-edition="handouts"],[data-edition="timetable"],[data-edition="lesson"],[data-edition="availability"],[data-edition="fees"]) :is(.stu-face,.stu-back,.teach-paper,.teach-diagnosis,.tut-plan,.tut-offer,.tut-total){
+  border-radius:var(--wh-small);background-image:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px var(--p3-edge),0 8px 10px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"]:is([data-edition="assessment"],[data-edition="catchup"]) .teach-diagnosis{box-shadow:0 0 0 1px var(--p3-edge),0 8px 10px -8px rgba(37,39,42,.5)}
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="timetable"]) :is(.stu-block,.tut-block){
+  border:1px solid var(--wf-edge);border-radius:var(--wh-small);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(37,39,42,.18)
+}
+#cc-body [data-finish="3d"][data-edition="study"] .stu-now{box-shadow:inset 0 0 0 1.5px var(--p3-cu)}
+#cc-body [data-finish="3d"]:is([data-edition="due"],[data-edition="reading"]) :is(.stu-meter progress,.stu-books){box-shadow:inset 0 1px 3px rgba(37,39,42,.3)}
+#cc-body [data-finish="3d"]:is([data-edition="classroom"],[data-edition="lesson"]) :is(.teach-rail,.tut-num,.teach-time){color:var(--p3-cu-d);font-variant-numeric:tabular-nums}
+#cc-body [data-finish="3d"]:is([data-edition="assessment"],[data-edition="catchup"],[data-edition="classroom"],[data-edition="handouts"]) :is(.teach-tabs button,.teach-controls button,.teach-actions button){
+  box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"]:is([data-edition="assessment"],[data-edition="catchup"]) .teach-tabs button[aria-pressed=true]{box-shadow:inset 0 2px 4px rgba(37,39,42,.35),inset 0 -3px 0 var(--p3-cu)}
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="reading"],[data-edition="due"],[data-edition="revision"],[data-edition="lesson"],[data-edition="availability"],[data-edition="fees"]) :is(.stu-add,.stu-open,.stu-actions button,.tut-action,.tut-actions button){
+  box-shadow:var(--p3-key)
+}
+#cc-body [data-finish="3d"]:is([data-edition="availability"],[data-edition="fees"]) :is(.tut-option[aria-pressed=true],.tut-entry:hover:not(:disabled)){box-shadow:0 0 0 1px var(--primary)}
+#cc-body [data-finish="3d"]:is([data-edition="study"],[data-edition="reading"],[data-edition="due"],[data-edition="revision"],[data-edition="assessment"],[data-edition="catchup"],[data-edition="lesson"],[data-edition="availability"],[data-edition="fees"]) :is(.stu-empty,.teach-empty,.tut-empty){
+  border:1px dashed var(--p3-edge);border-radius:var(--wh-small)
+}
+#cc-body [data-finish="3d"]:is([data-edition="due"],[data-edition="fees"]) :is(.stu-meter>b,.tut-total strong,.tut-entry>b){font-variant-numeric:tabular-nums;color:var(--ink)}
+#cc-body [data-finish="3d"][data-edition="due"] .stu-line .stu-priority{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(37,39,42,.25)}
+
+/* ---------- Family panels: commerce ---------- */
+#cc-body [data-finish="3d"]:is([data-edition="leads"],[data-edition="brand"],[data-edition="orders"],[data-edition="batches"],[data-edition="supplies"],[data-edition="dues"],[data-edition="social"],[data-edition="funnel"]) :is(.cmx-sheet,.cmx-feature,.cmx-proof,.cmx-manifest,.cmx-roster,.cmx-ledger){
+  border-radius:var(--wh-small);background-image:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px var(--p3-edge),0 8px 10px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"]:is([data-edition="leads"],[data-edition="orders"],[data-edition="supplies"],[data-edition="dues"],[data-edition="funnel"]) :is(.cmx-leads .row,.cmx-line,.cmx-splitline,.cmx-pair){
+  border-bottom:1px solid var(--p3-hair)
+}
+#cc-body [data-finish="3d"]:is([data-edition="leads"],[data-edition="orders"]) :is(.cmx-leads .row,.cmx-manifest):hover:not(:disabled){background:color-mix(in srgb,var(--p3-acc) 8%,var(--paper))}
+#cc-body [data-finish="3d"]:is([data-edition="batches"],[data-edition="supplies"],[data-edition="funnel"]) :is(.cmx-meter,.cmx-stock,.cmx-track){box-shadow:inset 0 1px 3px rgba(37,39,42,.3)}
+#cc-body [data-finish="3d"]:is([data-edition="orders"],[data-edition="batches"],[data-edition="supplies"],[data-edition="dues"]) :is(.cmx-num strong,.cmx-quantity,.cmx-date,.cmx-pair b){font-variant-numeric:tabular-nums;color:var(--ink)}
+#cc-body [data-finish="3d"]:is([data-edition="orders"],[data-edition="batches"],[data-edition="funnel"],[data-edition="brand"]) .cmx-flag{
+  border-radius:var(--wh-small);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(37,39,42,.25)
+}
+#cc-body [data-finish="3d"]:is([data-edition="brand"],[data-edition="supplies"]) :is(.cmx-copy,.cmx-edit){box-shadow:var(--p3-key)}
+#cc-body [data-finish="3d"]:is([data-edition="leads"],[data-edition="orders"],[data-edition="batches"],[data-edition="supplies"],[data-edition="dues"],[data-edition="funnel"],[data-edition="brand"]) .cmx-start{
+  border:1px dashed var(--p3-edge);border-radius:var(--wh-small)
+}
+#cc-body [data-finish="3d"]:is([data-edition="social"],[data-edition="campaign"]) :is(.cmx-day,.cmx-post,.row){border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="social"] .cmx-today{box-shadow:inset 0 0 0 1.5px var(--p3-cu)}
+#cc-body [data-finish="3d"][data-edition="campaign"] .row .cc-stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(37,39,42,.25)}
+
+/* ---------- Family panels: studio ---------- */
+#cc-body [data-finish="3d"]:is([data-edition="proofs"],[data-edition="scope"],[data-edition="balance"],[data-edition="hours"],[data-edition="review"],[data-edition="tests"],[data-edition="requests"],[data-edition="usage"]) :is(.studio-doc,.studio-brief,.studio-detail,.studio-code,.studio-case,.studio-scope,.studio-ledger,.studio-lanes){
+  border-radius:var(--wh-small);background-image:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px var(--p3-edge),0 8px 10px -8px rgba(37,39,42,.5)
+}
+#cc-body [data-finish="3d"]:is([data-edition="balance"],[data-edition="hours"],[data-edition="scope"],[data-edition="usage"]) :is(.studio-pair,.studio-total){border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"]:is([data-edition="balance"],[data-edition="hours"],[data-edition="scope"],[data-edition="usage"]) :is(.studio-total b,.studio-pair b,.studio-days b){font-variant-numeric:tabular-nums;color:var(--ink)}
+#cc-body [data-finish="3d"][data-edition="usage"] .studio-spend{box-shadow:inset 0 1px 3px rgba(37,39,42,.3)}
+#cc-body [data-finish="3d"][data-edition="requests"] .studio-entry{border-bottom:1px solid var(--p3-hair)}
+#cc-body [data-finish="3d"][data-edition="requests"] .studio-entry:hover{background:color-mix(in srgb,var(--p3-acc) 8%,var(--paper))}
+#cc-body [data-finish="3d"]:is([data-edition="review"],[data-edition="proofs"],[data-edition="tests"]) :is(.studio-flag,.studio-tag,.studio-tick,.studio-close){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(37,39,42,.25)
+}
+#cc-body [data-finish="3d"][data-edition="review"] .studio-codehead{background:linear-gradient(var(--p3-ch-2),var(--p3-ch));color:#f2efe9;box-shadow:inset 0 -2px 0 var(--p3-cu)}
+#cc-body [data-finish="3d"]:is([data-edition="proofs"],[data-edition="scope"],[data-edition="balance"],[data-edition="hours"],[data-edition="tests"],[data-edition="requests"],[data-edition="usage"]) :is(.studio-label,.studio-blank-proofs,.studio-pending){
+  border-color:var(--p3-edge);letter-spacing:.05em
+}

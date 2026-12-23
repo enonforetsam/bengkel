@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- notepad: stenographer pad, spiral wire, pencil -->
+<defs>
+<linearGradient id="notepad-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset=".6" stop-color="#f7f3ea"/><stop offset="1" stop-color="#e6dfd2"/></linearGradient>
+<linearGradient id="notepad-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d2c4"/><stop offset="1" stop-color="#8f877a"/></linearGradient>
+<linearGradient id="notepad-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9c1b2"/><stop offset="1" stop-color="#7e776b"/></linearGradient>
+<linearGradient id="notepad-wire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9196"/><stop offset=".4" stop-color="#f4f5f6"/><stop offset="1" stop-color="#7b7f85"/></linearGradient>
+<linearGradient id="notepad-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d6ae"/><stop offset="1" stop-color="#c9996a"/></linearGradient>
+<linearGradient id="notepad-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5d63"/><stop offset=".35" stop-color="#43464c"/><stop offset=".7" stop-color="#2d2f34"/><stop offset="1" stop-color="#1c1d20"/></linearGradient>
+<linearGradient id="notepad-fer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".5" stop-color="#a9adb2"/><stop offset="1" stop-color="#6f7378"/></linearGradient>
+<radialGradient id="notepad-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b3226" stop-opacity=".42"/><stop offset="1" stop-color="#3b3226" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="140" cy="183" rx="94" ry="9" fill="url(#notepad-shadow)"/>
+<!-- thickness: bottom and right faces -->
+<polygon points="70,170 198,160 206,166 78,176" fill="url(#notepad-edge)"/>
+<polygon points="186,40 198,160 206,166 194,46" fill="url(#notepad-side)"/>
+<path d="M72,172.5 L200,162.5 M74,174 L202,164" stroke="#fffdf6" stroke-opacity=".5" stroke-width=".6" fill="none"/>
+<!-- top sheet -->
+<polygon points="62,50 186,40 198,160 70,170" fill="url(#notepad-paper)"/>
+<polygon points="62,50 186,40 187,44 63,54" fill="#fff" opacity=".7"/>
+<g stroke="#8fb0c8" stroke-width=".9" fill="none" stroke-opacity=".85">
+<path d="M64,80 L189,70 M65,98 L191,88 M66,116 L193,106 M68,134 L194,124 M69,152 L196,142"/>
+<path d="M63,66 L188,56" stroke-opacity=".45"/>
+</g>
+<path d="M79,49 L88,169" stroke="var(--object-accent,#f04423)" stroke-width="1.3" fill="none" stroke-opacity=".9"/>
+<path d="M124,45 L134,165" stroke="#d6cfc1" stroke-width=".8" fill="none"/>
+<!-- handwritten value -->
+<path d="M95,92 q5,-7 9,0 t9,0 M118,90 l14,-1 M95,110 l22,-2 M95,128 l10,-1" stroke="#4b4f58" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".75"/>
+<path d="M62,50 L70,170" stroke="#fff" stroke-width="1" opacity=".8"/>
+<!-- binding strip -->
+<polygon points="62,50 186,40 187,48 63,58" fill="#3a3d43"/>
+<polygon points="62,50 186,40 186.5,42.5 62.5,52.5" fill="#6b6f77"/>
+<g fill="#15161a"><circle cx="72" cy="55" r="1.6"/><circle cx="92.8" cy="53.4" r="1.6"/><circle cx="113.6" cy="51.8" r="1.6"/><circle cx="134.4" cy="50.2" r="1.6"/><circle cx="155.2" cy="48.5" r="1.6"/><circle cx="176" cy="46.8" r="1.6"/></g>
+<!-- spiral wire -->
+<g fill="none" stroke="url(#notepad-wire)" stroke-width="2.4">
+<ellipse cx="72" cy="50" rx="2.8" ry="7.5"/><ellipse cx="82.4" cy="49.2" rx="2.8" ry="7.5"/><ellipse cx="92.8" cy="48.3" rx="2.8" ry="7.5"/><ellipse cx="103.2" cy="47.5" rx="2.8" ry="7.5"/><ellipse cx="113.6" cy="46.6" rx="2.8" ry="7.5"/><ellipse cx="124" cy="45.8" rx="2.8" ry="7.5"/><ellipse cx="134.4" cy="45" rx="2.8" ry="7.5"/><ellipse cx="144.8" cy="44.1" rx="2.8" ry="7.5"/><ellipse cx="155.2" cy="43.3" rx="2.8" ry="7.5"/><ellipse cx="165.6" cy="42.4" rx="2.8" ry="7.5"/><ellipse cx="176" cy="41.6" rx="2.8" ry="7.5"/>
+</g>
+<g stroke="#fff" stroke-width=".6" fill="none" opacity=".8"><path d="M70.6,45 v-1M81,44 v-1M91.4,43 v-1M101.8,42.2 v-1M112.2,41.3 v-1M122.6,40.5 v-1"/></g>
+<!-- pencil -->
+<ellipse cx="190" cy="172" rx="52" ry="4" fill="#3b3226" opacity=".25"/>
+<g transform="translate(148,178) rotate(-27)">
+<polygon points="-18,0 0,-4.8 0,4.8" fill="url(#notepad-wood)"/>
+<polygon points="-18,0 -11,-1.9 -11,1.9" fill="#2a2b2f"/>
+<rect x="0" y="-4.8" width="62" height="3.2" fill="#6a6d74"/>
+<rect x="0" y="-1.6" width="62" height="3.4" fill="url(#notepad-top)"/>
+<rect x="0" y="1.8" width="62" height="3" fill="#17181b"/>
+<rect x="0" y="-4.8" width="62" height=".7" fill="#fff" opacity=".4"/>
+<rect x="62" y="-4.9" width="12" height="9.8" fill="url(#notepad-fer)"/>
+<path d="M66,-4.9v9.8M70,-4.9v9.8" stroke="#5b5f64" stroke-width=".7"/>
+<path d="M74,-4.4h8a4.4,4.4 0 0 1 0,8.8h-8z" fill="var(--object-accent,#f04423)"/>
+<path d="M75,-3.4h7" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+</g>
+</svg>

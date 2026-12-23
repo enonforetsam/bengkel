@@ -1,0 +1,76 @@
+/* Keep the guide inside the Workshop's native dialog and theme. */
+#cc-dialog:has(#backup-guide){width:min(540px,94vw);padding:var(--pc-inset)}
+#cc-dialog:has(#backup-guide) .dialog-head{margin-bottom:var(--s3)}
+#backup-guide{overflow-wrap:anywhere}
+#backup-guide button{min-height:44px}
+#backup-guide .bg-steps,#backup-guide .bg-modes{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);padding:var(--s1);
+  background:var(--page);border-radius:var(--wh-popup)
+}
+#backup-guide .bg-steps button,#backup-guide .bg-modes button{
+  padding:var(--s1);color:var(--sub);gap:6px;line-height:1.35;text-align:center
+}
+#backup-guide .bg-steps button:hover,#backup-guide .bg-modes button:hover{background:var(--soft);color:var(--deep)}
+#backup-guide :is(.bg-steps,.bg-modes) [aria-pressed=true]{
+  border:var(--edge);background:var(--paper);color:var(--deep);box-shadow:var(--bt-shadow)
+}
+#backup-guide .bg-steps b{
+  display:grid;place-items:center;flex:none;width:21px;height:21px;border:1px solid var(--wh-field);
+  border-radius:50%;font-size:var(--tiny)
+}
+#backup-guide [aria-pressed=true] b{background:var(--primary);border-color:var(--primary);color:var(--bt-on-accent)}
+#backup-guide .bg-modes{grid-template-columns:1fr 1fr}
+#backup-guide .bg-content{display:grid;gap:var(--s4);padding-top:var(--s5)}
+#backup-guide .bg-intro{display:flex;align-items:center;gap:var(--s4)}
+#backup-guide .bg-scene{display:block;width:106px;height:auto;flex:none;color:var(--deep)}
+#backup-guide h3{font-size:var(--big);line-height:1.22;margin:0 0 6px;text-wrap:balance}
+#backup-guide h3:focus{outline:0}
+#backup-guide p{margin:0;font-size:var(--normal);line-height:1.55}
+#backup-guide .bg-card{
+  display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--wh-panel);background:var(--soft)
+}
+#backup-guide .bg-card>.symbol{width:24px;height:24px;color:var(--deep)}
+#backup-guide .bg-card strong{display:block;font-size:var(--medium);line-height:1.35}
+#backup-guide .bg-card small{margin-top:var(--s1);font-size:var(--small);color:var(--deep)}
+#backup-guide .bg-note{display:flex;align-items:flex-start;gap:var(--s2);font-size:var(--small)}
+#backup-guide .bg-note .symbol{margin-top:1px}
+#backup-guide ol{margin:0;padding-left:var(--s6);line-height:1.6}
+#backup-guide li{padding-left:var(--s1)}
+#backup-guide li+li{margin-top:var(--s2)}
+#backup-guide li::marker{color:var(--deep);font-weight:700}
+#backup-guide .bg-actions{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center;border-top:var(--edge);padding-top:var(--s4)}
+#backup-guide .bg-actions button:first-child:not(.cc-primary){padding-inline:var(--s2)}
+#backup-guide .bg-actions button:only-child{width:100%}
+#backup-guide .bg-ai{display:grid;gap:var(--s2)}
+#backup-guide textarea{resize:vertical;font-size:var(--small);line-height:1.55;min-height:7em;field-sizing:content}
+#backup-guide .bg-copy{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2)}
+#backup-guide .bg-copy small{flex:1 1 130px}
+#backup-guide [role=alert]{color:var(--sienna);font-weight:600}
+#backup-guide [role=alert]:empty,#backup-guide [role=status]:empty{display:none}
+#backup-guide .bg-pick{min-height:56px;border:1px dashed var(--primary);border-radius:var(--sm);color:var(--deep);background:var(--soft);display:flex;gap:var(--s2);align-items:center;justify-content:center;cursor:pointer;padding:var(--s3)}
+#backup-guide .bg-pick:hover{border-style:solid}
+#backup-guide .bg-pick:focus-within{outline:3px solid var(--primary);outline-offset:2px}
+#backup-guide .bg-pick input{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0}
+#backup-guide [data-bg=done]{margin-left:auto}
+@media(max-width:480px){
+  #backup-guide .bg-intro{gap:var(--s2)}
+  #backup-guide .bg-scene{width:72px}
+  #backup-guide .bg-steps button{flex-direction:column;font-size:var(--tiny);gap:var(--s1)}
+  #backup-guide .bg-content{gap:var(--s3);padding-top:var(--s4)}
+  #backup-guide textarea{min-height:9.5em}
+  #backup-guide .bg-actions button{padding-inline:var(--s3)}
+  #backup-guide .bg-actions button[data-bg=restore]{width:100%;order:2}
+}
+@media(max-width:355px){
+  #backup-guide .bg-intro{display:block}
+  #backup-guide .bg-scene{display:none}
+  #backup-guide [data-bg=download]{width:100%}
+  #backup-guide textarea{min-height:11em}
+}
+@media(prefers-reduced-motion:no-preference){
+  #backup-guide .bg-content{animation:bg-reveal var(--ease)}
+  #backup-guide .bg-sheet{animation:bg-file-in 280ms cubic-bezier(.22,.61,.36,1)}
+  #backup-guide button:active:enabled{transform:translateY(1px)}
+}
+@keyframes bg-reveal{from{opacity:0;transform:translateY(3px)}}
+@keyframes bg-file-in{from{opacity:0;transform:translateY(-10px)}}

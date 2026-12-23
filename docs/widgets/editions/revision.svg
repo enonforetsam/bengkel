@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- revision: ring-bound flip deck with a question on the front -->
+<defs>
+<radialGradient id="revision-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2b2723" stop-opacity=".34"/><stop offset=".6" stop-color="#2b2723" stop-opacity=".12"/><stop offset="1" stop-color="#2b2723" stop-opacity="0"/></radialGradient>
+<linearGradient id="revision-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f4eee2"/><stop offset="1" stop-color="#e3dccd"/></linearGradient>
+<linearGradient id="revision-bind" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5c62"/><stop offset=".5" stop-color="#3a3b40"/><stop offset="1" stop-color="#26272b"/></linearGradient>
+<linearGradient id="revision-wire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6f6f4"/><stop offset=".5" stop-color="#9ea0a3"/><stop offset="1" stop-color="#e9e9e7"/></linearGradient>
+<linearGradient id="revision-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2dac9"/><stop offset="1" stop-color="#a89e8b"/></linearGradient>
+<linearGradient id="revision-tab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="var(--object-accent,#f04423)"/></linearGradient>
+</defs>
+<ellipse cx="136" cy="185" rx="92" ry="9" fill="url(#revision-shadow)"/>
+<g transform="translate(128 100) scale(1.200) translate(-136.500 -108)">
+<!-- stack thickness -->
+<path d="M64 170 L210 156 L214 160 L66 176 Z" fill="url(#revision-edge)"/>
+<path d="M196 40 L200 43 L214 160 L210 156 Z" fill="#c8bfac"/>
+<path d="M66 172.500 L212 158.500 M65 171.200 L211 157.200" stroke="#8f8573" stroke-opacity=".45" stroke-width=".5"/>
+<!-- back cards peeking -->
+<path d="M56 50 L200 38" stroke="#d8d0bf" stroke-width="2"/>
+<!-- front card -->
+<path d="M52 52 L196 40 L210 156 L64 170 Z" fill="url(#revision-card)"/>
+<path d="M52 52 L64 170" stroke="#fff" stroke-opacity=".85" stroke-width="1"/>
+<path d="M64 170 L210 156" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>
+<!-- ruled hint -->
+<path d="M72 138 L198 126.500 M73 150 L199 138.500" stroke="#c9c0ae" stroke-width=".8"/>
+<!-- binding strip -->
+<path d="M52 52 L196 40 L198 59 L54 71 Z" fill="url(#revision-bind)"/>
+<path d="M52 52 L196 40" stroke="#8b8d93" stroke-width="1"/>
+<g fill="#111214"><ellipse cx="70" cy="62" rx="3" ry="2.200"/><ellipse cx="96" cy="60" rx="3" ry="2.200"/><ellipse cx="125" cy="57.500" rx="3" ry="2.200"/><ellipse cx="154" cy="55" rx="3" ry="2.200"/><ellipse cx="182" cy="52.800" rx="3" ry="2.200"/></g>
+<g fill="none" stroke="url(#revision-wire)" stroke-width="2.600" stroke-linecap="round">
+<path d="M67 66 C65 48 77 46 74 58"/><path d="M93 64 C91 46 103 44 100 56"/><path d="M122 61.500 C120 43.500 132 41.500 129 53.500"/><path d="M151 59 C149 41 161 39 158 51"/><path d="M179 57 C177 39 189 37 186 49"/>
+</g>
+<!-- question -->
+<text transform="matrix(1 -.083 .1 1 78 112)" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#2f2f33">6 × 7 = ?</text>
+<path d="M74 118 L116 114.500" stroke="#2f2f33" stroke-opacity=".25" stroke-width="1"/>
+<circle cx="74" cy="87" r="6" fill="url(#revision-tab)"/>
+<!-- vermilion index tab -->
+<path d="M202.600 105 L218 103.500 L221 132 L205.600 134.400 Z" fill="url(#revision-tab)"/>
+<path d="M202.600 105 L218 103.500" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>
+</g>
+</svg>

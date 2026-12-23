@@ -1,0 +1,40 @@
+/* notepad sticky */
+
+/* Notepad: a ruled writing leaf whose lines travel with the text. */
+#cc-body [data-edition="notepad"] .common-tool{gap:0}
+#cc-body [data-edition="notepad"] .common-tool textarea{
+  padding:var(--s2) var(--s3);min-height:168px;line-height:28px;letter-spacing:.005em;
+  border-radius:var(--wh-small) var(--wh-small) 0 0;
+  background:
+    repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--primary) 26%,var(--rule)) 27px 28px) 0 var(--s2)/100% 100% local,
+    linear-gradient(color-mix(in srgb,var(--paper) 92%,#fff),var(--paper));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),inset 0 -1px 0 var(--rule)
+}
+#cc-body [data-edition="notepad"] .common-tool textarea::placeholder{color:var(--sub);font-style:italic;opacity:.85}
+#cc-body [data-edition="notepad"] .common-tool textarea:focus-visible{outline-offset:-2px;background-color:color-mix(in srgb,var(--primary) 4%,var(--paper))}
+#cc-body [data-edition="notepad"] .common-count{
+  padding:var(--s1) var(--s3);border-top:1px dashed var(--rule);
+  background:color-mix(in srgb,var(--deep) 5%,var(--paper));border-radius:0 0 var(--wh-small) var(--wh-small)
+}
+#cc-body [data-edition="notepad"] .common-count small:last-child{color:var(--ink);font-weight:600}
+@container widget (max-width:240px){
+  #cc-body [data-edition="notepad"] .common-tool textarea{padding-inline:var(--s2);min-height:140px}
+  #cc-body [data-edition="notepad"] .common-count{flex-wrap:wrap;gap:0 var(--s2);padding-inline:var(--s2)}
+}
+
+/* Sticky notes: warm paper with a real turned corner and tactile swatches. */
+#cc-body [data-edition="sticky"] .common-tool{gap:var(--s1)}
+#cc-body [data-edition="sticky"] .common-sheet{
+  padding:var(--s2) var(--s2) 22px;
+  background:linear-gradient(172deg,color-mix(in srgb,var(--sheet) 82%,#fff),var(--sheet) 55%,color-mix(in srgb,var(--sheet) 88%,#6b4f10))
+}
+#cc-body [data-edition="sticky"] .common-sheet::after{
+  width:20px;height:20px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--sheet) 50%,#fff) 0 48%,color-mix(in srgb,var(--sheet) 62%,#4a3a08) 52% 100%)
+}
+#cc-body [data-edition="sticky"] .common-sheet textarea{min-height:132px;font-weight:560;line-height:28px;padding:var(--s1) var(--s2)}
+#cc-body [data-edition="sticky"] .common-palette{gap:0;padding:var(--s1) 0;border-top:1px solid var(--rule)}
+#cc-body [data-edition="sticky"] .common-palette [data-paper]{
+  width:min(24px,75%);box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #4a3a0824,0 0 0 1px #34234230
+}
+#cc-body [data-edition="sticky"] .common-palette [aria-pressed=true] span{outline:2px solid var(--ink);outline-offset:3px}

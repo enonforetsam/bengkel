@@ -1,0 +1,79 @@
+/* insights focus */
+
+/* ---------- Insights: smoked-glass readouts on a quiet ledger ---------- */
+#cc-body [data-edition="insights"] .ins-snapshot{gap:var(--s3);min-width:0}
+#cc-body [data-edition="insights"] .ins-question{
+  color:var(--ink);padding-bottom:var(--s3);text-wrap:balance;
+  border-bottom:1px solid var(--rule)
+}
+#cc-body [data-edition="insights"] .ins-snapshot dl>div{
+  display:grid;align-content:start;gap:var(--s1);min-width:0;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--ink) 9%,var(--paper)),color-mix(in srgb,var(--ink) 4%,var(--paper)));
+  border:1px solid color-mix(in srgb,var(--ink) 14%,var(--paper));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 85%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--ink) 8%,transparent)
+}
+#cc-body [data-edition="insights"] .ins-snapshot dt{
+  font-size:var(--tiny);letter-spacing:.07em;color:var(--sub);
+  overflow-wrap:anywhere
+}
+#cc-body [data-edition="insights"] .ins-snapshot dd{margin:0;display:grid;gap:var(--s1)}
+#cc-body [data-edition="insights"] .ins-snapshot strong{
+  color:var(--ink);font-variant-numeric:tabular-nums lining-nums;
+  font-size:clamp(21px,9cqi,28px);padding-bottom:var(--s1);
+  border-bottom:2px solid color-mix(in srgb,var(--primary) 55%,transparent)
+}
+#cc-body [data-edition="insights"] .ins-snapshot em{
+  display:inline-block;justify-self:start;font-style:normal;color:var(--sub);
+  padding:var(--s1) var(--s2);border:1px dashed var(--rule);border-radius:var(--wh-small)
+}
+#cc-body [data-edition="insights"] .ins-snapshot dd small{color:var(--sub);font-size:var(--small);line-height:1.4}
+#cc-body [data-edition="insights"] .ins-snapshot>span{
+  color:var(--sub);padding:var(--s4) var(--s3);text-align:center;
+  border:1px dashed var(--rule);border-radius:var(--wh-round);
+  background:color-mix(in srgb,var(--ink) 3%,var(--paper))
+}
+#cc-body [data-edition="insights"] .ins-snapshot>small{color:var(--sub);font-size:var(--tiny);letter-spacing:.02em}
+#cc-body [data-edition="insights"] .ins-next{
+  background:color-mix(in srgb,var(--paper) 90%,var(--primary));
+  border:1px solid var(--rule);border-radius:var(--wh-round);padding:var(--s3)
+}
+#cc-body [data-edition="insights"] .ins-actions button{border-radius:var(--wh-small);min-height:44px}
+@container widget (max-width:260px){
+  #cc-body [data-edition="insights"] .ins-snapshot dl{grid-template-columns:minmax(0,1fr)}
+  #cc-body [data-edition="insights"] .ins-actions button{flex:1 1 100%}
+}
+
+/* ---------- Focus: a lit dial on a warm studio bench ---------- */
+#cc-body [data-edition="focus"] .common-stage{
+  gap:var(--s3);padding:var(--s4) var(--s3);
+  background-color:color-mix(in srgb,var(--ink) 4%,var(--paper));
+  border:1px solid var(--rule)
+}
+#cc-body [data-edition="focus"] .common-dial{
+  width:min(100%,148px);
+  background:radial-gradient(circle at 35% 28%,var(--paper),color-mix(in srgb,var(--ink) 8%,var(--paper)));
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 9%,var(--paper)),0 0 0 6px var(--rule),var(--bt-shadow)
+}
+#cc-body [data-edition="focus"] .common-big{font-variant-numeric:tabular-nums lining-nums;color:var(--ink)}
+#cc-body [data-edition="focus"] .common-stage:not([data-mode=done]) [data-common-status]{
+  font-size:var(--small);letter-spacing:.03em;color:var(--sub);text-wrap:balance
+}
+#cc-body [data-edition="focus"] .common-focus[data-mode=running] .common-hand{filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--ink) 40%,transparent))}
+#cc-body [data-edition="focus"] .common-actions button:not([aria-pressed=true]){
+  border-radius:var(--wh-small);min-height:44px;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 80%,transparent),0 1px 0 var(--rule)
+}
+#cc-body [data-edition="focus"] .common-actions button[data-common-toggle]{
+  background:var(--primary);color:var(--bt-on-accent);font-weight:650
+}
+#cc-body [data-edition="focus"] .common-actions[role=group]{
+  background:color-mix(in srgb,var(--ink) 7%,var(--paper));border:1px solid var(--rule)
+}
+#cc-body [data-edition="focus"] .common-field input{
+  min-height:44px;text-align:center;font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-radius:var(--wh-small)
+}
+@container widget (max-width:240px){
+  #cc-body [data-edition="focus"] .common-dial{width:min(100%,124px)}
+  #cc-body [data-edition="focus"] .common-actions button{flex-basis:calc(50% - var(--s2))}
+}

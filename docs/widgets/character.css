@@ -1,0 +1,91 @@
+/* Local spot illustrations. The same three inks follow every theme,
+   including dark mode and custom accents. */
+.wc-object{
+  width:clamp(68px,22cqi,108px);height:auto;display:block;
+  flex:none;pointer-events:none;align-self:center;justify-self:end
+}
+.wc-wash{fill:color-mix(in srgb,var(--primary) 21%,var(--paper))}
+.wc-spot{fill:var(--primary)}
+.wc-line{stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;fill:none}
+:root[data-style=pixel] :is(.wc-object,.wc-compact){shape-rendering:crispEdges}
+:root:is([data-style=sharp],[data-style=pixel]) .wc-line{stroke-linejoin:miter;stroke-linecap:butt;stroke-width:2}
+:root[data-style=paper] .wc-line{stroke-width:1.65}
+#cc-dialog .wh-family .pick>.wc-object{
+  align-self:start;width:46px;height:auto;margin:1px 0 0;padding:0;background:none
+}
+
+.widget .wh-heading-icon>.wc-compact{width:32px;height:auto;pointer-events:none}
+.wc-compact .wc-line{stroke-width:3}
+.widget .wh-heading-icon:has(.wc-compact):not(:hover,:focus-visible)::before{background:transparent}
+:root[data-motif=mono] #bk-centre .widget .wh-heading-icon:has(.wc-compact):not(:hover)::before{background:transparent}
+:root[data-motif=mono] #bk-centre .widget .wh-heading-icon>.wc-compact{--primary:var(--bt-accent)}
+:root[data-custom-theme] #bk-centre .widget .surface .rk-empty:has(>.wc-object){border:0;padding:var(--s1) 0 var(--s2)}
+.widget .rk-empty:has(>.wc-object)>button{margin-top:var(--s2)}
+/* Spare room belongs to the text. The picture spans the heading and hint,
+   leaving the original action and any keyboard focus ring the full width. */
+.wc-first,
+.widget :is(.cmx-start,.stu-empty,.teach-empty,.tut-empty,.rk-empty):has(>.wc-object){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);
+  align-items:start;row-gap:var(--s1);padding-block:var(--s1) var(--s2)
+}
+.wc-first>.wc-object,
+.widget :is(.cmx-start,.stu-empty,.teach-empty,.tut-empty,.rk-empty)>.wc-object{
+  display:block;grid-column:2;grid-row:1 / span 2;align-self:center
+}
+.widget :is(.tut-empty,.teach-empty,.rk-empty):has(>.wc-object)>button{grid-column:1/-1}
+.wc-first>b,.wc-first>.studio-label{
+  font:var(--wh-heading);font-size:clamp(16px,4.1cqi,20px);color:var(--ink);letter-spacing:-.025em;padding:0
+}
+.wc-first>p,.wc-beside>p,.widget :is(.cmx-start,.stu-empty,.teach-empty,.tut-empty)>p{
+  font-size:var(--small);line-height:1.55;margin-block:0;max-width:48ch
+}
+.wc-beside,.wc-status{
+  display:flex;align-items:center;gap:var(--s3);justify-content:space-between;max-width:100%
+}
+.wc-beside>.wc-object{width:clamp(55px,17cqi,85px)}
+.stu-weekbar .wc-beside>.wc-object,.tut-hint>.wc-object,.studio-codehead>.wc-object{width:48px}
+.studio-codehead>.wc-object{--ink:#edf3fc;--primary:#98b6ff;--paper:#23324b;margin-left:auto}
+.studio-lanes .wc-beside{margin-bottom:var(--s3)}
+.studio-lanes .wc-beside>.wc-object{width:54px}
+.teach-paper .wc-beside{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+.teach-paper .wc-beside>.wc-object{grid-column:2;grid-row:1/span 2}
+.wc-status{
+  color:var(--sub);font:var(--wh-label);font-variant-numeric:tabular-nums;
+  justify-content:flex-start;margin-bottom:var(--s2);line-height:1.5
+}
+.wc-status>.wc-object{width:52px}
+/* Module-specific ink stays on the small illustration, leaving all actions
+   and text in the workspace theme. The two status views share this palette. */
+[data-wc-area]{--wc-ink:var(--primary)}
+[data-wc-area=shop],[data-wc-area=tutor]{--wc-ink:var(--bt-jade)}
+[data-wc-area=small],[data-wc-area=teacher]{--wc-ink:var(--bt-clay)}
+[data-wc-area=freelance],[data-wc-area=builder]{--wc-ink:var(--bt-iris)}
+[data-wc-area=entrepreneur]{--wc-ink:var(--bt-rose)}
+[data-wc-area=student]{--wc-ink:var(--bt-cobalt)}
+[data-wc-area]>.wc-object{--primary:var(--wc-ink)}
+.wc-first[data-wc-area]{align-content:center;overflow-wrap:anywhere}
+.wc-first[data-wc-area]>.wc-object{
+  width:clamp(72px,25cqi,112px);padding:var(--s2);
+  border-radius:var(--wh-panel);
+  background:radial-gradient(ellipse at 48% 80%,color-mix(in srgb,var(--wc-ink) 12%,transparent),transparent 68%),
+    color-mix(in srgb,var(--wc-ink) 5%,var(--paper))
+}
+.wc-status[data-wc-area]>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.wc-ribbon{display:flex;gap:2px;margin-top:var(--s1);height:6px;border-radius:var(--wh-small);overflow:hidden}
+.wc-ribbon>i{flex-basis:0;background:var(--sub)}
+.wc-ribbon>[data-wc-stage="1"]{background:var(--primary)}
+.wc-ribbon>[data-wc-stage="2"]{background:var(--green)}
+@container widget (max-width:250px){
+  .wc-first[data-wc-area]>.wc-object{width:56px;padding:var(--s1)}
+  .wc-status[data-wc-area]>.wc-object{width:40px}
+}
+@container widget (max-width:310px){
+  .wc-object{width:56px}
+  .widget :is(.cmx-start,.stu-empty,.teach-empty,.tut-empty,.rk-empty,.wc-first):has(>.wc-object){column-gap:8px}
+}
+@media(max-width:440px){
+  #cc-dialog .wh-family .pick>.wc-object{width:38px}
+}
+@media(forced-colors:active),print{
+  .wc-object,.wc-ribbon{display:none!important}
+}

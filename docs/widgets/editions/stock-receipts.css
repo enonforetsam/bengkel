@@ -1,0 +1,28 @@
+/* stock receipts */
+/* Low stock: shelf-tag rows with a ruled bottom edge and a tag-style count. */
+#cc-body [data-edition="stock"] .stock-row{border:0;border-bottom:1px dashed var(--rule);border-radius:0;background:none;padding-block:var(--s2);min-height:64px}
+#cc-body [data-edition="stock"] .stock-row:hover:enabled{background:color-mix(in srgb,var(--sienna) 7%,transparent)}
+#cc-body [data-edition="stock"] .stock-row b{font:600 var(--normal)/1.25 var(--body);color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+#cc-body [data-edition="stock"] .stock-row small{color:var(--sub);font-size:var(--small);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#cc-body [data-edition="stock"] .stock-row strong{font:700 var(--small)/1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--sienna);background:color-mix(in srgb,var(--sienna) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--sienna) 40%,var(--paper));border-radius:var(--wh-small);padding:var(--s1) var(--s2)}
+#cc-body [data-edition="stock"] .stock-row .illustration{background:none;filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--ink) 25%,transparent))}
+#cc-body [data-edition="stock"] .wh-empty{margin:0;padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--wh-small);background:color-mix(in srgb,var(--page) 70%,var(--paper));color:var(--sub);font-size:var(--normal);line-height:1.45;text-wrap:balance}
+#cc-body [data-edition="stock"] .wh-add{min-height:44px;margin-top:var(--s3);font-weight:600;color:var(--deep)}
+@container widget (max-width:332px){
+  #cc-body [data-edition="stock"] .stock-row{padding-block:var(--s3)}
+  #cc-body [data-edition="stock"] .stock-row strong{padding:var(--s1)}
+}
+
+/* Recent sales: a till-roll ledger, mono figures right-aligned on perforated rules. */
+#cc-body [data-edition="receipts"] .ct-row{padding-bottom:var(--s2);border-bottom:2px solid var(--ink);margin:0 0 var(--s1)}
+#cc-body [data-edition="receipts"] .ct-row>small{font-size:var(--tiny);font-weight:700;letter-spacing:.08em;color:var(--sub)}
+#cc-body [data-edition="receipts"] .ct-method select{min-height:44px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="receipts"] .ct-sale{border-top:0;border-bottom:1px dashed var(--rule);padding-block:var(--s3);min-height:44px;align-items:center}
+#cc-body [data-edition="receipts"] .ct-sale:hover:enabled{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+#cc-body [data-edition="receipts"] .ct-sale b:first-child{font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+#cc-body [data-edition="receipts"] .ct-sale small{color:var(--sub);font-size:var(--small);font-variant-numeric:tabular-nums}
+#cc-body [data-edition="receipts"] .ct-sale span{font-size:var(--tiny);font-weight:600;letter-spacing:.06em;color:var(--sub)}
+#cc-body [data-edition="receipts"] .ct-sale b:last-of-type{font-variant-numeric:tabular-nums;font-weight:700;color:var(--deep)}
+#cc-body [data-edition="receipts"] .ct-sale b.warn{color:var(--sienna);text-decoration:line-through}
+#cc-body [data-edition="receipts"] .wh-empty{margin:var(--s2) 0;padding:var(--s4);border:1px dashed var(--rule);border-radius:var(--wh-small);color:var(--sub);line-height:1.45;text-wrap:balance}
+#cc-body [data-edition="receipts"] .ct-actions{margin-top:var(--s3);padding-top:var(--s2);border-top:2px solid var(--ink)}

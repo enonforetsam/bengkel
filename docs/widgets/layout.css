@@ -16,6 +16,11 @@
 .wl-sketch.wl-grid{grid-template-columns:repeat(3,1fr)}
 .wl-sketch.wl-grid i:first-child{grid-area:1/1/2/3}
 .wl-sketch.wl-grid::after{content:'';background:currentColor;opacity:.55;border-radius:min(2px,var(--wh-small))}
+@container work (min-width:961px) and (max-width:1200px){
+  .wl-tools{column-gap:var(--s2)}
+  .wl-tools .wl-mode,.wl-tools .wl-position select{padding-inline:var(--s2)}
+  .wl-tools>.cc-outline{padding-inline:var(--s3)}
+}
 #cc-body>.column+.deck:not(:empty){margin-top:var(--gap)}
 .wl-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 @container work (min-width:721px){
@@ -26,6 +31,7 @@
   .wl-tiles>[data-span="3"]{grid-column:span 3}
   .wl-tiles>[data-span="4"]{grid-column:span 4}
   .wl-tiles>[data-span="6"]{grid-column:1/-1}
+  .wl-tiles>[data-span][data-placed]{grid-column:var(--desk-col)/span var(--desk-span);grid-row:var(--desk-row)}
 }
 @container work (max-width:560px){
   .wl-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
@@ -33,12 +39,76 @@
   .wl-position{flex:1 0 150px}
   .wl-position select{width:100%}
 }
+/* The width selector stays beside the column picker while both fit.
+   On small cards the whole group takes its own row above the move tools. */
+.wl-placement{display:flex;align-items:center;gap:var(--s2);flex:1;min-width:0}
+#cc-body .wl-placement select{flex:0 1 120px;min-width:104px;grid-column:auto;grid-row:auto}
+.wl-sizes{
+  display:grid;grid-template-columns:repeat(4,minmax(var(--hit),1fr));padding:2px;
+  border-radius:var(--sm);background:var(--paper);box-shadow:inset 0 0 0 1px var(--wh-field)
+}
+.wl-sizes [data-size]{
+  --fill:100%;display:flex;flex-direction:column;gap:var(--s1);padding:0;
+  border:0;border-radius:var(--wh-small);line-height:1;font-size:var(--medium);color:var(--sub)
+}
+.wl-sizes [data-size="2"]{--fill:33.333%}
+.wl-sizes [data-size="3"]{--fill:50%}
+.wl-sizes [data-size="4"]{--fill:66.667%}
+.wl-sizes [data-size="6"]{font-size:var(--small)}
+.wl-sizes [data-size]::after{
+  content:'';width:24px;height:4px;border-radius:min(2px,var(--wh-small));
+  background:linear-gradient(to right,currentColor var(--fill),color-mix(in srgb,currentColor 18%,transparent) var(--fill))
+}
+.wl-sizes [data-size]:hover:enabled{background:var(--soft);color:var(--deep)}
+.wl-sizes [data-size][aria-pressed=true],.wl-sizes [data-size][aria-pressed=true]:hover{
+  color:var(--bt-on-accent);background:var(--primary);font-weight:700
+}
+#bk-centre .wl-sizes [data-size]:focus-visible{position:relative;outline-offset:1px;z-index:1}
+@media(forced-colors:active){
+  .wl-sizes [aria-pressed=true]{border:2px solid Highlight}
+}
+@container widget (max-width:544px){
+  .widget>.handles:has(select){display:grid;grid-template-columns:1fr repeat(4,var(--hit))}
+  .handles:has(select) .wl-placement{grid-area:1/1/2/-1}
+  .handles:has(select) .wl-sizes{flex:1}
+}
+@container widget (max-width:436px){
+  .widget>.handles{display:grid;grid-template-columns:1fr repeat(4,var(--hit))}
+  .handles .wl-placement{grid-area:1/1/2/-1}
+  .handles .wl-sizes{flex:1}
+}
+@container widget (max-width:320px){
+  .wl-placement{gap:var(--s1);flex-wrap:wrap}
+  #cc-body .wl-placement select{flex:1 0 100%}
+}
 @container widget (max-width:300px){
   .handles{padding-inline:4px;grid-template-columns:minmax(22px,1fr) repeat(4,var(--hit));gap:0}
   .handles .grip{width:100%}
 }
+/* Desktop pointers can use compact move tools. Keep the four widths
+   full-size and align the two widget headings even on a 1/3 + 2/3 split. */
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  @container widget (min-width:348px) and (max-width:544px){
+    .widget>.handles:not(:has(select)){
+      display:grid;grid-template-columns:minmax(32px,44px) minmax(180px,1fr) repeat(4,minmax(32px,44px));
+      padding-inline:var(--s1);gap:0
+    }
+    .widget>.handles:not(:has(select)) .wl-placement{grid-area:auto}
+    .widget>.handles:not(:has(select)) :is(.grip,.tool){width:100%;min-width:0}
+    .widget>.handles:not(:has(select)) .wl-sizes{flex:none}
+  }
+  @container widget (min-width:460px) and (max-width:544px){
+    .widget>.handles:has(select){
+      display:grid;grid-template-columns:minmax(32px,44px) minmax(292px,1fr) repeat(4,minmax(32px,44px));
+      padding-inline:var(--s1);gap:0
+    }
+    .widget>.handles:has(select) .wl-placement{grid-area:auto}
+    .widget>.handles:has(select) :is(.grip,.tool){width:100%;min-width:0}
+    .widget>.handles:has(select) .wl-sizes{flex:none}
+  }
+}
 @container work (max-width:720px){
- .wl-tools small::after{content:" Widgets stack on narrow screens."}
+ .wl-tools small::after{content:" Widths apply on larger screens."}
 }
 @container widget (max-width:400px){
  .life-days{gap:2px}
@@ -115,7 +185,7 @@
      Outset reaches the margins without extending the scrollable area. */
   #cc-body>.headline[data-scene]:not([data-scene=plain]):has([data-personalise]){
     text-shadow:0 1px 4px #0006;
-    border-image:linear-gradient(rgb(7 21 37 / .62) 0 calc(100% - 64px),transparent) 0 fill / 0 / 24px 100vw 64px
+    border-image:linear-gradient(rgb(7 21 37 / .62) 0 calc(100% - 64px),transparent) 0 fill / 0 / var(--s4) 100vw 64px
   }
   #cc-body>.headline[data-scene]:not([data-scene=plain]):has([data-personalise])~*{position:relative}
   #cc-body>[data-scene]:not([data-scene=plain])~.pk-strip,
@@ -170,4 +240,24 @@
   :root[data-motif] main:has(#cc-body:not([hidden])>[data-scene=pond]) footer{
     color:var(--sub);background:var(--paper)
   }
+}
+
+/* The Command centre shares the title row with its actions when they fit.
+   Keep the space above the first widget clear for its hover or tap bar. */
+#sheet:has(#cc-body:not([hidden])>.headline [data-personalise]){padding-top:var(--s4)}
+#cc-body>.headline:has([data-personalise]){
+  min-height:0;padding-top:0;margin-bottom:var(--s4);gap:var(--s2) var(--s4)
+}
+#cc-body .bk-identity:has([data-personalise]){gap:var(--s3)}
+#cc-body .bk-identity:has([data-personalise]) h1{font-size:clamp(23px,2.6cqw,28px)}
+#cc-body .bk-identity:has([data-personalise]) p{margin-top:2px}
+#cc-body .bk-identity [data-choose-emoji] :is(.pk-art,.bk-scenery,.pc-badge){
+  --badge-size:clamp(48px,5cqw,52px);width:var(--badge-size);height:var(--badge-size)
+}
+#cc-body [data-choose-emoji] .pk-art>svg{width:100%;height:82%}
+#cc-body [data-choose-emoji] .pc-badge .wh-emoji{font-size:28px}
+#cc-body [data-choose-emoji] .pc-badge svg.pc-icon{width:32px;height:32px}
+@container work (min-width:541px){
+  #cc-body .headline:has([data-personalise])>.actions{gap:6px;margin-left:0}
+  #cc-body .headline:has([data-personalise])>.actions button{gap:6px;padding-inline:var(--s2)}
 }

@@ -1,30 +1,118 @@
+/* Tighten desktop rows without shrinking touch targets or shifting icons. */
+#cc-modules{padding-bottom:var(--s3)}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #cc-modules{--hit:36px}
+  #bk-centre #cc-modules .entry{padding-block:var(--s1)}
+  #cc-modules .pg-row :is(.pg-icon,.pg-fold){height:var(--hit)}
+}
+
+/* Daily shortcuts share the page rows' icon and label columns. */
+#bk-centre #cc-modules .pg-section button{
+  width:auto;min-width:var(--hit);padding:0 var(--s2);margin:0;gap:5px;
+  color:var(--deep);font:inherit;letter-spacing:normal;text-transform:none
+}
+#cc-modules .pg-section .symbol,#cc-modules [data-unpin] .symbol{width:15px;height:15px}
+#bk-centre #cc-modules .rail-favourites{
+  border-top:var(--edge);margin:var(--s2) 0 0;padding:var(--s3) var(--s3) var(--s1)
+}
+#cc-modules .rail-shortcut{
+  position:relative;display:flex;align-items:center;min-width:0;border-radius:var(--sm);color:var(--sub);user-select:none;-webkit-user-select:none
+}
+#cc-modules .rail-shortcut:hover{background:var(--bt-tint)}
+#cc-modules .rail-shortcut:has([aria-pressed=true]){background:var(--soft);color:var(--deep)}
+#cc-modules [data-open-pin],#cc-dialog [data-pin-choice]{
+  min-width:0;flex:1;justify-content:flex-start;gap:13px;padding:6px 4px 6px 13px;
+  text-align:left;color:inherit;background:none
+}
+:is(#cc-modules [data-open-pin],#cc-dialog [data-pin-choice])>:first-child{
+  flex:none;width:18px;height:18px;display:grid;place-items:center;font-size:17px;line-height:1
+}
+:is(#cc-modules [data-open-pin],#cc-dialog [data-pin-choice])>span:nth-child(2){
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+:is(#cc-modules [data-open-pin],#cc-dialog [data-pin-choice]) small{
+  display:block;color:var(--sub);font-size:var(--tiny);font-weight:400;overflow:hidden;text-overflow:ellipsis
+}
+#cc-modules [data-open-pin] small{white-space:nowrap}
+#cc-modules [data-unpin]{padding:0;width:var(--hit);flex:none;color:var(--sub)}
+#cc-modules [data-unpin]:is(:hover,:focus-visible){background:var(--paper);color:var(--deep)}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #cc-modules .rail-shortcut:not(:hover,:focus-within) [data-unpin]{opacity:0}
+}
+#cc-modules [data-rail-more-modules]{
+  width:100%;justify-content:flex-start;gap:13px;padding:0 13px;margin-top:var(--s2);
+  font-size:var(--tiny);font-weight:650;color:var(--sub)
+}
+#cc-modules [data-rail-more-modules] .symbol{width:18px;height:16px}
+#cc-modules [data-rail-more-modules][aria-expanded=true] .symbol{transform:rotate(90deg)}
+.rail-tabs{display:flex;gap:var(--s1);margin-bottom:var(--s3)}
+#cc-dialog [data-pin-tab]{flex:1;min-width:0;padding-inline:var(--s1)}
+#cc-dialog [data-pin-tab][aria-pressed=true]{background:var(--soft);color:var(--deep)}
+.rail-picker input{width:100%}
+#cc-dialog [data-pin-more]{width:100%;color:var(--deep)}
+#cc-modules [data-open-pin] i :is(img,svg,.pc-icon,.wh-emoji),.rail-preview i :is(img,svg),#cc-dialog [data-pin-choice] i :is(img,svg){
+  width:18px;height:18px;object-fit:contain
+}
+#cc-modules .rail-shortcut:has([data-pin-grip]) [data-open-pin]{cursor:grab}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #cc-modules .rail-shortcut [data-pin-grip]{position:absolute;left:-13px;width:24px}
+  #cc-modules .rail-shortcut:not(:hover,:focus-within) [data-pin-grip]{opacity:0}
+}
+.rail-choices{max-height:min(52dvh,430px);overflow:auto;overscroll-behavior:contain;padding:4px;margin-top:var(--s2)}
+#cc-dialog [data-pin-choice]{width:100%;padding:var(--s2) var(--s3);margin:1px 0}
+#cc-dialog [data-pin-choice]:is(:hover,:focus-visible){background:var(--bt-tint)}
+#cc-dialog [data-pin-choice][aria-pressed=true]{color:var(--deep);background:var(--soft)}
+#cc-dialog [data-pin-choice][aria-pressed=false]>.symbol:last-child{color:var(--sub);opacity:.55}
+#cc-dialog [data-pin-choice][aria-pressed=true]>.symbol:last-child{color:var(--primary);fill:currentColor}
+
 /* One handle per movable row. Labels, emoji buttons and disclosure controls
    keep their own hit areas. Drag feedback never changes the row geometry. */
 #cc-modules .pg-row{position:relative;user-select:none;-webkit-user-select:none}
 #cc-modules .pg-row img{-webkit-user-drag:none}
 #cc-modules .pg-row:has([data-rail-grip]) .entry{cursor:grab}
-#cc-modules [data-rail-grip]{
+#cc-modules :is([data-rail-grip],[data-pin-grip]){
   padding:0;width:26px;min-height:34px;flex:none;cursor:grab;color:var(--sub);
   background:none;touch-action:none;user-select:none;-webkit-user-select:none;
   -webkit-touch-callout:none
 }
-#cc-modules [data-rail-grip] .symbol{width:18px;height:18px;stroke-width:3.4}
-#cc-modules [data-rail-grip]:is(:hover,:focus-visible){color:var(--deep);background:var(--paper)}
+#cc-modules :is([data-rail-grip],[data-pin-grip]) .symbol{width:18px;height:18px;stroke-width:3.4}
+#cc-modules :is([data-rail-grip],[data-pin-grip]):is(:hover,:focus-visible){color:var(--deep);background:var(--paper)}
 @media(min-width:901px) and (hover:hover) and (pointer:fine){
   #cc-modules .pg-row:not(:hover,:focus-within) [data-rail-grip]{opacity:0}
   #cc-modules .pg-row:has([aria-pressed=true]):not(:hover,:focus-within) [data-rail-grip]{opacity:.55}
 }
-@media(pointer:coarse),(max-width:900px){
-  #cc-modules [data-rail-grip]{width:44px;min-height:44px}
+@media(pointer:coarse),(hover:none),(max-width:900px){
+  #cc-modules :is([data-rail-grip],[data-pin-grip]){width:44px;min-height:44px}
   #cc-modules .pg-row{margin-inline-start:calc(var(--pg-depth) * 8px)}
 }
 #bk-centre #cc-modules.rail-dragging,#bk-centre #cc-modules.rail-dragging *{cursor:grabbing;user-select:none}
-#cc-modules .rail-origin{opacity:.42}
+#cc-modules .rail-origin>button,#cc-modules .rail-origin>.rail-tools{opacity:.42}
+#cc-modules.rail-tree-drag [data-pin-drop]{
+  position:relative;color:var(--deep);border-radius:var(--sm);
+  outline:1px dashed var(--primary);outline-offset:-2px
+}
+#cc-modules.rail-tree-drag :is([data-widget-picker],[data-unpin],[data-pin-grip]){visibility:hidden}
+#cc-modules.rail-tree-drag [data-pin-drop]::after{
+  content:"Drop to pin";position:absolute;right:12px;color:var(--deep)
+}
+#cc-modules.rail-tree-drag .rail-pins{position:relative}
+#cc-modules.rail-tree-drag .rail-pins::after{
+  content:"";position:absolute;inset:100% 0 auto;height:var(--s2)
+}
+#cc-modules.rail-tree-drag .pg-creators{position:relative}
+#cc-modules.rail-tree-drag .pg-creators button{visibility:hidden}
+#cc-modules.rail-tree-drag .pg-creators::after{
+  content:"Move to top level";position:absolute;right:8px;white-space:nowrap;color:var(--deep)
+}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #cc-modules.rail-tree-drag .pg-row .rail-tools{display:none}
+  #cc-modules.rail-tree-drag .pg-row [data-rail-grip]{opacity:0}
+}
 #bk-centre #cc-modules [data-rail-drop=inside]{
   background:var(--soft);outline:2px solid var(--primary);outline-offset:-2px;color:var(--deep);border-radius:var(--sm)
 }
 #cc-modules [data-rail-drop=before]::before,#cc-modules [data-rail-drop=after]::after{
-  content:"";position:absolute;right:0;left:2px;height:3px;background:var(--primary);
+  content:"";position:absolute;right:0;left:calc(2px + var(--rail-line-offset,0px));height:3px;background:var(--primary);
   border-radius:4px;z-index:2;pointer-events:none
 }
 #cc-modules [data-rail-drop=before]::before{top:-1px}

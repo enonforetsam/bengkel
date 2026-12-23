@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Upright social planner, 3/4 view, light from above left -->
+<defs>
+<radialGradient id="social-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a2623" stop-opacity=".42"/><stop offset=".6" stop-color="#2a2623" stop-opacity=".14"/><stop offset="1" stop-color="#2a2623" stop-opacity="0"/></radialGradient>
+<linearGradient id="social-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f1ece2"/><stop offset="1" stop-color="#ddd5c7"/></linearGradient>
+<linearGradient id="social-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4743"/><stop offset=".5" stop-color="#34322f"/><stop offset="1" stop-color="#1f1e1c"/></linearGradient>
+<linearGradient id="social-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b6761"/><stop offset="1" stop-color="#4a4743"/></linearGradient>
+<linearGradient id="social-coil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".45" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="#a8240e"/></linearGradient>
+<linearGradient id="social-t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d3c6"/><stop offset="1" stop-color="#a9a396"/></linearGradient>
+<linearGradient id="social-t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5752"/><stop offset="1" stop-color="#2f2d2a"/></linearGradient>
+<linearGradient id="social-t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f3ec"/><stop offset="1" stop-color="#c9c2b4"/></linearGradient>
+</defs>
+<ellipse cx="132" cy="182" rx="88" ry="10" fill="url(#social-shadow)"/>
+<!-- thickness -->
+<polygon points="168,44 190,36 190,164 168,172" fill="url(#social-side)"/>
+<polygon points="66,52 168,44 190,36 88,44" fill="url(#social-top)"/>
+<polygon points="66,178 168,172 190,164 88,170" fill="#26241f" opacity=".25"/>
+<path d="M168 44L190 36" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+<path d="M169 46V171" stroke="#fff" stroke-opacity=".18" stroke-width="1"/>
+<!-- front cover -->
+<polygon points="66,52 168,44 168,172 66,178" fill="url(#social-face)"/>
+<polygon points="66,52 168,44 168,172 66,178" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>
+<g transform="matrix(1 -0.078 0 1 66 52)">
+<rect x="8" y="14" width="86" height="14" rx="2" fill="#e6dfd2"/>
+<g fill="#7b766d"><circle cx="16" cy="21" r="1.6"/><circle cx="28" cy="21" r="1.6"/><circle cx="40" cy="21" r="1.6"/><circle cx="52" cy="21" r="1.6"/><circle cx="64" cy="21" r="1.6"/><circle cx="76" cy="21" r="1.6"/></g>
+<circle cx="87" cy="21" r="2.4" fill="var(--object-accent,#f04423)"/>
+<rect x="8" y="36" width="26" height="22" rx="2.5" fill="url(#social-t1)"/>
+<path d="M8 54l8-9 6 6 5-4 7 7v4a2.5 2.5 0 0 1-2.500 2.500H10.500A2.500 2.500 0 0 1 8 55Z" fill="#6f6a5f" opacity=".6"/>
+<rect x="38" y="36" width="26" height="22" rx="2.5" fill="url(#social-t2)"/>
+<circle cx="51" cy="47" r="6" fill="#f3efe6"/>
+<rect x="68" y="36" width="26" height="22" rx="2.5" fill="var(--object-accent,#f04423)"/>
+<path d="M74 54l6-8 5 5 3-3 6 6" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round"/>
+<rect x="8" y="63" width="26" height="22" rx="2.5" fill="url(#social-t3)"/>
+<circle cx="14" cy="69" r="3" fill="var(--object-accent,#f04423)"/>
+<rect x="38" y="63" width="26" height="22" rx="2.5" fill="url(#social-t1)"/>
+<path d="M38 82l9-10 7 7 4-4 6 7" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<rect x="68" y="63" width="26" height="22" rx="2.5" fill="url(#social-t2)"/>
+<rect x="8" y="90" width="26" height="22" rx="2.5" fill="url(#social-t2)"/>
+<rect x="38" y="90" width="26" height="22" rx="2.5" fill="url(#social-t3)"/>
+<rect x="68" y="90" width="26" height="22" rx="2.5" fill="url(#social-t1)"/>
+<g stroke="#8d877b" stroke-width="1.4" stroke-linecap="round"><path d="M8 118h40M8 122h26"/></g>
+</g>
+<!-- coil -->
+<g fill="none" stroke-linecap="round">
+<g stroke="#2a2825" stroke-width="5" opacity=".35"><path d="M84 52h0M102 51h0M120 49.500h0M138 48h0M156 47h0"/></g>
+<g stroke="url(#social-coil)" stroke-width="3.500"><path d="M84 35v18M102 33.500v18M120 32v18M138 30.500v18M156 29v18"/></g>
+<g stroke="#fff" stroke-opacity=".6" stroke-width="1"><path d="M83 37v10M101 35.500v10M119 34v10M137 32.500v10M155 31v10"/></g>
+</g>
+</svg>

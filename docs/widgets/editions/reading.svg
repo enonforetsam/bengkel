@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Three hardcovers, spines to the front, satin page marker -->
+<defs>
+<radialGradient id="reading-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a3530" stop-opacity=".45"/><stop offset=".6" stop-color="#3a3530" stop-opacity=".16"/><stop offset="1" stop-color="#3a3530" stop-opacity="0"/></radialGradient>
+<linearGradient id="reading-s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5d63"/><stop offset=".5" stop-color="#3a3c41"/><stop offset="1" stop-color="#26282b"/></linearGradient>
+<linearGradient id="reading-s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset=".55" stop-color="#e6dfcf"/><stop offset="1" stop-color="#c9c0ab"/></linearGradient>
+<linearGradient id="reading-s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9da0a5"/><stop offset=".5" stop-color="#7a7d83"/><stop offset="1" stop-color="#57595e"/></linearGradient>
+<linearGradient id="reading-t1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b6e74"/><stop offset="1" stop-color="#43454a"/></linearGradient>
+<linearGradient id="reading-t2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e2dac8"/></linearGradient>
+<linearGradient id="reading-t3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3b6ba"/><stop offset="1" stop-color="#8a8d92"/></linearGradient>
+<linearGradient id="reading-pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7f2e6"/><stop offset="1" stop-color="#d8d0bd"/></linearGradient>
+<linearGradient id="reading-rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".5" stop-color="var(--object-accent,#f04423)"/><stop offset="1" stop-color="#b92a10"/></linearGradient>
+</defs>
+<g transform="translate(0,-18)">
+<ellipse cx="124" cy="168" rx="116" ry="10" transform="rotate(-4 124 168)" fill="url(#reading-shadow)"/>
+<!-- book 1, graphite -->
+<path d="M24 178L184 164V136L24 150Z" fill="url(#reading-s1)"/>
+<path d="M24 150L184 136L228 116L68 130Z" fill="url(#reading-t1)"/>
+<path d="M24 178L68 158V130L24 150Z" fill="#a9a290"/>
+<path d="M24 175L68 155V133L24 153Z" fill="url(#reading-pg)"/>
+<path d="M24 157L68 137M24 160L68 140M24 163L68 143M24 166L68 146M24 169L68 149M24 172L68 152" stroke="#a99f88" stroke-width=".7" stroke-opacity=".8"/>
+<path d="M52 147.6V175.6M56 147.2V175.2M148 139.2V167.2M152 138.9V166.9" stroke="#c9cbce" stroke-width="1.4"/>
+<path d="M86 153L118 150.2V162.2L86 165Z" fill="#f4efe3"/>
+<path d="M90 157L112 155M90 161L106 159.6" stroke="#55585e" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M24 150L184 136L228 116" fill="none" stroke="#fff" stroke-opacity=".7"/>
+<!-- book 2, oat linen -->
+<path d="M38 148.7L178 136.4V112.4L38 124.7Z" fill="url(#reading-s2)"/>
+<path d="M38 124.7L178 112.4L218 94.4L78 106.7Z" fill="url(#reading-t2)"/>
+<path d="M38 148.7L78 130.7V106.7L38 124.7Z" fill="#a9a290"/>
+<path d="M38 145.7L78 127.7V109.7L38 127.7Z" fill="url(#reading-pg)"/>
+<path d="M38 131L78 113M38 134L78 116M38 137L78 119M38 140L78 122M38 143L78 125" stroke="#a99f88" stroke-width=".7" stroke-opacity=".8"/>
+<path d="M60 122.8V146.8M64 122.4V146.4M156 114.4V138.4M160 114V138" stroke="#9a9da2" stroke-width="1.3"/>
+<path d="M92 129.6L138 125.6M100 134.4L130 131.8" stroke="#55585e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M38 124.7L178 112.4L218 94.4" fill="none" stroke="#fff" stroke-opacity=".85"/>
+<!-- book 3, slate -->
+<path d="M52 123.5L172 113V93L52 103.5Z" fill="url(#reading-s3)"/>
+<path d="M52 103.5L172 93L208 77L88 87.5Z" fill="url(#reading-t3)"/>
+<path d="M52 123.5L88 107.5V87.5L52 103.5Z" fill="#a9a290"/>
+<path d="M52 120.5L88 104.5V90.5L52 106.5Z" fill="url(#reading-pg)"/>
+<path d="M52 109L88 93M52 112L88 96M52 115L88 99M52 118L88 102" stroke="#a99f88" stroke-width=".7" stroke-opacity=".8"/>
+<path d="M70 101.9V121.9M74 101.5V121.5M150 94.9V114.9M154 94.6V114.6" stroke="#e8e8e6" stroke-width="1.3"/>
+<path d="M96 104L128 101.2" stroke="#f1efe8" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M52 103.5L172 93L208 77" fill="none" stroke="#fff" stroke-opacity=".8"/>
+<!-- satin page marker -->
+<path d="M62 111L69 109.4L69.6 143L66.2 139.8L63 143.4Z" fill="url(#reading-rib)"/>
+<path d="M65 112.2L65.6 141" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>
+</g>
+</svg>

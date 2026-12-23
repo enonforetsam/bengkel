@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Canvas document folder, half open, with filed lesson pages -->
+<defs>
+<pattern id="catchup-weave" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H3M.5 0V3" stroke="#6d5f41" stroke-width=".5" opacity=".3"/></pattern>
+<linearGradient id="catchup-canvas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6c9a9"/><stop offset="1" stop-color="#b3a482"/></linearGradient>
+<linearGradient id="catchup-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a39468"/><stop offset="1" stop-color="#7d6f4e"/></linearGradient>
+<linearGradient id="catchup-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="catchup-page" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ebe5d8"/></linearGradient>
+<linearGradient id="catchup-fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2418" stop-opacity=".3"/><stop offset="1" stop-color="#2d2418" stop-opacity="0"/></linearGradient>
+<linearGradient id="catchup-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#a9acb0"/><stop offset="1" stop-color="#e2e4e6"/></linearGradient>
+<radialGradient id="catchup-shadow"><stop offset="0" stop-color="#3b3328" stop-opacity=".42"/><stop offset=".6" stop-color="#3b3328" stop-opacity=".14"/><stop offset="1" stop-color="#3b3328" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="124" cy="177" rx="108" ry="10" fill="url(#catchup-shadow)"/>
+<path d="M24 102L58 20V154L24 174Z" fill="#8a7b5b"/>
+<path d="M70 20V14Q70 11 73 11H117Q120 11 120 14V20Z" fill="#c4b591"/>
+<path d="M58 20H224V154H58Z" fill="#bcad8b"/>
+<path d="M58 20H224V154H58Z" fill="url(#catchup-weave)"/>
+<path d="M70 20V14Q70 11 73 11H117Q120 11 120 14V20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
+<g id="catchup-p1"><path d="M56 46H196V110H56Z" fill="url(#catchup-page)"/><path d="M56 46H196" stroke="#fff" stroke-width="1.2"/>
+<path d="M142 46V40Q142 38 144 38H166Q168 38 168 40V46Z" fill="var(--object-accent,#f04423)"/>
+<path d="M142 46V40Q142 38 144 38H166Q168 38 168 40V46Z" fill="url(#catchup-shade)"/>
+<path d="M68 52H128" stroke="#b8b0a0" stroke-width="1.2"/></g>
+<path d="M48 58H188V110H48Z" fill="url(#catchup-page)"/>
+<path d="M48 58H188" stroke="#fff" stroke-width="1.2"/>
+<path d="M48 58V110" stroke="#d6cfbf" stroke-width=".7"/>
+<path d="M104 58V52Q104 50 106 50H130Q132 50 132 52V58Z" fill="#6c6a66"/>
+<path d="M104 58V52Q104 50 106 50H130Q132 50 132 52V58Z" fill="url(#catchup-shade)"/>
+<path d="M60 64H122" stroke="#b8b0a0" stroke-width="1.2"/>
+<path d="M40 70H180V110H40Z" fill="url(#catchup-page)"/>
+<path d="M40 70H180" stroke="#fff" stroke-width="1.2"/>
+<path d="M40 70V110" stroke="#d6cfbf" stroke-width=".7"/>
+<path d="M66 70V64Q66 62 68 62H92Q94 62 94 64V70Z" fill="#b7b8b9"/>
+<path d="M66 70V64Q66 62 68 62H92Q94 62 94 64V70Z" fill="url(#catchup-shade)"/>
+<path d="M52 79H110M52 86H150M52 93H128" stroke="#a9a190" stroke-width="1.1"/>
+<path d="M52 79H110" stroke="#4a463f" stroke-width="2"/>
+<path d="M24 102H190V112H24Z" fill="url(#catchup-fall)"/>
+<path d="M190 102L224 20V154L190 174Z" fill="url(#catchup-side)"/>
+<path d="M190 102L224 20V154L190 174Z" fill="url(#catchup-weave)"/>
+<path d="M190 102L224 20" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>
+<path d="M24 102H190V174H24Z" fill="url(#catchup-canvas)"/>
+<path d="M24 102H190V174H24Z" fill="url(#catchup-weave)"/>
+<path d="M24 102H190V174H24Z" fill="url(#catchup-shade)"/>
+<path d="M24 102.500H190" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+<path d="M24 113H190" stroke="#74673f" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="3 2.500"/>
+<path d="M24 102V174" stroke="#fff" stroke-opacity=".3"/>
+<rect x="38" y="132" width="46" height="24" rx="2" fill="#f5efe2"/>
+<rect x="38" y="132" width="46" height="24" rx="2" fill="none" stroke="#9a8d6c" stroke-width=".7" stroke-dasharray="2 1.500"/>
+<circle cx="47" cy="140" r="2.500" fill="var(--object-accent,#f04423)"/>
+<text x="53" y="143" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" fill="#38342d">Wk 3</text>
+<path d="M44 150H78" stroke="#bdb5a3" stroke-width="1"/>
+<circle cx="150" cy="130" r="8" fill="#6c6035"/>
+<circle cx="150" cy="128.500" r="7" fill="url(#catchup-metal)"/>
+<circle cx="150" cy="128.500" r="3.500" fill="none" stroke="#7d8085" stroke-width=".8"/>
+<path d="M147 126.500Q150 124.500 153 126.500" fill="none" stroke="#fff" stroke-width=".9"/>
+</svg>

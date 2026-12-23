@@ -38,7 +38,19 @@
     const artFor=k=>'<span class="pk-art pk-'+k+'" aria-hidden="true">'+art[k]+'</span>';
     const badge=()=>keys.includes(p.starter)?artFor(p.starter):'<span class="bk-scenery" aria-hidden="true"></span>';
     const clearHash=()=>{if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}};
+    let browsingWidgets=false;
+    function openWidgets(){
+      if(draft||work.querySelector('form'))return announce('Finish or cancel your edits first.');
+      if(welcome.open)closeSetup();
+      if(!p)choose('shop',-1);
+      widgetLibrary.begin();
+      browsingWidgets=true;
+      selection='';
+      go('packs',undefined,'','h1');
+    }
     function open(key=''){
+      if(browsingWidgets)clearHash();
+      browsingWidgets=false;
       if(welcome.open)closeSetup();
       if(!key&&screen!=='packs'){filter='';query='';}
       selection=key;
@@ -61,7 +73,11 @@
     }
     function draw(){
       const brand=root.querySelector('#rail .brand').outerHTML;
-      const head='<div class="pk-head">'+brand+themeButton()+(p.live?btn('home','',icon('left')+esc(p.title),'plain'):btn('blank','',icon('plus')+'Start blank'))+'</div>';
+      const head='<div class="pk-head">'+brand+
+        '<div class="wl-switch" role="group" aria-label="Browse Bengkel">'+
+        btn('browse','',icon('templates')+'Template packs','plain',!browsingWidgets)+
+        btn('widgets','',icon('home')+'Widget library','plain',browsingWidgets)+'</div>'+themeButton()+(p.live?btn('home','',icon('left')+esc(p.title),'plain'):btn('blank','',icon('plus')+'Start blank'))+'</div>';
+      if(browsingWidgets)return widgetLibrary.draw(head);
       work.innerHTML=head+(selection?detail(selection):`
         <div class="pk-hero"><h1 tabindex="-1">Template packs</h1>
           <p>Each pack opens its own command centre with four widgets and six reusable templates.</p>
@@ -122,6 +138,7 @@
       return true;
     }
     function launch(hash,remembered){
+      if(hash==='widgets'){openWidgets();return true;}
       if(hash==='packs'||hash.startsWith('pack-')&&keys.includes(hash.slice(5))){
         open(hash.slice(5));return true;
       }
@@ -251,6 +268,10 @@
       preview.onclose=()=>preview.remove();root.append(preview);preview.showModal();
     }
     function action(d){
+      if('pkWidgets' in d){
+        if(screen==='packs'&&browsingWidgets)return;
+        return openWidgets();
+      }
       if('pkBrowse' in d){if(draft)return announce('Finish editing the layout first.');return open();}
       if('pkDetail' in d)return open(d.pkDetail);
       if('pkAll' in d){returnFocus=selection;return open();}
@@ -264,7 +285,10 @@
       if('pkEmpty' in d){
         const input=dialog.querySelector('[name=pkName]'),name=input.value.trim();
         input.setCustomValidity(!name?'Enter a workspace name.':taken(name)?'Choose another name.':'');
-        if(input.reportValidity()){register('desk-'+Date.now(),'blank',name);choose(customGroup.lastElementChild.value);save();}
+        if(input.reportValidity()){
+          const key='desk-'+Date.now();
+          register(key,'blank',name);openBlank(key);save();
+        }
         return;
       }
       if('pkCreate' in d)return create(d.pkCreate);
@@ -302,5 +326,5 @@
       const el=e.target.closest('button');if(el&&Object.keys(el.dataset).some(k=>k.startsWith('pk')))action(el.dataset);
     });
     root.addEventListener('submit',e=>{if(e.target.id==='pk-form'){e.preventDefault();submit(e.target);}});
-    return {open,badge,canStart,draw,launch,shortcuts,editor,cleanSheet,moduleButton,manifest,isPack,learnerCopy};
+    return {standalone:!!entry,open,openWidgets,badge,canStart,draw,launch,shortcuts,editor,cleanSheet,moduleButton,manifest,isPack,learnerCopy};
   })();

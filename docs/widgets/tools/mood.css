@@ -1,0 +1,54 @@
+/* Bengkel mood: flat drawn faces on a seven-day strip. */
+.mood-root{display:grid;gap:var(--s3);min-width:0}
+.mood-detail{display:grid;gap:var(--s3);min-width:0}
+.mood-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);min-width:0}
+#cc-body .common-tool button.mood-day,#cc-body .common-tool button.mood-pick{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:2px;min-width:0;min-height:72px;
+  padding:var(--s1) 0 var(--s2);background:transparent;border:0;border-radius:12px;color:var(--ink);cursor:pointer;
+}
+#cc-body .common-tool button.mood-day[aria-pressed="true"],#cc-body .common-tool button.mood-pick[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--primary)}
+#cc-body .common-tool button.mood-day:hover,#cc-body .common-tool button.mood-pick:hover{background:var(--soft)}
+#cc-body .common-tool button.mood-day:focus-visible,#cc-body .common-tool button.mood-pick:focus-visible,#cc-body .common-tool button.mood-clear:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.mood-day svg{width:36px;max-width:100%;height:auto}
+.mood-pick svg{width:40px;max-width:100%;height:auto}
+.mood-dow{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 var(--tiny)/1.2 var(--display);color:var(--sub);padding:2px 3px;border-radius:999px}
+.mood-day[data-mood-has-note]::after{content:"";position:absolute;inset:4px 3px auto auto;width:5px;height:5px;background:var(--deep);border-radius:50%}
+#cc-body .common-tool textarea[data-mood-note]{min-height:76px;line-height:1.5;background:var(--soft)}
+.mood-num{font:700 var(--small)/1.2 var(--display)}
+.mood-day[data-mood-is-today] .mood-dow{background:var(--primary);color:var(--bt-on-accent)}
+.mood-pick span{max-width:100%;white-space:normal;font:600 var(--tiny)/1.2 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.mood-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);min-width:0}
+.mood-date{margin:0;padding-top:var(--s2);border-top:1px solid var(--rule);font:500 var(--small)/1.3 var(--body);color:var(--sub)}
+.mood-date strong{font:700 var(--small)/1.3 var(--display);color:var(--ink)}
+#cc-body .common-tool .common-actions button.mood-clear{min-height:44px;max-width:100%}
+/* Lighten the discs in light mode and deepen them on dark paper. */
+.mood-disc{fill:color-mix(in srgb,var(--face) 39%,var(--paper))}
+.mood-m1{--face:var(--bt-cobalt)}
+.mood-m2{--face:var(--bt-iris)}
+.mood-m3{--face:var(--bt-jade)}
+.mood-m4{--face:var(--bt-rose)}
+.mood-m5{--face:#ffb915;fill:color-mix(in srgb,var(--face) 63%,var(--paper))}
+:root[data-theme=dark] .mood-m5{--face:#ba7900;fill:color-mix(in srgb,var(--face) 52%,var(--paper))}
+.mood-root svg,.mood-sample{fill:var(--ink)}
+.mood-line{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.mood-mouth{fill:var(--ink)}
+.mood-drop{fill:var(--primary)}
+.mood-empty{fill:none;stroke:var(--sub);stroke-width:1.6;stroke-dasharray:3 3}
+.mood-bar{fill:var(--rule)}
+.mood-today{fill:var(--primary)}
+.wl-mood .mood-sample{display:block;max-width:100%;height:auto}
+.mood-sample .mood-m1,.mood-sample .mood-m2,.mood-sample .mood-m3,.mood-sample .mood-m4,.mood-sample .mood-m5{stroke-width:2}
+@container widget (max-width:402px){
+  .mood-strip{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--s2)}
+  .mood-strip .mood-day[data-mood-is-today]{grid-column:span 2}
+}
+@container widget (max-width:331px){
+  .mood-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container widget (max-width:251px){
+  .mood-strip{gap:2px}
+  .mood-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mood-picks .mood-pick:last-child{grid-column:span 2}
+}
+@media print{.mood-root{display:none}}
+@media (prefers-reduced-motion:no-preference){.mood-day svg,.mood-pick svg{transition:transform .15s}.mood-day:active svg,.mood-pick:active svg{transform:scale(.92)}}

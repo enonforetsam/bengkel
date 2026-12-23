@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- desk calendar with punched time slots -->
+<defs>
+<linearGradient id="availability-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f1ece3"/><stop offset="1" stop-color="#ddd6ca"/></linearGradient>
+<linearGradient id="availability-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9c2b6"/><stop offset="1" stop-color="#8f897f"/></linearGradient>
+<linearGradient id="availability-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset="1" stop-color="#26282c"/></linearGradient>
+<linearGradient id="availability-hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17181b"/><stop offset="1" stop-color="#3b3d42"/></linearGradient>
+<linearGradient id="availability-ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9196"/><stop offset=".45" stop-color="#f4f5f6"/><stop offset="1" stop-color="#7b7f84"/></linearGradient>
+<radialGradient id="availability-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2b2620" stop-opacity=".5"/><stop offset="1" stop-color="#2b2620" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="130" cy="177" rx="108" ry="11" fill="url(#availability-shadow)"/>
+<polygon points="56,42 204,34 214,56 196,46 46,54" fill="#cfcac1"/>
+<polygon points="196,46 214,56 214,172 196,162" fill="url(#availability-side)"/>
+<polygon points="46,164 196,156 196,162 46,170" fill="#9d978c"/>
+<polygon points="46,54 196,46 196,156 46,164" fill="url(#availability-face)"/>
+<path d="M214 56V172" stroke="#f6f3ec" stroke-opacity=".5" stroke-width=".8"/>
+<g transform="matrix(1 -.0533 0 1.02 46 54)">
+<path d="M0 0H150V22H0Z" fill="url(#availability-head)"/>
+<text x="9" y="15" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1" fill="#f1ece3">DEC 2026</text>
+<g fill="#fff" fill-opacity=".75">
+<rect x="9" y="30.8" width="40" height="18" rx="5"/><rect x="55" y="30.8" width="40" height="18" rx="5"/><rect x="101" y="30.8" width="40" height="18" rx="5"/>
+<rect x="9" y="54.8" width="40" height="18" rx="5"/><rect x="101" y="54.8" width="40" height="18" rx="5"/>
+<rect x="9" y="78.8" width="40" height="18" rx="5"/><rect x="55" y="78.8" width="40" height="18" rx="5"/><rect x="101" y="78.8" width="40" height="18" rx="5"/>
+</g>
+<g fill="url(#availability-hole)">
+<rect x="9" y="30" width="40" height="18" rx="5"/><rect x="55" y="30" width="40" height="18" rx="5"/><rect x="101" y="30" width="40" height="18" rx="5"/>
+<rect x="9" y="54" width="40" height="18" rx="5"/><rect x="101" y="54" width="40" height="18" rx="5"/>
+<rect x="9" y="78" width="40" height="18" rx="5"/><rect x="55" y="78" width="40" height="18" rx="5"/><rect x="101" y="78" width="40" height="18" rx="5"/>
+</g>
+<rect x="55" y="54" width="40" height="18" rx="5" fill="var(--object-accent,#f04423)"/>
+<path d="M58 55.2H92" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="#e4dfd5">
+<text x="29" y="43">9:00</text><text x="75" y="43">10:30</text><text x="121" y="43">12:00</text>
+<text x="29" y="67">1:30</text><text x="121" y="67">4:00</text>
+<text x="29" y="91">5:30</text><text x="75" y="91">7:00</text><text x="121" y="91">8:30</text>
+</g>
+<text x="75" y="67" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" fill="#fff">2:30</text>
+<g fill="none" stroke="url(#availability-ring)" stroke-width="3" stroke-linecap="round">
+<rect x="21" y="-11" width="6" height="21" rx="3"/><rect x="51" y="-11" width="6" height="21" rx="3"/><rect x="81" y="-11" width="6" height="21" rx="3"/><rect x="111" y="-11" width="6" height="21" rx="3"/>
+</g>
+<g fill="#0f1012"><ellipse cx="24" cy="6" rx="2.2" ry="2.6"/><ellipse cx="54" cy="6" rx="2.2" ry="2.6"/><ellipse cx="84" cy="6" rx="2.2" ry="2.6"/><ellipse cx="114" cy="6" rx="2.2" ry="2.6"/></g>
+</g>
+<path d="M46 54L196 46" stroke="#fff" stroke-width="1" stroke-opacity=".8"/>
+<path d="M46 54V164" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+</svg>

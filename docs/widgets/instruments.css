@@ -1,0 +1,120 @@
+/* instruments.css: live 3D Focus timer, Countdown and Goal tracker.
+   Everything is scoped to the 3D finish so basic widgets are untouched. */
+
+/* Soft studio light behind each instrument; copper only via the chosen accent. */
+#cc-body [data-finish="3d"] :is(.common-focus,.common-countdown,.common-goal){
+  min-height:0;padding:var(--s3) var(--s2);
+  background:radial-gradient(ellipse 90% 70% at 50% 0,rgb(255 255 255/.4),transparent 72%),
+    color-mix(in srgb,var(--paper) 93%,#8c857a);
+  background-image:radial-gradient(ellipse 90% 70% at 50% 0,rgb(255 255 255/.4),transparent 72%)
+}
+#cc-body [data-finish="3d"] .common-focus:not([data-mode=done]),
+#cc-body [data-finish="3d"] :is(.common-countdown,.common-goal){--ct-ink:var(--primary)}
+
+/* ---- Focus timer ---- */
+#cc-body [data-finish="3d"] .common-focus .common-dial{
+  position:relative;display:block;width:min(100%,320px);aspect-ratio:256/200;margin-inline:auto;
+  border-radius:0;background:none;box-shadow:none;color:var(--ink);container-type:inline-size
+}
+#cc-body [data-finish="3d"] .common-focus .common-dial svg{display:block;width:100%;height:auto}
+#cc-body [data-finish="3d"] .common-focus .common-dial .common-big{
+  position:absolute;left:35.2%;top:36.5%;width:23.4%;height:11%;margin:0;padding:0;
+  display:grid;place-items:center;overflow:hidden;white-space:nowrap;
+  font:650 7.4cqw/1 var(--body);letter-spacing:0;font-variant-numeric:tabular-nums;
+  color:#fff;text-shadow:0 0 .4em rgb(0 0 0/.6)
+}
+#cc-body [data-finish="3d"] .common-focus .common-dial .common-big[data-digits="7"]{font-size:5.6cqw}
+#cc-body [data-finish="3d"] .common-focus .common-dial .common-big[data-digits="8"]{font-size:4.9cqw}
+#cc-body [data-finish="3d"] .common-focus[data-mode=done] .common-dial .common-big{
+  color:color-mix(in srgb,var(--object-accent) 45%,#fff)
+}
+#cc-body [data-finish="3d"] .common-focus [data-common-status]{
+  max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+
+/* ---- Countdown ---- */
+#cc-body [data-finish="3d"] .inst-count{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--s1);width:100%;min-width:0
+}
+#cc-body [data-finish="3d"] .inst-count .inst-label,
+#cc-body [data-finish="3d"] .inst-goal .inst-label{
+  max-width:100%;color:var(--sub);font:650 var(--tiny)/1.3 var(--body);letter-spacing:.02em;
+  overflow-wrap:anywhere;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+}
+#cc-body [data-finish="3d"] .inst-art{
+  position:relative;width:min(100%,340px);aspect-ratio:256/200;container-type:inline-size
+}
+#cc-body [data-finish="3d"] .inst-art svg{display:block;width:100%;height:auto}
+/* The overlay repeats the drawing's own skew so the numerals sit on the card. */
+#cc-body [data-finish="3d"] .inst-face{
+  position:absolute;inset:0;transform-origin:0 0;transform:translateY(-2%) skewY(2.5deg);pointer-events:none
+}
+#cc-body [data-finish="3d"] .inst-count .common-big{
+  position:absolute;left:14.84%;top:28%;width:60.55%;height:46%;box-sizing:border-box;min-width:0;max-width:none;
+  margin:0;padding:0 2%;border:0;border-radius:0;background:none;box-shadow:none;
+  display:grid;place-items:center;overflow:hidden;white-space:nowrap;text-overflow:clip;
+  font:650 32cqw/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  color:#f6f2e6;text-shadow:0 1px 0 #000,0 0 .3em rgb(0 0 0/.5)
+}
+#cc-body [data-finish="3d"] .inst-count .common-big::after{
+  content:"";position:absolute;inset-inline:0;top:50%;height:2px;margin-top:-1px;
+  background:#090a0b;box-shadow:0 1px 0 rgb(255 255 255/.16)
+}
+#cc-body [data-finish="3d"] .inst-count .common-big[data-len="3"]{font-size:28cqw}
+#cc-body [data-finish="3d"] .inst-count .common-big[data-len="4"]{font-size:22cqw}
+#cc-body [data-finish="3d"] .inst-count .common-big[data-len="5"]{font-size:19cqw}
+#cc-body [data-finish="3d"] .inst-count .common-big[data-len="6"]{font-size:16cqw}
+#cc-body [data-finish="3d"] .inst-count .common-big[data-len="7"]{font-size:14cqw}
+#cc-body [data-finish="3d"] .inst-count .common-big:is([data-len="8"],[data-len="9"],[data-len="10"]){font-size:11cqw}
+#cc-body [data-finish="3d"] .inst-count .inst-unit{
+  color:var(--ct-ink);font:700 var(--small)/1.25 var(--body);letter-spacing:.02em;text-align:center;overflow-wrap:anywhere
+}
+#cc-body [data-finish="3d"] .inst-count .inst-date{
+  width:100%;padding-top:var(--s2);border-top:1px dashed var(--rule);
+  color:var(--sub);font:600 var(--tiny)/1.35 var(--body);text-align:center;text-wrap:balance
+}
+#cc-body [data-finish="3d"] .inst-count .inst-hint p{
+  margin:0;max-width:22ch;color:var(--sub);font:600 var(--normal)/1.4 var(--body);text-wrap:balance
+}
+
+/* ---- Goal tracker ---- */
+#cc-body [data-finish="3d"] .inst-goal{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--s1);
+  width:100%;min-width:0;container-type:inline-size
+}
+#cc-body [data-finish="3d"] .inst-board{width:min(100%,320px)}
+#cc-body [data-finish="3d"] .inst-board svg{display:block;width:100%;height:auto;overflow:visible}
+#cc-body [data-finish="3d"] .inst-goal .common-big{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .3em;
+  width:100%;max-width:100%;padding:0;border:0;box-shadow:none;min-width:0;
+  font:670 15cqw/1.05 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+  color:var(--ink);overflow-wrap:anywhere;text-wrap:balance
+}
+#cc-body [data-finish="3d"] .inst-goal .common-big[data-len="4"]{font-size:13cqw}
+#cc-body [data-finish="3d"] .inst-goal .common-big[data-len="5"]{font-size:11.5cqw}
+#cc-body [data-finish="3d"] .inst-goal .common-big[data-len="6"]{font-size:10cqw}
+#cc-body [data-finish="3d"] .inst-goal .common-big:is([data-len="7"],[data-len="8"]){font-size:8.5cqw}
+#cc-body [data-finish="3d"] .inst-goal .common-big:is([data-len="9"],[data-len="10"],[data-len="11"],[data-len="12"]){font-size:7cqw}
+#cc-body [data-finish="3d"] .inst-goal .common-big span{
+  font:600 max(13px,.38em)/1.3 var(--body);letter-spacing:0;color:var(--sub);min-width:0;overflow-wrap:anywhere
+}
+#cc-body [data-finish="3d"] .inst-goal .inst-note{
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;min-height:28px;
+  padding:var(--s1) var(--s3);border-radius:999px;text-align:center;overflow-wrap:anywhere;
+  color:var(--ink);font:650 var(--small)/1.3 var(--body);font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb,var(--ct-ink) 10%,var(--paper));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ct-ink) 30%,transparent)
+}
+#cc-body [data-finish="3d"] .inst-goal[data-reached="true"] .inst-note{
+  background:color-mix(in srgb,var(--ct-ink) 18%,var(--paper))
+}
+
+@container widget (max-width:240px){
+  #cc-body [data-finish="3d"] :is(.common-focus,.common-countdown,.common-goal){padding-inline:var(--s1)}
+  #cc-body [data-finish="3d"] .inst-goal .inst-note{padding-inline:var(--s2)}
+}
+@media (forced-colors:active){
+  #cc-body [data-finish="3d"] .common-focus .common-dial .common-big,
+  #cc-body [data-finish="3d"] .inst-count .common-big{color:CanvasText;text-shadow:none}
+}

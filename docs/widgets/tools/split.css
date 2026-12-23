@@ -1,0 +1,43 @@
+/* Bengkel split: kopitiam receipt. Paper uses theme tokens so it holds in dark mode. */
+.split-root{display:grid;gap:var(--s3);min-width:0}
+.split-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(152px,1fr);gap:var(--s3)}
+.split-root input{min-height:44px;min-width:0;width:100%;box-sizing:border-box;font-family:var(--display);font-variant-numeric:tabular-nums}
+.split-money input{font-size:1.25em;font-weight:600}
+.split-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--s1);align-items:center}
+.split-step button,.split-pre{min-height:44px;min-width:44px;font-family:var(--display);font-size:1.1em}
+#cc-body .common-tool .split-step input{text-align:center;padding:0 var(--s1)}
+.split-service{display:grid;gap:var(--s2)}
+.split-pre[aria-pressed="true"]{background:var(--primary);color:var(--bt-on-accent)}
+.split-root :is(input,button):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@container widget (max-width:395px){.split-fields{grid-template-columns:1fr}}
+
+.split-slip{position:relative;margin:var(--s2) 0 calc(var(--s2) + 8px);padding:var(--s4) var(--s4) var(--s3);background:var(--paper);color:var(--ink);
+  font-family:var(--body);text-align:center;filter:drop-shadow(0 2px 2px var(--rule));min-width:0;overflow-wrap:anywhere}
+.split-slip::before,.split-slip::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--paper);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.split-slip::before{top:-7px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.split-slip::after{bottom:-7px}
+.split-slip p{margin:0}
+.split-shop{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.9em}
+.split-meta,.split-each{color:var(--sub);font-size:.8em;letter-spacing:.06em;text-transform:uppercase;margin-top:var(--s1)}
+.split-note{color:var(--sub);margin-top:var(--s2)!important}
+.split-lines{margin:var(--s3) 0 var(--s2);padding:var(--s2) 0;border-block:1px dashed var(--rule);display:grid;gap:var(--s1)}
+.split-lines div{display:flex;justify-content:space-between;gap:var(--s2);text-align:left;flex-wrap:wrap}
+.split-lines dt{color:var(--sub)}
+.split-lines dd{margin:0;font-family:var(--display);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.split-lines .split-total{margin-top:var(--s1);font-weight:700}
+.split-lines .split-total dt{color:var(--ink)}
+.split-share{font-family:var(--display);font-weight:700;font-size:clamp(22px,7cqi,32px);line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums;margin-top:var(--s1)!important}
+.split-groups{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:2px}
+.split-groups li{display:flex;justify-content:space-between;gap:var(--s3);font-size:.9em}
+.split-groups span{color:var(--sub)}
+.split-groups b{font-family:var(--display);font-variant-numeric:tabular-nums}
+.split-says{margin-top:var(--s3)!important;padding-top:var(--s2);border-top:1px dashed var(--rule);font-size:.85em;color:var(--sub)}
+
+.split-sample{display:block;max-width:100%;height:auto}
+.sp-paper{fill:var(--paper);stroke:var(--rule);stroke-width:1}
+.sp-ink{fill:var(--ink)}.sp-soft{fill:var(--soft)}.sp-green{fill:var(--green)}.sp-onaccent{fill:var(--bt-on-accent)}
+.sp-rule{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 2;fill:none}
+#cc-body .split-step button{padding:0;background:var(--soft);min-height:44px}
+.split-lines dd{margin-left:auto}
+.split-slip{margin-inline:auto;width:min(100%,365px);background-color:var(--bt-tint)}
+.split-slip::before,.split-slip::after{background-color:var(--bt-tint)}

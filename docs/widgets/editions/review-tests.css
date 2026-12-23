@@ -1,0 +1,30 @@
+/* review tests */
+/* Review: a dark terminal that follows the theme ink, with restrained diff colours */
+#cc-body [data-edition="review"] .studio-code{background:color-mix(in srgb,var(--ink) 92%,var(--paper));color:var(--paper);border-radius:var(--lg);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 14%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--paper) 10%,transparent)}
+#cc-body [data-edition="review"] .studio-codehead .symbol{color:inherit}
+#cc-body [data-edition="review"] .studio-codehead{background:color-mix(in srgb,var(--paper) 9%,transparent);color:color-mix(in srgb,var(--paper) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--paper) 12%,transparent);font-size:var(--tiny);letter-spacing:.02em}
+#cc-body [data-edition="review"] .studio-line{font-size:var(--small);line-height:1.6;border-top:0;font-variant-numeric:tabular-nums}
+#cc-body [data-edition="review"] .studio-line span:first-child{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+#cc-body [data-edition="review"] .studio-insert{background:color-mix(in srgb,var(--green) 26%,var(--ink));color:color-mix(in srgb,var(--green) 40%,var(--paper))}
+#cc-body [data-edition="review"] .studio-delete{background:color-mix(in srgb,var(--sienna) 28%,var(--ink));color:color-mix(in srgb,var(--sienna) 35%,var(--paper))}
+#cc-body [data-edition="review"] .studio-empty-code .studio-line b,
+#cc-body [data-edition="review"] .studio-plus{color:color-mix(in srgb,var(--green) 30%,var(--paper))}
+#cc-body [data-edition="review"] .studio-minus{color:color-mix(in srgb,var(--sienna) 40%,var(--paper))}
+#cc-body [data-edition="review"] .studio-spec{border-top:1px solid color-mix(in srgb,var(--paper) 10%,transparent);padding-block:var(--s2)}
+#cc-body [data-edition="review"] .studio-spec b{color:color-mix(in srgb,var(--green) 30%,var(--paper));font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+#cc-body [data-edition="review"] .studio-flag{margin-top:var(--s3);padding:var(--s3);border:1px solid color-mix(in srgb,var(--sienna) 35%,var(--rule));border-radius:var(--lg);background:color-mix(in srgb,var(--sienna) 8%,var(--paper))}
+@container widget (max-width:240px){#cc-body [data-edition="review"] .studio-spec{grid-template-columns:1fr;gap:var(--s1)}#cc-body [data-edition="review"] .studio-line{gap:var(--s2)}}
+
+/* Tests: a release console with recessed result rows */
+#cc-body [data-edition="tests"] .studio-brief{align-items:baseline;padding-bottom:var(--s3);border-bottom:2px solid var(--ink);margin-bottom:var(--s2)}
+#cc-body [data-edition="tests"] .studio-brief b{font-family:var(--display);font-size:var(--big);letter-spacing:-.02em}
+#cc-body [data-edition="tests"] .studio-label{color:var(--sub);font-size:var(--tiny);font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+#cc-body [data-edition="tests"] .studio-case{min-height:44px;align-items:center;padding:var(--s3) var(--s2);border-top:1px solid var(--rule)}
+#cc-body [data-edition="tests"] .studio-case>b{padding:2px var(--s3);border-radius:999px;font-size:var(--tiny);letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 25%,transparent)}
+#cc-body [data-edition="tests"] .studio-tick>b{background:color-mix(in srgb,var(--green) 16%,var(--paper));color:var(--green)}
+#cc-body [data-edition="tests"] .studio-close>b{background:color-mix(in srgb,var(--sienna) 16%,var(--paper));color:var(--sienna)}
+#cc-body [data-edition="tests"] .studio-tick .symbol:first-child{color:var(--green)}
+#cc-body [data-edition="tests"] .studio-close .symbol:first-child{color:var(--sienna)}
+#cc-body [data-edition="tests"] .studio-detail{border:1px solid var(--rule);border-radius:var(--lg);background:color-mix(in srgb,var(--ink) 4%,var(--paper));box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+#cc-body [data-edition="tests"] .studio-check small{font-variant-numeric:tabular-nums;color:var(--sub)}
+@container widget (max-width:240px){#cc-body [data-edition="tests"] .studio-case{gap:var(--s2);padding-inline:0}#cc-body [data-edition="tests"] .studio-brief b{font-size:var(--normal)}}

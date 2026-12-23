@@ -1,0 +1,30 @@
+/* assessment catchup */
+/* Needs review: a marked-up grading sheet */
+#cc-body [data-edition="assessment"] .teach-diagnosis{padding:var(--s3) var(--s4);margin-bottom:var(--s3);background:var(--paper);border:1px solid var(--rule);border-bottom:2px solid var(--sienna);border-radius:var(--wh-small)}
+#cc-body [data-edition="assessment"] .teach-diagnosis strong{font-variant-numeric:tabular-nums;text-decoration:underline wavy color-mix(in srgb,var(--sienna) 45%,transparent);text-underline-offset:5px;text-decoration-thickness:1px}
+#cc-body [data-edition="assessment"] .teach-diagnosis small{color:var(--sub);font-size:var(--tiny);font-weight:640;letter-spacing:.04em;text-transform:uppercase}
+#cc-body [data-edition="assessment"] .teach-plan dt{font-size:var(--tiny);font-weight:640;letter-spacing:.04em;text-transform:uppercase;align-self:baseline}
+#cc-body [data-edition="assessment"] .teach-plan dd{color:var(--ink);line-height:1.45}
+#cc-body [data-edition="assessment"] .teach-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--sienna);color:var(--sienna)}
+#cc-body [data-edition="assessment"] .teach-row{padding-block:var(--s2)}
+#cc-body [data-edition="assessment"] .teach-check{padding:var(--s2) var(--s3);margin-top:0;background:var(--soft);border:1px dashed var(--rule);border-radius:var(--wh-small);color:var(--ink)}
+#cc-body [data-edition="assessment"] .teach-check b{color:var(--sienna);font-size:var(--tiny);letter-spacing:.04em;text-transform:uppercase;margin-right:var(--s1)}
+#cc-body [data-edition="assessment"] .teach-empty{padding:var(--s4);background:var(--paper);border:1px dashed var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="assessment"] .teach-empty b{color:var(--sienna)}
+#cc-body [data-edition="assessment"] .teach-clear{color:var(--sub);padding:var(--s3);text-align:center;border:1px dashed var(--rule);border-radius:var(--wh-small)}
+@container widget (max-width:260px){#cc-body [data-edition="assessment"] .teach-diagnosis{padding:var(--s2) var(--s3)}#cc-body [data-edition="assessment"] .teach-diagnosis strong{font-size:24px}}
+
+/* Catch-up packs: a filed folder of lesson pages */
+#cc-body [data-edition="catchup"] .teach-tabs{gap:var(--s2)}
+#cc-body [data-edition="catchup"] .teach-tabs button{border-radius:var(--wh-small) var(--wh-small) 0 0;padding-inline:var(--s3);border:1px solid transparent;border-bottom:0}
+#cc-body [data-edition="catchup"] .teach-tabs button[aria-pressed=true]{background:var(--soft);border-color:var(--rule);box-shadow:inset 0 2px var(--green);color:var(--ink)}
+#cc-body [data-edition="catchup"] .teach-row{margin-top:var(--s2);padding:var(--s1) var(--s3) var(--s2);background:var(--paper);border:1px solid var(--rule);border-radius:var(--wh-small)}
+#cc-body [data-edition="catchup"] .teach-row+.teach-row{border-top:1px solid var(--rule)}
+#cc-body [data-edition="catchup"] .teach-row .row{padding-inline:0;min-width:0}
+#cc-body [data-edition="catchup"] .teach-check{margin:0 0 var(--s2);padding-top:var(--s2);border-top:1px dotted var(--rule);color:var(--ink)}
+#cc-body [data-edition="catchup"] .teach-check b{color:var(--green);font-size:var(--tiny);letter-spacing:.04em;text-transform:uppercase;margin-right:var(--s1)}
+#cc-body [data-edition="catchup"] .wh-add{color:var(--green);overflow-wrap:anywhere}
+#cc-body [data-edition="catchup"] .teach-empty{padding:var(--s4);background:var(--soft);border:1px solid var(--rule);border-top:3px solid var(--green);border-radius:var(--wh-small)}
+#cc-body [data-edition="catchup"] .teach-empty b{color:var(--ink)}
+#cc-body [data-edition="catchup"] .teach-clear{color:var(--sub);padding:var(--s3);text-align:center;background:var(--soft);border-radius:var(--wh-small)}
+@container widget (max-width:260px){#cc-body [data-edition="catchup"] .teach-row{padding-inline:var(--s2)}#cc-body [data-edition="catchup"] .teach-tabs button{padding-inline:var(--s2)}}

@@ -31,7 +31,7 @@
   paths.upload='M12 16V3m-4.5 4.5L12 3l4.5 4.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5';
   paths.pencil='M4 16L16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4';
   function centreHeading(subtitle){
-    if(draft)return '<div class="bk-identity"><div><h1>Edit layout</h1><p>Choose a layout, then arrange your widgets.</p></div></div>';
+    if(draft)return '<div class="bk-identity"><div><h1>Edit layout</h1><p>Resize and arrange your widgets.</p></div></div>';
     const title=esc(p.title);
     return '<div class="bk-identity"><button type="button" data-choose-emoji aria-haspopup="dialog" aria-expanded="false" '+
       'title="Change emoji" aria-label="Change command centre emoji">'+centreBadge(p.appearance)+'</button>'+
@@ -85,7 +85,7 @@
     const config={...lifeConfig(),layout,appearance:style};
     const desks={...lifeStore.desks,[p.key]:{title,starter:p.starter,config}};
     if(new Blob([JSON.stringify({...lifeStore,desks})]).size>lifeLimit-16384){
-      return 'This would exceed the 64 MiB library limit. Remove the photo or choose a smaller one.';
+      return 'The workspace snapshot is too large to save. Remove the photo or choose a smaller one.';
     }
     const previous={title:p.title,layout:p.layout,appearance:p.appearance};
     Object.assign(p,{title,layout,appearance:style});

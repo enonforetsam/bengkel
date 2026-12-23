@@ -9,6 +9,7 @@
   const outlines={default:'Style default',soft:'Fine',strong:'Bold',dashed:'Dashed'};
   const motifs={none:'None',ribbon:'Pink Ribbon',bloom:'Wildflower',mono:'Monochrome'};
   const presets={
+    glass:{name:'Glass',style:'clean',font:'default',outline:'default',light:['#f9fcff','#101f43','#234bc3','#cad9ed'],dark:['#162641','#f0f7ff','#9fc0ff','#405a7c']},
     ribbon:{style:'clean',font:'sans',outline:'soft',light:['#fff8fc','#52233d','#b92368','#e7a7c6'],dark:['#321827','#ffe5f3','#ff99c5','#955278']},
     bloom:{style:'paper',font:'serif',outline:'soft',light:['#fffcf1','#193e34','#34654e','#a4b996'],dark:['#142921','#f8f2d9','#b2d895','#638069']},
     mono:{style:'sharp',font:'system',outline:'strong',light:['#ffffff','#101010','#111111','#171717'],dark:['#101010','#ffffff','#ffffff','#f5f5f5']}
@@ -94,10 +95,10 @@
       temporary=false;
     }catch{temporary=true}
   }
-  function collection(id){
+  function collection(id,appearance=resolved()){
     const {style,font,outline}=presets[id];
-    const [surface,ink,accent,line]=presets[id][resolved()];
-    return {name:motifs[id],style,font,outline,motif:id,surface,ink,accent,line,scene:'plain',hue:0};
+    const [surface,ink,accent,line]=presets[id][appearance];
+    return {name:presets[id].name||motifs[id],style,font,outline,motif:motifs[id]?id:'none',surface,ink,accent,line,scene:'plain',hue:0};
   }
   function active(){
     return preview||selected||(preset?collection(preset):null);
@@ -148,11 +149,25 @@
   }
   // Standalone centres embed the theme script before their stylesheet.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>paintMark(root),{once:true});
+  // A Workshop desk can pin one of its six built-in looks. This layer is
+  // local to the displayed document. Global preferences keep following other
+  // tabs underneath it and are restored when the user leaves that desk.
+  const workspaceModes={clean:'light',dark:'dark',koi:'light',lake:'dark',bloom:'light',ribbon:'light'};
+  let workspaceKey='';
+  function workspace(key){
+    const next=typeof key==='string'&&Object.hasOwn(workspaceModes,key)?key:'';
+    if(workspaceKey===next)return;
+    workspaceKey=next;
+    apply();
+  }
   function apply(){
-    const custom=active(),theme=custom?tone(custom):resolved();
-    Object.assign(root.dataset,{theme,style:custom?.style||style,accent:custom?'custom':accent});
+    const local=workspaceModes[workspaceKey];
+    const custom=local?(Object.hasOwn(presets,workspaceKey)?collection(workspaceKey,local):null):active();
+    const theme=local||(custom?tone(custom):resolved());
+    Object.assign(root.dataset,{theme,style:custom?.style||(local?'clean':style),accent:custom?'custom':local?'cobalt':accent});
     paint(root,custom);
-    if(preset&&override&&!preview&&!selected){
+    root.toggleAttribute('data-glass',!local&&preset==='glass'&&!preview&&!selected);
+    if(!local&&preset&&override&&!preview&&!selected){
       // Accent swatches may recolour a collection without removing its artwork.
       root.dataset.accent=accent;
       for(const token of ['accent','deep','soft','tint','on-accent'])root.style.removeProperty('--bt-'+token);
@@ -160,7 +175,7 @@
     if(document.readyState!=='loading')paintMark(root);
     if(dialog?.open&&!draft)markChoices();
     window.dispatchEvent(new CustomEvent('bengkel-themechange',{detail:{
-      mode:selected||preview?theme:mode,theme,style:root.dataset.style,accent:root.dataset.accent
+      mode:local||selected||preview?theme:mode,theme,style:root.dataset.style,accent:root.dataset.accent
     }}));
   }
   function set(values){
@@ -242,7 +257,7 @@
       '<div class="bt-list"><div class="bt-label">My themes</div><div class="bt-rows"></div></div>'+
       '<div class="bt-group bt-presets" role="group" aria-label="Featured themes"><div class="bt-label">Featured themes</div><div class="bt-options">'+
       Object.keys(presets).map(id=>'<button type="button" data-bt-choice="preset" value="'+id+'">'+
-        '<span class="bt-sample" aria-hidden="true"><i></i>'+icon('check')+'</span>'+motifs[id]+'</button>').join('')+
+        '<span class="bt-sample" aria-hidden="true"><i></i>'+icon('check')+'</span>'+(presets[id].name||motifs[id])+'</button>').join('')+
       '</div></div>'+
       group('style','Base style',styles,()=>'<span class="bt-sample" aria-hidden="true"><i><b>Aa</b><em></em><em></em></i>'+icon('check')+'</span>')+
       group('accent','Accent colour',accents,id=>'<i data-accent="'+id+'" aria-hidden="true">'+icon('check')+'</i>')+
@@ -438,6 +453,7 @@
     if(b.hasAttribute('data-import'))importTheme();
   }
   function open(){
+    if(workspaceKey)return window.dispatchEvent(new Event('bengkel-workspacethemes'));
     if(dialog?.open)return;
     if(!dialog){
       dialog=document.createElement('dialog');
@@ -488,5 +504,9 @@
     $('.bt-settings').scrollTop=0;
     apply();
   }
-  window.BengkelTheme={get:()=>selected?tone(selected):mode,set:value=>set({mode:value}),open};
+  function applyLook(mode,preset){
+    if(!modes.includes(mode)||preset&&!Object.hasOwn(presets,preset))return;
+    set({style:'clean',accent:'cobalt',mode,preset});
+  }
+  window.BengkelTheme={get:()=>workspaceModes[workspaceKey]||(selected?tone(selected):mode),set:value=>set({mode:value}),applyLook,workspace,open};
 })();

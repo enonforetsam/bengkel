@@ -1,0 +1,121 @@
+'use strict';
+// Offline, fresh desk. Set WK=1 for a touch WebKit profile.
+const {chromium,webkit}=require(process.env.PLAYWRIGHT||'playwright');
+const {resolve}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+const url=pathToFileURL(resolve(process.argv[2]||'.','Bengkel.html')).href;
+(async()=>{
+  const touch=process.env.WK==='1',engine=touch?webkit:chromium;
+  const browser=await engine.launch({executablePath:touch?process.env.WEBKIT:process.env.CHROME});
+  try{
+    const page=await browser.newPage({offline:true,hasTouch:touch,reducedMotion:'reduce',timezoneId:'Asia/Kuala_Lumpur',
+      viewport:touch?{width:390,height:844}:{width:1320,height:875}});
+    page.setDefaultTimeout(11000);
+    await page.clock.setFixedTime(new Date('2026-12-22T09:15:00+08:00'));
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+    const q=s=>page.locator(s).first(),press=l=>touch?l.tap():l.click(),hit=s=>press(q(s));
+    const nav=async s=>{
+      if(!await q('#cc-modules').isVisible())await hit('#toggle');
+      await hit('#cc-modules '+s);
+    };
+    const shot=async name=>{
+      if(process.env.SCREENSHOTS)await page.screenshot({path:resolve(process.env.SCREENSHOTS,name+(touch?'-phone':'')+'.png'),animations:'disabled'});
+    };
+    const field=name=>q('#cc-edit [name='+name+']');
+    const add=()=>press(page.getByRole('button',{name:'Add task',exact:true}));
+    const save=async()=>{
+      await press(page.getByRole('button',{name:'Save item',exact:true}));
+      await q('#cc-edit').waitFor({state:'hidden'});
+      await page.waitForFunction(()=>!document.querySelector('#bk-centre footer').textContent.includes('Saving'));
+      assert.equal(await q('#life-warning').isVisible(),false);
+    };
+    await page.goto(url);
+    await hit('#welcome [data-start-theme=clean]');
+    const addTask=async(title,date)=>{
+      await add();
+      await field('title').fill(title);
+      await field('date').fill(date);
+      await save();
+    };
+    await addTask('Send New Year gifts','2027-01-01');
+    await addTask('Review budget','2026-12-24');
+    await hit('[data-library]');
+    await hit('[data-pick=followups]');
+    await hit('[data-commit]');
+    await q('[data-fu-person]').fill('Zahra');
+    await q('[data-fu-what]').fill('Confirm print proofs');
+    assert.equal(await q('[data-fu-date]').inputValue(),'2026-12-22');
+    await hit('[data-fu-save]');
+    await q('[data-fu-state=today]').waitFor();
+    await nav('[data-module="-1"]');
+    const records=q('.pg-records'),query=q('#life-search');
+    const day=prefix=>records.locator('.cc-day').filter({hasText:prefix}).first();
+    const total=async count=>{
+      const header=await records.locator('h2').first().innerText();
+      assert.match(header,new RegExp('\\b'+count+' open item'),header);
+    };
+    const follow=async()=>{
+      const tue=day(/Tue,? 22 Dec/);
+      await tue.waitFor();
+      assert.match(await tue.innerText(),/Confirm print proofs/);
+      assert.doesNotMatch(await tue.innerText(),/Free/);
+      assert.equal((await records.innerText()).split('Confirm print proofs').length-1,1,'Follow-up should appear once');
+    };
+    const workButton=name=>press(records.getByRole('button',{name,exact:true}));
+    await hit('[data-view=week]');
+    await follow();
+    await total(2);
+    assert.match(await day(/Thu,? 24 Dec/).innerText(),/Review budget/);
+    await shot('week-followup');
+    await workButton('Next week');
+    await total(1);
+    assert.match(await day(/Fri,? 1 Jan/).innerText(),/Send New Year gifts/);
+    assert.doesNotMatch(await records.innerText(),/Zahra|Confirm print proofs|Review budget/);
+    await workButton('Previous week');
+    await query.fill('Zahra');
+    await follow();
+    await total(1);
+    assert.doesNotMatch(await records.innerText(),/Review budget/);
+    await query.fill('gifts');
+    await total(0);
+    assert.match(await records.innerText(),/outside|other week|another week|different week|other dates|no .*this week/i);
+    await shot('week-outside');
+    await hit('[data-view=table]');
+    await total(1);
+    assert.match(await records.innerText(),/Send New Year gifts/);
+    await query.fill('');
+    await total(3);
+    await hit('[data-view=week]');
+    await follow();
+    await press(day(/Tue,? 22 Dec/).getByRole('button').filter({hasText:'Confirm print proofs'}));
+    await hit('[data-fu-done]');
+    await q('[data-fu-closed]').waitFor();
+    assert.equal(await q('[data-fu-state=closed]').isVisible(),false);
+    await nav('[data-desk]');
+    await nav('[data-open-search]');
+    await q('[data-us-query]').fill('Zahra');
+    const result=q('[data-us-result]');
+    await result.waitFor();
+    assert.match(await result.innerText(),/Confirm print proofs/);
+    assert.match(await result.innerText(),/completed|done|closed/i);
+    await shot('search-completed');
+    await press(result);
+    const closed=q('[data-fu-state=closed]');
+    await closed.waitFor();
+    assert.equal(await q('[data-fu-closed]').getAttribute('aria-expanded'),'true');
+    assert.match(await closed.innerText(),/Confirm print proofs/);
+    assert.ok(await closed.locator('[data-fu-reopen]').isVisible());
+    await shot('search-revealed');
+    await press(closed.locator('[data-fu-reopen]'));
+    await q('[data-fu-state=today]').waitFor();
+    await nav('[data-module="-1"]');
+    await hit('[data-view=week]');
+    await follow();
+    await total(2);
+    assert.deepEqual(errors,[]);
+    console.log('PASS',engine.name(),'Week groups and counts, cross-year navigation, search scope, completed follow-up and reopen');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

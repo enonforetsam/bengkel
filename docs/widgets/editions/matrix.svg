@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="matrix-satin" x2="1" y2="0"><stop offset="0" stop-color="#74736d"/><stop offset=".018" stop-color="#80817d"/><stop offset=".048" stop-color="#c2bfb6"/><stop offset=".12" stop-color="#a6a49c"/><stop offset=".6" stop-color="#acaba2"/><stop offset=".95" stop-color="#94928b"/><stop offset=".985" stop-color="#66635c"/><stop offset="1" stop-color="#868580"/></linearGradient>
+<linearGradient id="matrix-rim" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".2" stop-color="#e9e6da"/><stop offset=".69" stop-color="#d4d1c8"/><stop offset="1" stop-color="#ebeae1"/></linearGradient>
+<linearGradient id="matrix-ring" x2="0" y2="1"><stop offset="0" stop-color="#716f68"/><stop offset=".52" stop-color="#e6e4de"/><stop offset="1" stop-color="#fffef7"/></linearGradient>
+<linearGradient id="matrix-face" x2="1" y2="1"><stop offset="0" stop-color="#f4f1e7"/><stop offset=".6" stop-color="#dcdad1"/><stop offset="1" stop-color="#d4d2c8"/></linearGradient>
+<linearGradient id="matrix-well" x2="0" y2="1"><stop offset="0" stop-color="#3a3935"/><stop offset=".03" stop-color="#171615"/><stop offset=".88" stop-color="#0e0e0d"/><stop offset="1" stop-color="#65645d"/></linearGradient>
+<radialGradient id="matrix-surface" cx=".48" cy=".55" r=".68"><stop offset="0" stop-color="#090808" stop-opacity=".055"/><stop offset=".67" stop-color="#252427" stop-opacity=".035"/><stop offset=".96" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></radialGradient>
+<linearGradient id="matrix-glint" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".52"/><stop offset=".13" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+<radialGradient id="matrix-led"><stop offset="0" stop-color="#ffe5b4"/><stop offset=".5" stop-color="#ff662f"/><stop offset=".8" stop-color="#f13414"/><stop offset="1" stop-color="#b62f10"/></radialGradient>
+<linearGradient id="matrix-base0" x2="1" y2="0"><stop offset="0" stop-color="#991d07"/><stop offset=".05" stop-color="#ab3118"/><stop offset=".12" stop-color="#ff7b57"/><stop offset=".18" stop-color="#ab3118"/><stop offset=".83" stop-color="#ab3118"/><stop offset=".94" stop-color="#991d07"/><stop offset="1" stop-color="#991d07"/></linearGradient>
+<linearGradient id="matrix-paint0" x2="1" y2="1"><stop offset="0" stop-color="#ff6538"/><stop offset=".49" stop-color="var(--object-accent,#eb4c23)"/><stop offset=".94" stop-color="var(--object-accent,#eb4c23)"/><stop offset="1" stop-color="#ff7b57"/></linearGradient>
+<linearGradient id="matrix-base1" x2="1" y2="0"><stop offset="0" stop-color="#918c7d"/><stop offset=".05" stop-color="#b7b09f"/><stop offset=".12" stop-color="#fffef4"/><stop offset=".18" stop-color="#b7b09f"/><stop offset=".83" stop-color="#b7b09f"/><stop offset=".94" stop-color="#918c7d"/><stop offset="1" stop-color="#918c7d"/></linearGradient>
+<linearGradient id="matrix-paint1" x2="1" y2="1"><stop offset="0" stop-color="#fffef6"/><stop offset=".49" stop-color="#ede9dc"/><stop offset=".94" stop-color="#ede9dc"/><stop offset="1" stop-color="#fffef4"/></linearGradient>
+<linearGradient id="matrix-base2" x2="1" y2="0"><stop offset="0" stop-color="#41545d"/><stop offset=".05" stop-color="#60747a"/><stop offset=".12" stop-color="#a6b9bb"/><stop offset=".18" stop-color="#60747a"/><stop offset=".83" stop-color="#60747a"/><stop offset=".94" stop-color="#41545d"/><stop offset="1" stop-color="#41545d"/></linearGradient>
+<linearGradient id="matrix-paint2" x2="1" y2="1"><stop offset="0" stop-color="#b3c8cc"/><stop offset=".49" stop-color="#91abb3"/><stop offset=".94" stop-color="#91abb3"/><stop offset="1" stop-color="#a6b9bb"/></linearGradient>
+<linearGradient id="matrix-base3" x2="1" y2="0"><stop offset="0" stop-color="#101112"/><stop offset=".05" stop-color="#191a19"/><stop offset=".12" stop-color="#6b6b6c"/><stop offset=".18" stop-color="#191a19"/><stop offset=".83" stop-color="#191a19"/><stop offset=".94" stop-color="#101112"/><stop offset="1" stop-color="#101112"/></linearGradient>
+<linearGradient id="matrix-paint3" x2="1" y2="1"><stop offset="0" stop-color="#535356"/><stop offset=".49" stop-color="#373738"/><stop offset=".94" stop-color="#373738"/><stop offset="1" stop-color="#6b6b6c"/></linearGradient>
+<radialGradient id="matrix-contact"><stop offset="0" stop-color="#120e08"/><stop offset=".63" stop-color="#191411" stop-opacity=".55"/><stop offset="1" stop-color="#120f06" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="132" cy="162" rx="114" ry="25" fill="url(#matrix-contact)" opacity="0.24"/>
+<g transform="translate(141 174) rotate(-7)"><ellipse cx="0" cy="0" rx="98" ry="9" fill="url(#matrix-contact)" opacity="0.49"/></g>
+<g transform="matrix(1 -.118 .155 .84 26 32)"><rect x="0" y="17" width="179" height="167" rx="19" fill="#333431"/>
+<rect x="-0.5" y="13" width="180" height="169" rx="19" fill="url(#matrix-satin)"/>
+<rect x="0" y="11" width="179" height="168" rx="17" fill="#565550"/>
+<rect x="-1.4" y="4" width="180" height="173.8" rx="18" fill="url(#matrix-satin)"/>
+<rect x="-3" y="0" width="181" height="168" rx="18" fill="url(#matrix-rim)" stroke="#aaa99f" stroke-width=".6"/>
+<rect x="-2" y="1" width="179" height="165" rx="17" fill="url(#matrix-face)" stroke="#fffcf4" stroke-width=".95"/>
+<rect x="7" y="21" width="161" height="138" rx="12" fill="url(#matrix-ring)"/>
+<rect x="8" y="21.5" width="159" height="136" rx="11" fill="url(#matrix-well)"/>
+<g transform="translate(9 11)"><ellipse cx="0" cy="0" rx="2.8" ry="2.8" fill="url(#matrix-ring)"/><ellipse cx="0" cy="-0.2" rx="1.9" ry="1.9" fill="#8a8883"/><path d="M-1.3-.2H1.3M0-1.6V1.1" fill="none" stroke="#3f3d39" stroke-width="0.7"/></g>
+<g transform="translate(166 11)"><ellipse cx="0" cy="0" rx="2.8" ry="2.8" fill="url(#matrix-ring)"/><ellipse cx="0" cy="-0.2" rx="1.9" ry="1.9" fill="#8a8883"/><path d="M-1.3-.2H1.3M0-1.6V1.1" fill="none" stroke="#3f3d39" stroke-width="0.7"/></g>
+<g transform="translate(9 157)"><ellipse cx="0" cy="0" rx="2.8" ry="2.8" fill="url(#matrix-ring)"/><ellipse cx="0" cy="-0.2" rx="1.9" ry="1.9" fill="#8a8883"/><path d="M-1.3-.2H1.3M0-1.6V1.1" fill="none" stroke="#3f3d39" stroke-width="0.7"/></g>
+<g transform="translate(166 157)"><ellipse cx="0" cy="0" rx="2.8" ry="2.8" fill="url(#matrix-ring)"/><ellipse cx="0" cy="-0.2" rx="1.9" ry="1.9" fill="#8a8883"/><path d="M-1.3-.2H1.3M0-1.6V1.1" fill="none" stroke="#3f3d39" stroke-width="0.7"/></g>
+<g transform="translate(11 23)"><rect x="0" y="0" width="75" height="65" rx="9" fill="url(#matrix-well)"/>
+<rect x="1" y="3" width="72" height="62" rx="8" fill="#191a1b"/>
+<rect x="3" y="4" width="68" height="58" rx="7" fill="url(#matrix-base0)"/>
+<path d="M3 54V7Q3 2 7-1H65Q68 0 71 9V54Z" fill="url(#matrix-base0)"/>
+<rect x="4" y="1" width="65" height="55" rx="7" fill="#ab3118"/>
+<rect x="2" y="-2.5" width="66" height="56" rx="7.5" fill="#ff7b57"/>
+<rect x="2" y="-4" width="66" height="56" rx="7.5" fill="url(#matrix-paint0)" stroke="#991d07" stroke-width=".6"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-surface)"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-glint)"/>
+<path d="M3 34V5Q3-3 12-3H57Q66-3 67 4" fill="none" stroke="#fff" stroke-width="1.25" opacity=".58"/>
+<path d="M6 46Q16 52 36 52T66 46" fill="none" stroke="#991d07" stroke-width="0.85" opacity=".37"/>
+<g transform="translate(-1 .7)" color="#fff" opacity=".38"><g transform="translate(36 17.5) scale(.95)"><path d="M-1-14H10L3-4H11L-5 15-2 3H-10Z" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Do</text></g>
+<g transform="translate(-1 0)" color="#fff7e9"><g transform="translate(36 17.5) scale(.95)"><path d="M-1-14H10L3-4H11L-5 15-2 3H-10Z" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Do</text></g></g>
+<g transform="translate(89 23)"><rect x="0" y="0" width="75" height="65" rx="9" fill="url(#matrix-well)"/>
+<rect x="1" y="3" width="72" height="62" rx="8" fill="#191a1b"/>
+<rect x="3" y="4" width="68" height="58" rx="7" fill="url(#matrix-base1)"/>
+<path d="M3 54V7Q3 2 7-1H65Q68 0 71 9V54Z" fill="url(#matrix-base1)"/>
+<rect x="4" y="1" width="65" height="55" rx="7" fill="#b7b09f"/>
+<rect x="2" y="-2.5" width="66" height="56" rx="7.5" fill="#fffef4"/>
+<rect x="2" y="-4" width="66" height="56" rx="7.5" fill="url(#matrix-paint1)" stroke="#918c7d" stroke-width=".6"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-surface)"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-glint)"/>
+<path d="M3 34V5Q3-3 12-3H57Q66-3 67 4" fill="none" stroke="#fff" stroke-width="1.25" opacity=".58"/>
+<path d="M6 46Q16 52 36 52T66 46" fill="none" stroke="#918c7d" stroke-width="0.85" opacity=".37"/>
+<g transform="translate(-1 .7)" color="#fff" opacity=".38"><g transform="translate(36 17.5) scale(.95)"><rect x="-11" y="-10" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M-11-3H11M-6-13V-7M6-13V-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="-6" y="1" width="5" height="5" rx="1" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Schedule</text></g>
+<g transform="translate(-1 0)" color="#262629"><g transform="translate(36 17.5) scale(.95)"><rect x="-11" y="-10" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M-11-3H11M-6-13V-7M6-13V-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="-6" y="1" width="5" height="5" rx="1" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Schedule</text></g></g>
+<g transform="translate(11 90)"><rect x="0" y="0" width="75" height="65" rx="9" fill="url(#matrix-well)"/>
+<rect x="1" y="3" width="72" height="62" rx="8" fill="#191a1b"/>
+<rect x="3" y="4" width="68" height="58" rx="7" fill="url(#matrix-base2)"/>
+<path d="M3 54V7Q3 2 7-1H65Q68 0 71 9V54Z" fill="url(#matrix-base2)"/>
+<rect x="4" y="1" width="65" height="55" rx="7" fill="#60747a"/>
+<rect x="2" y="-2.5" width="66" height="56" rx="7.5" fill="#a6b9bb"/>
+<rect x="2" y="-4" width="66" height="56" rx="7.5" fill="url(#matrix-paint2)" stroke="#41545d" stroke-width=".6"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-surface)"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-glint)"/>
+<path d="M3 34V5Q3-3 12-3H57Q66-3 67 4" fill="none" stroke="#fff" stroke-width="1.25" opacity=".58"/>
+<path d="M6 46Q16 52 36 52T66 46" fill="none" stroke="#41545d" stroke-width="0.85" opacity=".37"/>
+<g transform="translate(-1 .7)" color="#fff" opacity=".38"><g transform="translate(36 17.5) scale(.95)"><path d="M-14-1 14-13 4 13 -1 4 8-6 -3 2Z" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Delegate</text></g>
+<g transform="translate(-1 0)" color="#111a1f"><g transform="translate(36 17.5) scale(.95)"><path d="M-14-1 14-13 4 13 -1 4 8-6 -3 2Z" fill="currentColor"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Delegate</text></g></g>
+<g transform="translate(89 90)"><rect x="0" y="0" width="75" height="65" rx="9" fill="url(#matrix-well)"/>
+<rect x="1" y="3" width="72" height="62" rx="8" fill="#191a1b"/>
+<rect x="3" y="4" width="68" height="58" rx="7" fill="url(#matrix-base3)"/>
+<path d="M3 54V7Q3 2 7-1H65Q68 0 71 9V54Z" fill="url(#matrix-base3)"/>
+<rect x="4" y="1" width="65" height="55" rx="7" fill="#191a19"/>
+<rect x="2" y="-2.5" width="66" height="56" rx="7.5" fill="#6b6b6c"/>
+<rect x="2" y="-4" width="66" height="56" rx="7.5" fill="url(#matrix-paint3)" stroke="#101112" stroke-width=".6"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-surface)"/>
+<rect x="3" y="-3" width="64" height="54" rx="6.5" fill="url(#matrix-glint)"/>
+<path d="M3 34V5Q3-3 12-3H57Q66-3 67 4" fill="none" stroke="#fff" stroke-width="1.25" opacity=".58"/>
+<path d="M6 46Q16 52 36 52T66 46" fill="none" stroke="#101112" stroke-width="0.85" opacity=".37"/>
+<g transform="translate(-1 .7)" color="#fff" opacity=".38"><g transform="translate(36 17.5) scale(.95)"><ellipse cx="0" cy="0" rx="12" ry="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-4-4 4 4M4-4 -4 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Drop</text></g>
+<g transform="translate(-1 0)" color="#f6f7ec"><g transform="translate(36 17.5) scale(.95)"><ellipse cx="0" cy="0" rx="12" ry="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-4-4 4 4M4-4 -4 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g><text x="36" y="44.5" font-size="10.2" fill="currentColor" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" letter-spacing="-.1" font-weight="600">Drop</text></g></g>
+<ellipse cx="21" cy="11" rx="4" ry="4" fill="url(#matrix-ring)"/>
+<ellipse cx="21" cy="11" rx="2.9" ry="2.9" fill="url(#matrix-led)"/>
+<path d="M32 8H39V14H32ZM42 8H49V14H42ZM32 11H39M42 11H49" fill="none" stroke="#7c7b76" stroke-width="0.6"/>
+<path d="M35 8V14M45.5 8V14" fill="none" stroke="#7c7b76" stroke-width="0.6"/>
+<path d="M83 9V14M87 9V14M91 9V14M95 9V14M99 9V14M103 9V14M107 9V14M111 9V14M115 9V14M119 9V14M123 9V14M127 9V14M131 9V14M135 9V14M139 9V14M143 9V14M147 9V14M151 9V14M155 9V14" fill="none" stroke="#fffff8" stroke-width="2.05" stroke-linecap="round"/>
+<path d="M83 8V13M87 8V13M91 8V13M95 8V13M99 8V13M103 8V13M107 8V13M111 8V13M115 8V13M119 8V13M123 8V13M127 8V13M131 8V13M135 8V13M139 8V13M143 8V13M147 8V13M151 8V13M155 8V13" fill="none" stroke="#525250" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M7 164Q10 167 21 167H156Q171 167 174 155" fill="none" stroke="#fff" stroke-width="0.7" opacity=".6"/></g>
+</svg>

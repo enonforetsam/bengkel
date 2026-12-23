@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- Fan deck of print swatches with registration marks -->
+<defs>
+<linearGradient id="brand-paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#e6dfd1"/></linearGradient>
+<linearGradient id="brand-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<linearGradient id="brand-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbf9"/><stop offset=".5" stop-color="#b4b7b9"/><stop offset="1" stop-color="#777b7f"/></linearGradient>
+<radialGradient id="brand-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a241c" stop-opacity=".5"/><stop offset="1" stop-color="#2a241c" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="124" cy="187" rx="98" ry="8" fill="url(#brand-sh)"/>
+<g transform="translate(158 168)">
+<g transform="rotate(-50)"><rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="#34373b"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/></g>
+<g transform="rotate(-38)"><rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="#aeb1b3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/></g>
+<g transform="rotate(-26)"><rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="#d9ccb6"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/></g>
+<g transform="rotate(-14)"><rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="#8f8678"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/></g>
+<g transform="rotate(-2)"><rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".3"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="#6c7176"/><rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/></g>
+<g transform="rotate(11)">
+<rect x="-19" y="-146" width="44" height="162" rx="7" fill="#a69e8d"/>
+<rect x="-22" y="-148" width="44" height="162" rx="7" fill="url(#brand-paper)" stroke="#2b2620" stroke-opacity=".35"/>
+<path d="M-15 -146.500h30" stroke="#fff" stroke-width="1.500"/>
+<rect x="-17" y="-141" width="34" height="84" rx="3" fill="var(--object-accent,#f04423)"/>
+<rect x="-17" y="-141" width="34" height="84" rx="3" fill="url(#brand-sheen)"/>
+<path d="M-17 -141v-4M-17 -141h-4M17 -141v-4M17 -141h4" stroke="#6f695d" stroke-width=".8"/>
+<circle cx="0" cy="-41" r="6" fill="none" stroke="#3b3e42" stroke-width="1.200"/><circle cx="0" cy="-41" r="2" fill="#3b3e42"/>
+<path d="M-9 -41h18M0 -50v18" stroke="#3b3e42" stroke-width="1"/>
+<text x="0" y="-19" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#3b3e42">1665</text>
+</g>
+<circle cx="0" cy="0" r="9.500" fill="url(#brand-metal)" stroke="#55585c" stroke-opacity=".6"/>
+<circle cx="0" cy="0" r="3.500" fill="#33363a"/><path d="M-6 -6a8.500 8.500 0 0 1 9 -3" fill="none" stroke="#fff" stroke-opacity=".8"/>
+</g>
+</svg>

@@ -22,6 +22,12 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
       assert.equal(await page.locator('#life-warning').innerText(),'');
     };
     const order=()=>page.locator(rows).evaluateAll(list=>list.map(el=>el.dataset.railId));
+    const more=page.locator(rail+'button[data-rail-more-modules]');
+    const fullOrder=async()=>{
+      if(await more.getAttribute('aria-expanded')==='false')await more.click();
+      await row('teams').waitFor();
+      return order();
+    };
     const state=()=>page.evaluate(()=>{
       const {sources,pins,rows,pages,pageIcons}=document.querySelector('#bk-centre').centre.current;
       return {pinned:pins.map(i=>sources[i]),records:rows.map(r=>[r.id,sources[r.mod]]),pages,pageIcons};
@@ -29,9 +35,15 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     const siblings=async keys=>assert.deepEqual((await order()).filter(key=>keys.includes(key)),keys);
     const create=async name=>{
       await click(rail+'[data-page-new=""]');
-      await page.fill('.pg-editor [name=title]',name);
-      await click('.pg-editor [type=submit]');await settle();
-      return page.locator('h1 [data-page-edit]').getAttribute('data-page-edit');
+      assert.equal(await page.locator('dialog[open]').count(),0);
+      assert.ok(await page.locator('#pg-title:focus').isVisible());
+      await page.keyboard.insertText(name);
+      await page.keyboard.press('Enter');await settle();
+      assert.ok(await page.locator('#pg-input:focus').isVisible());
+      const id=await page.locator('h1 [data-page-edit]').getAttribute('data-page-edit');
+      assert.equal((await state()).pages[id].parent,'');
+      assert.equal(await row(id).locator('.entry').textContent(),name);
+      return id;
     };
     const drag=async(from,to,part=.5,grip=false)=>{
       const source=row(from),target=row(to);
@@ -53,6 +65,9 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     const original=await state();
     await drag('revision','assignments',.12);
     await siblings(['revision','assignments','sources']);
+    assert.equal(await more.getAttribute('aria-expanded'),'false');
+    await more.click();
+    await row('lectures').waitFor();
     await drag('lectures','revision',.88,true);
     await siblings(['revision','lectures','assignments','sources']);
     assert.ok((await state()).pinned.includes('lectures'));
@@ -87,26 +102,27 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     await drag(c,'');
     assert.equal((await state()).pages[c].parent,'');
     await drag(a,'assignments');
-    const saved=await state(),tree=await order();
+    const saved=await state(),tree=await fullOrder();
     assert.equal(saved.pages[a].parent,'assignments');
     assert.equal(saved.pages[b].parent,a,'Moving a page keeps its subtree');
     await siblings(['assignments',a,b,'sources']);
     assert.equal(await page.locator('h1 [data-page-edit]').getAttribute('data-page-edit'),c,'Dropping should not navigate');
 
     await page.reload();await row(b).waitFor();
-    assert.deepEqual(await order(),tree);
+    assert.deepEqual(await fullOrder(),tree);
     assert.equal((await state()).pages[a].parent,'assignments');
-    await click(rail+'[data-life-data]');
+    await click('[data-preferences]');await click('#cc-dialog[open] [data-life-data]');
     const file=page.waitForEvent('download');await click('[data-life-backup]');
     const copy=fs.readFileSync(await(await file).path());
     await page.locator('#life-file').setInputFiles({name:'sidebar.json',mimeType:'application/json',buffer:copy});
     await click('[data-life-restore]');await settle();await row(b).waitFor();
-    assert.deepEqual(await order(),tree);
+    assert.deepEqual(await fullOrder(),tree);
     assert.equal((await state()).pageIcons.lectures,'pixel:bookworm');
     await drag(b,'');assert.equal((await state()).pages[b].parent,'');
-    await page.selectOption('#cc-person','student');await row(b).waitFor();
+    await page.goto(base+'#centre-student');
+    await page.waitForFunction(()=>document.querySelector('#cc-person').value==='student');await row(b).waitFor();
     assert.equal((await state()).pages[b].parent,a,'Original workspace must remain independent');
-    assert.deepEqual(await order(),tree);
+    assert.deepEqual(await fullOrder(),tree);
     assert.deepEqual(errors,[]);
     console.log('PASS',engine.name(),'sidebar drag, keyboard, pinning, nesting, cycle rejection, icon and record identity, reload, backups and isolation');
   }finally{await browser.close()}

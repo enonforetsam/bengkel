@@ -97,7 +97,9 @@ SOFTWARE.
   }
   const whDefaultTitle=(card,source)=>card.key==='tasks'&&source?modules.get(source).def[0]+' list':card.title;
   const whEmojiMark=emoji=>'<span class="wh-emoji" aria-hidden="true">'+esc(emoji)+'</span>';
-  function whDefaultMark(key,w){
+  function whDefaultMark(key,w,compact){
+    if(key==='week'||key==='calendar')return whMark('week','week');
+    if(compact)return widgetCharacter.picture(w.key,true)||icon(w.symbol);
     return whMark(w.key,widgetSymbols[key]||w.symbol);
   }
   function whHeadingFields(key,w,cfg){
@@ -105,7 +107,7 @@ SOFTWARE.
       ['🎯','Target'],['💡','Idea'],['⭐','Star'],['🚀','Rocket'],
       ['✅','Check mark'],['💻','Laptop'],['📊','Chart'],['🛒','Shopping cart'],
       ['💰','Money bag'],['🎨','Paint palette'],['🌱','Seedling'],['❤️','Heart']];
-    const mark=whDefaultMark(key,w);
+    const mark=whDefaultMark(key,w,!work.querySelector('[data-widget="'+key+'"] .wc-object'));
     const options=choices.map(([emoji,name])=>
       '<button type="button" data-emoji="'+emoji+'" aria-label="'+name+'" title="'+name+'" aria-pressed="'+
       (emoji===(cfg.emoji||''))+'">'+(emoji?whEmojiMark(emoji):mark)+'</button>').join('');
@@ -152,40 +154,51 @@ SOFTWARE.
     });
     if(!narrow()){name.focus();name.select()}
   }
-  function whHead(key,w){
+  function whHead(key,w,body=''){
     const label=esc(w.title),zoomed=widgetView.key===key;
     const source=w.sources[0]&&modules.get(w.sources[0])?.def[0];
     const open=esc(({cart:'Open basket',sheet:'Preview learner copy',stock:'Open inventory',week:'Open week',history:'Open sales',inventory:'Open inventory'})[w.action]||
       (w.action==='module'?'Open '+(source||'all work'):'Open '+w.title));
     const emoji=currentSettings()[key]?.emoji;
-    const glyph=emoji?whEmojiMark(emoji):whDefaultMark(key,w);
+    const glyph=emoji?whEmojiMark(emoji):whDefaultMark(key,w,!body.includes('class="wc-object'));
     const mark=draft?`<span class="wh-heading-icon">${glyph}</span>`:
-      `<button type="button" class="wh-heading-icon" data-wh-heading="${key}" aria-label="Edit title and emoji for ${label}" title="Edit title and emoji">${glyph}</button>`;
+      `<button type="button" class="wh-heading-icon" data-wh-heading="${key}" aria-label="Widget settings for ${label}" title="Widget settings">${glyph}</button>`;
     const title=draft?label:`<button type="button" data-${w.action}="${esc(w.value)}" title="${open}"><span>${label}</span></button>`;
     const option=(action,symbol,text)=>`<button type="button" data-${action}="${key}">${icon(symbol)}${text}</button>`;
     const tools=draft?'':`<div class="wh-actions">
       <button type="button" class="tool" data-wh-focus="${key}" aria-label="${zoomed?'Exit focus':'Focus on '+label}" title="${zoomed?'Exit focus':'Focus on this widget'}">${icon(zoomed?'reduce':'expand')}</button>
-      <button type="button" class="tool wh-trigger" aria-label="Options for ${label}" title="Widget options" aria-expanded="false" aria-controls="wh-list-${key}" data-wh-options="${key}">${icon('more')}</button>
+      <button type="button" class="tool wh-trigger" aria-label="Options for ${label}" aria-expanded="false" aria-controls="wh-list-${key}" data-wh-options="${key}">${icon('more')}</button>
       <div hidden class="wh-list" id="wh-list-${key}" role="group" aria-label="${label} options">
         <button type="button" data-wh-open="${key}">${icon('next')}${open}</button>
-        ${option('settings','layout',w.key==='tasks'||key.startsWith('tasks-')?'Widget settings':'Edit title and emoji')}
+        ${option('wh-pin','pin',sidebarPins.label({page:pageKey(),key}))}
+        ${option('settings','layout','Widget settings')}
         ${option('wh-move','grip','Move or resize')}
         ${option('wh-hide','minus','Remove from layout')}
       </div></div>`;
-    return `<div class="widget-head">${mark}<h3 id="wh-title-${key}">${title}</h3>${tools}</div>`;
+    const head=`<div class="widget-head" id="wh-head-${key}">${mark}<h3 id="wh-title-${key}">${title}</h3>${tools}</div>`;
+    if(draft||zoomed)return head;
+    return '<div class="wh-strip"><div class="wh-bar">'+head+'</div></div>';
   }
-  function whDeckOrder(cols){return laneOrder(layoutNow()).flatMap(i=>cols[i])}
+  // A closed desk menu has one focusable action. Focus and edit views keep
+  // their regular headings, so those buttons can take focus directly.
+  function whRestore(button){
+    const trigger=button?.closest('.wh-bar')?.querySelector('[data-wh-options]');
+    (trigger||button)?.focus({preventScroll:true});
+  }
+  function whDeckOrder(cols){return widgetSlots(cols,layoutNow()).map(slot=>slot.key)}
   function whBack(){
     const key=widgetView.key;
     widgetView.key='';
     dashboard();
-    work.querySelector('[data-wh-focus="'+key+'"]')?.focus({preventScroll:true});
+    sidebarPins.refresh();
+    whRestore(work.querySelector('.wh-actions [data-wh-focus="'+key+'"]'));
     scrollTo({top:widgetView.scroll,behavior:'instant'});
   }
   function whFocus(key){
     if(!widgetView.key)widgetView.scroll=scrollY;
     widgetView.key=key;
     dashboard();scrollTo({top:0,behavior:'instant'});
+    sidebarPins.refresh();
     work.querySelector('[data-wh-back]')?.focus({preventScroll:true});
   }
   function whFocused(keys){
@@ -229,13 +242,14 @@ SOFTWARE.
     whPlace(toggle);
     list.querySelector('button').focus({preventScroll:true});
   }
-  document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.wh-actions'))whClose();
-  });
-  document.addEventListener('focusin',e=>{
-    const menu=work.querySelector('.wh-list:not([hidden])');
-    if(menu&&!menu.parentElement.contains(e.target))whClose();
-  });
+  // Let a click reach the title, settings icon or focus button before
+  // hiding it. Closing on pointerdown inside this header loses the click.
+  function whDismissOutside(e){
+    const active=work.querySelector('[data-wh-options][aria-expanded=true]');
+    if(active&&!active.closest('.widget-head').contains(e.target))whClose();
+  }
+  document.addEventListener('pointerdown',whDismissOutside);
+  document.addEventListener('focusin',whDismissOutside);
   work.addEventListener('keydown',e=>{
     const menu=e.target.closest('.wh-list');
     if(!menu)return;
@@ -246,17 +260,23 @@ SOFTWARE.
     if(pos!==undefined){e.preventDefault();opts[pos].focus()}
   });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&widgetView.key&&!document.querySelector('dialog[open]')&&work.querySelector('.wh-reader')&&!root.classList.contains('expanded')){
+    if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]')||root.classList.contains('expanded'))return;
+    if(work.querySelector('.wh-list:not([hidden])')){
+      e.preventDefault();whClose(true);return;
+    }
+    if(widgetView.key&&work.querySelector('.wh-reader')){
       e.preventDefault();whBack();
     }
   });
   work.addEventListener('click',e=>{
+    if(draft)return;
     const b=e.target.closest('button');
-    if(!b||draft)return;
+    if(!b)return;
     const d=b.dataset;
-    if(d.whHeading)return widgetSettings(d.whHeading,true);
     if(d.whOptions)return whToggle(b);
-    if(b.closest('.wh-list'))whClose(true);
+    if(b.closest('.widget-head')?.querySelector('.wh-trigger[aria-expanded=true]'))whClose(true);
+    if(d.whHeading)return widgetSettings(d.whHeading,true);
+    if(d.whPin)return sidebarPins.toggle({page:pageKey(),key:d.whPin});
     if(d.whOpen)return b.closest('.widget-head').querySelector('h3 button').click();
     if(d.whFocus)return widgetView.key?whBack():whFocus(d.whFocus);
     if(d.whNext)return whFocus(d.whNext);
@@ -273,20 +293,160 @@ SOFTWARE.
       }
     }
   });
+  // Basic task lists and Up next share the desk's work items with Calendar
+  // and All work. Transient drafts and the last undo belong to one page.
+  const basicWork=(()=>{
+    const pages=new WeakMap();
+    function local(){
+      const desk=pageDesk();
+      if(!pages.has(desk))pages.set(desk,{inputs:new Map()});
+      return pages.get(desk);
+    }
+    const enabled=src=>p.sources.includes(src)&&!p.paused.includes(src);
+    function tomorrow(){
+      const d=new Date();
+      d.setHours(12,0,0,0);d.setDate(d.getDate()+1);
+      return lifeDate(d);
+    }
+    function canUndo(last){
+      if(!last)return false;
+      const r=find(last.row.id);
+      return r===last.row&&!r.sheet&&enabled(p.sources[r.mod])&&
+        Object.entries(last.after).every(([field,value])=>r[field]===value);
+    }
+    function line(r,src,today,nextDay){
+      if(r.fu){
+        const follow=widgetTools.get('followups'),when=r.date===today?'Today':r.date===nextDay?'Tomorrow':dayLabel(r.date);
+        return '<div class="bw-row"'+(r.late?' data-overdue':'')+'><span class="bw-sheet">'+icon('users')+'</span>'+
+          follow.link(r,'<b>'+esc(r.what)+'</b><small>'+esc((r.late?'Overdue · ':'')+when+' · Follow-up · '+r.person)+'</small>','bw-open')+'</div>';
+      }
+      const done=r.stage===2,late=!done&&r.date&&r.date<today;
+      const when=!r.date?'No date':r.date===today?'Today':r.date===nextDay?'Tomorrow':dayLabel(r.date);
+      const detail=[late?'Overdue · '+when:when,!src&&p.modules[r.mod][0],
+        r.stage!==0&&states[r.stage]].filter(Boolean).map(esc).join(' · ');
+      const title=esc(r.title);
+      // Sheets have their own stage and date rules. Always open their editor.
+      const check=r.sheet?'<span class="bw-sheet">'+icon('file')+'</span>':
+        '<button type="button" data-work-done="'+esc(r.id)+'" aria-label="'+(done?'Reopen ':'Complete ')+title+'">'+
+        '<span aria-hidden="true">'+(done?icon('tick'):'')+'</span></button>';
+      const defer=!r.sheet&&!done&&r.date&&r.date<=today?
+        '<button type="button" data-work-tomorrow="'+esc(r.id)+'" title="Move to tomorrow" aria-label="Move '+title+' to tomorrow">'+
+        icon('arrow')+'<span>Tomorrow</span></button>':'';
+      return '<div class="bw-row"'+(done?' data-complete':late?' data-overdue':'')+'>'+check+
+        button('item',r.id,'<b>'+title+'</b><small>'+detail+'</small>','bw-open')+defer+'</div>';
+    }
+    function add(key,src,today){
+      if((src&&src!=='inbox')||!enabled('inbox')){
+        const target=src||p.sources.find(enabled);
+        return target?button('newin',target,icon('plus')+'Add task','wh-add'):
+          button('modules','',icon('plus')+'Add a module','wh-add');
+      }
+      const input=local().inputs.get(key);
+      // A permanent form would block the workshop's full-record editor.
+      return '<div class="bw-quick" role="group" aria-label="Add a task">'+
+        '<input data-work-title type="text" maxlength="180" required aria-label="Task title" placeholder="Add a task" value="'+esc(input?.title||'')+'">'+
+        '<input data-work-date type="date" required min="1000-01-01" max="9999-12-31" aria-label="Due date" value="'+esc(input?.date??today)+'">'+
+        button('work-add','',icon('plus')+'Add','bw-submit')+'</div>';
+    }
+    function body(key,card,rows,limit,src){
+      const today=lifeDate(),nextDay=tomorrow(),last=local().last;
+      const visible=rows.filter(r=>r.fu||enabled(p.sources[r.mod]));
+      const open=visible.filter(r=>r.stage!==2);
+      const shown=open.slice(0,limit);
+      if(shown.length<limit)for(const r of visible){
+        if(r.stage===2)shown.push(r);
+        if(shown.length===limit)break;
+      }
+      const title=currentSettings()[key]?.title||whDefaultTitle(card,src);
+      const undo=last?.key===key&&canUndo(last)?
+        '<div class="bw-feedback" role="status"><span>'+esc(last.message)+'</span>'+button('work-undo','','Undo','plain')+'</div>':'';
+      const more=visible.length>shown.length?
+        button('module',src?moduleIndex(src):-1,'View all '+visible.length+icon('right'),'plain bw-all'):'';
+      const empty=key==='next'?'Nothing coming up':'No open tasks';
+      return '<div data-work-list="'+esc(key)+'"><div class="bw-heading"><b>'+esc(title)+'</b><small>'+open.length+' open</small></div>'+
+        (shown.length?shown.map(r=>line(r,src,today,nextDay)).join(''):'<p class="bw-empty">'+empty+'</p>')+
+        undo+more+add(key,src,today)+'</div>';
+    }
+    work.addEventListener('input',e=>{
+      const box=e.target.closest('.bw-quick');
+      if(!box||draft)return;
+      e.target.setCustomValidity('');
+      local().inputs.set(box.closest('[data-work-list]').dataset.workList,{
+        title:box.querySelector('[data-work-title]').value,date:box.querySelector('[data-work-date]').value
+      });
+    });
+    work.addEventListener('keydown',e=>{
+      if(e.key!=='Enter'||e.isComposing||draft||!e.target.matches('[data-work-title]'))return;
+      e.preventDefault();e.target.closest('.bw-quick').querySelector('[data-work-add]').click();
+    });
+    work.addEventListener('click',e=>{
+      const b=e.target.closest('[data-work-add],[data-work-done],[data-work-tomorrow],[data-work-undo]');
+      if(!b||draft||!p.live)return;
+      const box=b.closest('[data-work-list]');
+      if(!box)return;
+      const key=box.dataset.workList,state=local(),d=b.dataset;
+      if(lifeProblem)return announce(lifeProblem);
+      let message,focus;
+      if('workAdd' in d){
+        const title=box.querySelector('[data-work-title]'),date=box.querySelector('[data-work-date]');
+        title.setCustomValidity(title.value.trim()?'':'Enter a task.');
+        if(!title.reportValidity()||!date.reportValidity()||!validLifeDate(date.value)||!enabled('inbox'))return;
+        const added=addLifeRow('inbox',title.value.trim(),'','',date.value);
+        if(!save()){p.rows.pop();return;}
+        state.inputs.delete(key);state.last=null;
+        message='Task added for '+dayLabel(added.date);focus='[data-work-title]';
+      }else if('workUndo' in d){
+        const last=state.last;
+        if(last?.key!==key||!canUndo(last))return;
+        Object.assign(last.row,last.before);
+        if(!save()){Object.assign(last.row,last.after);return;}
+        state.last=null;
+        message='Change undone';focus='[data-item="'+CSS.escape(last.row.id)+'"]';
+      }else{
+        const r=find(d.workDone||d.workTomorrow);
+        if(!r||r.sheet||!enabled(p.sources[r.mod]))return;
+        let after;
+        if('workDone' in d){
+          after={stage:r.stage===2?0:2};
+          message=r.stage===2?'Task reopened':'Task completed';
+        }else{
+          const date=tomorrow();
+          after={date,day:lifeDay(date)};
+          message='Moved to tomorrow';
+        }
+        const before=Object.fromEntries(Object.keys(after).map(k=>[k,r[k]]));
+        Object.assign(r,after);
+        if(!save()){Object.assign(r,before);return;}
+        state.last={key,row:r,message,before,after};focus='[data-work-undo]';
+      }
+      render();announce(message);
+      const list=work.querySelector('[data-work-list="'+key+'"]');
+      (list?.querySelector(focus)||list?.querySelector('button'))?.focus({preventScroll:true});
+    });
+    return {body};
+  })();
   // Standard lists are deliberately quiet. The count, date and next action
   // come from the selected source. Empty lists still have a way to add work.
   function deskList(key,card,rows,limit,src){
+    if(p.live&&currentSettings()[key]?.appearance?.style==='basic'&&
+        (key==='next'||card.key==='tasks'||key.startsWith('tasks-'))){
+      return basicWork.body(key,card,rows,key==='next'?6:limit,src);
+    }
     const more=rows.length-limit;
     const plus=src?button('newin',src,icon('plus')+'Add task','wh-add'):p.modules.length?
       button('add','',icon('plus')+'Add task','wh-add'):button('modules','',icon('plus')+'Add a module','wh-add');
     const opens=src?moduleIndex(src):-1;
-    return '<div class="wh-records">'+(rows.length?rows.slice(0,limit).map(r=>row(r)).join(''):
-      '<p class="wh-empty">'+(key==='next'?'You have no open tasks.':'No tasks match this list yet.')+'</p>')+
+    return '<div class="wh-records">'+widgetCharacter.list(card.key,rows,currentSettings()[key]?.appearance?.style)+
+      rows.slice(0,limit).map(r=>r.fu?widgetTools.get('followups').link(r,info(r.what,'Follow-up · '+r.person+' · '+widgetTools.get('followups').label(r))+icon('right'),'row'):row(r)).join('')+
       '<div class="wh-foot">'+plus+(more>0?button('module',opens,'View all '+icon('right'),'plain'):'')+'</div></div>';
   }
   function generalWidget(key,card){
-    if(key==='next')return deskList(key,card,p.rows.filter(r=>r.stage!==2).sort(byDay),3);
-    if(key==='week')return p.live?liveBody(key,card):card.body();
+    // Active dated follow-ups are read from their widgets and shown with the work.
+    if(key==='next'){
+      const follow=widgetTools.get('followups');
+      return deskList(key,card,follow.merge(p.rows.filter(r=>r.stage!==2).sort(byDay),follow.feed()),3);
+    }
+    if(key==='week')return commonCalendar.body(key);
     const src=card.sources[0];
     const settings=currentSettings()[key]||{};
     const rows=rowsFor(src).filter(r=>!key.startsWith('tasks-')||settings.includeDone||r.stage!==2);
@@ -299,11 +459,27 @@ SOFTWARE.
   }
   function whCategory(mode){
     gallery.category=mode;gallery.query='';gallery.area='all';
+    const common=get('area').querySelector('option[value=common]');
+    if(common)common.hidden=mode!=='widgets';
     get('search').value='';get('area').value='all';
     dialog.querySelectorAll('[data-wh-category]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.whCategory)));
     dialog.querySelector('.gallery-tools').hidden=mode==='picked';
     galleryResults();
     get('results').scrollTop=0;
+  }
+  // What choosing a tool changes, read from the live module names and the
+  // workspace's own module state. Module names are definitions, never records.
+  function whNeeds(w,desk=p){
+    const names={Adds:[],Resumes:[],Uses:[]};
+    for(const id of new Set(w.sources||[])){
+      const name=modules.get(id)?.def[0];
+      if(!name)continue;
+      const verb=!desk.sources.includes(id)?'Adds':desk.paused.includes(id)?'Resumes':'Uses';
+      names[verb].push(name);
+    }
+    const lines=Object.entries(names).filter(([,list])=>list.length)
+      .map(([verb,list])=>'<span><b>'+verb+'</b> '+list.map(esc).join(' · ')+'</span>');
+    return lines.length?'<span class="wh-needs">'+lines.join('')+'</span>':'';
   }
   function whPicks(items,installed){
     const {selected,mode,category}=gallery;
@@ -313,11 +489,17 @@ SOFTWARE.
     if(selectedTab)selectedTab.textContent='Selected ('+selected.size+')';
     if(!items.length)return '<div class="wh-no-results"><b>'+(picked?'Nothing selected yet':'No matching tools')+'</b><p>'+
       (picked?'Choose widgets or task lists, then review them here.':'Try a shorter search or change the area.')+'</p></div>';
+    // Roving tabindex: one enabled pick is the Tab stop. It is the last pick the
+    // user focused, else the first selected one, else the first enabled one.
+    const enabledKeys=items.filter(w=>!(installed.includes(w.key)&&!w.repeatable)).map(w=>w.key);
+    const stop=enabledKeys.includes(gallery.rove)?gallery.rove:enabledKeys.find(k=>selected.has(k))??enabledKeys[0];
+    gallery.rove=stop;
     const pick=w=>{
-      const has=installed.includes(w.key),on=selected.has(w.key);
-      const mark=general?whMark(w.key.startsWith('tasks-')?'tasks':w.key,w.symbol):icon(w.symbol);
-      return `<button type="button" class="pick" data-pick="${w.key}" aria-pressed="${on}" ${has?'disabled':''}>
-        ${mark}<span><b>${esc(w.title)}</b><small>${esc(w.help)}</small></span>
+      const added=installed.includes(w.key),has=added&&!w.repeatable,on=selected.has(w.key);
+      const tip=w.role==='common'?' title="'+esc((added&&w.repeatable?'Add another. ':'')+w.help)+'"':'';
+      const mark=general?widgetCharacter.picture(w.key)||whMark(w.key,w.symbol):icon(w.symbol);
+      return `<button type="button" class="pick" data-pick="${w.key}" aria-pressed="${on}"${tip} ${has?'disabled':'tabindex="'+(w.key===stop?0:-1)+'"'}>
+        ${mark}<span><b>${esc(w.title)}</b><small>${esc(w.help)}</small>${general?whNeeds(w):''}</span>
         ${has?'<small>Added</small>':icon(picked?'minus':on?'tick':'plus')}</button>`;
     };
     const groups=new Map();
@@ -326,10 +508,48 @@ SOFTWARE.
       if(!groups.has(role))groups.set(role,[]);
       groups.get(role).push(w);
     }
-    return [...groups.entries()].map(([role,list])=>'<section class="wh-family"><h3>'+esc(areas[role])+
+    return [...groups.entries()].map(([role,list])=>'<section class="wh-family'+(role==='common'&&category==='widgets'&&!gallery.query.trim()?' wh-common':'')+'"><h3>'+esc(areas[role])+
       '<span>'+list.length+'</span></h3><div>'+list.map(pick).join('')+'</div></section>').join('');
   }
+  // Arrow keys move between enabled picks by position, so two-column rows,
+  // section headings and one-column phone layouts all behave as they look.
+  // Enter and Space keep the button's own toggle. Typing in inputs is untouched.
+  const whEnabledPicks=()=>[...dialog.querySelectorAll('#cc-results .pick:not(:disabled)')];
+  function whRove(el){
+    for(const b of dialog.querySelectorAll('#cc-results .pick[tabindex]'))b.tabIndex=b===el?0:-1;
+    if(gallery)gallery.rove=el.dataset.pick;
+  }
+  dialog.addEventListener('focusin',e=>{
+    const el=e.target.closest?.('#cc-results .pick:not(:disabled)');
+    if(el&&gallery)whRove(el);
+  });
+  dialog.addEventListener('keydown',e=>{
+    const el=e.target.closest?.('#cc-results .pick:not(:disabled)');
+    if(!el||!gallery||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;
+    const picks=whEnabledPicks(),at=picks.indexOf(el);
+    let next;
+    if(e.key==='Home')next=picks[0];
+    else if(e.key==='End')next=picks.at(-1);
+    else if(e.key==='ArrowRight')next=picks[at+1];
+    else if(e.key==='ArrowLeft')next=picks[at-1];
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      const down=e.key==='ArrowDown',box=el.getBoundingClientRect(),mid=box.left+box.width/2;
+      const rects=new Map(picks.map(b=>[b,b.getBoundingClientRect()]));
+      const beyond=picks.filter(b=>down?rects.get(b).top>box.top+2:rects.get(b).top<box.top-2);
+      if(beyond.length){
+        const row=beyond.reduce((a,b)=>down?Math.min(a,rects.get(b).top):Math.max(a,rects.get(b).top),down?Infinity:-Infinity);
+        const same=beyond.filter(b=>Math.abs(rects.get(b).top-row)<=2);
+        const centre=b=>Math.abs(rects.get(b).left+rects.get(b).width/2-mid);
+        next=same.reduce((a,b)=>centre(b)<centre(a)?b:a);
+      }
+    }else return;
+    e.preventDefault();
+    if(next&&next!==el)next.focus();
+  });
   dialog.addEventListener('click',e=>{
     const category=e.target.closest('[data-wh-category]')?.dataset.whCategory;
     if(category&&gallery)whCategory(category);
   });
+// Each self-contained Common tool registers its renderer, artwork and state
+// validation before the shared picker is populated.
+const widgetTools=new Map();

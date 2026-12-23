@@ -1204,7 +1204,7 @@
     if(full){
       document.title=name+' · Bengkel'
       find('.hq-bottom').hidden=false
-      find('#hq-open').href=(standalone?'../Bengkel.html':'/workshop/')+'#centre-'+centre
+      find('#hq-open').href=(standalone?'./workshop-architecture.html':'/workshop/')+'#centre-'+centre
     }
     for(const b of all('[data-hq]'))b.setAttribute('aria-pressed',String(b.dataset.hq===key))
     for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===s.mode))

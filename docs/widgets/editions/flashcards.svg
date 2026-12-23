@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="flashcards-paper" x2="100%" y2="100%"><stop offset="0" stop-color="#fffef8"/><stop offset="0.3333" stop-color="#fffdf3"/><stop offset="0.6667" stop-color="#faf8ed"/><stop offset="1" stop-color="#e8e5da"/></linearGradient>
+<linearGradient id="flashcards-edge" x2="0" y2="100%"><stop offset="0" stop-color="#b7b4a8"/><stop offset="0.3333" stop-color="#f2ede0"/><stop offset="0.6667" stop-color="#c4bcaa"/><stop offset="1" stop-color="#999685"/></linearGradient>
+<linearGradient id="flashcards-fold" x2="100%" y2="100%"><stop offset="0" stop-color="#a89f8d"/><stop offset="0.5" stop-color="#e5dfcf"/><stop offset="1" stop-color="#fffef4"/></linearGradient>
+<linearGradient id="flashcards-chrome" x2="100%" y2="100%"><stop offset="0" stop-color="#6e6d68"/><stop offset="0.12" stop-color="#d9d8d4"/><stop offset="0.22" stop-color="#ffffff"/><stop offset="0.36" stop-color="#a5a39e"/><stop offset="0.49" stop-color="#424644"/><stop offset="0.61" stop-color="#bdc1bf"/><stop offset="0.72" stop-color="#fbfcfc"/><stop offset="0.95" stop-color="#929692"/><stop offset="1" stop-color="#3c4140"/></linearGradient>
+<linearGradient id="flashcards-rim" x2="100%" y2="100%"><stop offset="0" stop-color="#727067"/><stop offset="0.3333" stop-color="#fcfcfa"/><stop offset="0.6667" stop-color="#c8c7c2"/><stop offset="1" stop-color="#6a6b66"/></linearGradient>
+<filter id="flashcards-shade" x="-80%" y="-150%" width="260%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="flashcards-crease" x="-80%" y="-150%" width="260%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="flashcards-clip" x="-80%" y="-150%" width="260%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<g transform="matrix(.984 -.116 .072 .956 33 49)">
+ <rect x="-4" y="18" width="191" height="120" rx="11" transform="rotate(6 16 12)" fill="#473f36" opacity=".24" filter="url(#flashcards-shade)"/>
+
+ <g transform="translate(0 17) rotate(6 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#dd583b" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 14) rotate(6 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#e7ebdf" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 11) rotate(6 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#99bdb0" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 9) rotate(4 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#f0e5d6" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 6) rotate(4 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#a3b5ce" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 4) rotate(2 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="#eae9e0" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g><g transform="translate(0 2) rotate(2 18 15)">
+ <rect x=".6" y="3" width="181" height="112" rx="7" fill="#312016" opacity=".44" filter="url(#flashcards-crease)"/>
+ <rect y="1.6" width="181" height="112" rx="7" fill="url(#flashcards-edge)" stroke="#887e70" stroke-width=".6"/>
+ <rect y="-.2" width="181" height="112" rx="7" fill="var(--object-accent,#f04423)" stroke="#fff" stroke-opacity=".65" stroke-width=".7"/>
+ </g>
+ <path d="M0 7Q0 0 7 0H174Q181 0 181 7V89L158 112H7Q0 112 0 105Z" fill="#624a39" opacity=".36" transform="translate(1 2)" filter="url(#flashcards-crease)"/>
+ <path d="M0 7Q0 0 7 0H174Q181 0 181 7V89L158 112H7Q0 112 0 105Z" fill="url(#flashcards-paper)" stroke="#fff" stroke-width=".9"/>
+ <path d="M1 43h179" stroke="#86a4c1" stroke-width=".58" opacity=".67"/><path d="M1 56h179" stroke="#86a4c1" stroke-width=".58" opacity=".67"/><path d="M1 69h179" stroke="#86a4c1" stroke-width=".58" opacity=".67"/><path d="M1 82h179" stroke="#86a4c1" stroke-width=".58" opacity=".67"/><path d="M1 95h161" stroke="#86a4c1" stroke-width=".58" opacity=".67"/>
+ <path d="M.4 30H180" stroke="var(--object-accent,#f04423)" stroke-width="1.15"/>
+ <path d="M26 30V112" stroke="#d58a7f" stroke-width=".62"/>
+ <g fill="#313336" font-family="sans-serif"><text x="40" y="19.5" font-weight="bold" letter-spacing="1.55" font-size="6.8">QUESTION</text>
+ <text x="168" y="19.5" text-anchor="end" font-size="7.5" font-family="monospace" letter-spacing=".3">01 / 24</text>
+ <text x="101" y="82" text-anchor="middle" font-weight="bold" fill="#203354" font-size="40" letter-spacing=".1">8 × 7</text></g>
+ <path d="M156 110v-17q0-6 6-6h18z" fill="#503d26" opacity=".24" filter="url(#flashcards-clip)"/>
+ <path d="M158 112V94Q158 89 163 89H181Z" fill="url(#flashcards-fold)" stroke="#c5b9a4" stroke-width=".5"/>
+ <circle cx="18" cy="15" r="8.35" fill="url(#flashcards-rim)" stroke="#8e897b" stroke-width=".6"/>
+ <circle cx="18" cy="15" r="5.8" fill="#403e34"/><circle cx="18" cy="15.4" r="4.6" fill="#ac4733"/>
+ <path d="M29 1Q27 13 18 17" stroke="#403727" stroke-width="7" fill="none" opacity=".36" filter="url(#flashcards-clip)" stroke-linecap="round" transform="translate(2 2)"/>
+ <g fill="none" stroke-linecap="round">
+ <path d="M4-1C-2-21 9-31 19-28S34-9 29 5Q27 12 18 15" stroke="#464743" stroke-width="5.4"/>
+ <path d="M4-1C-2-21 9-31 19-28S34-9 29 5Q27 12 18 15" stroke="url(#flashcards-chrome)" stroke-width="4.65"/>
+ <path d="M3.4-5C0-17 8-29 17-28S33-13 29 2" stroke="#fff" stroke-width=".95" opacity=".8"/>
+ <path d="M23 11.3L24 15.3" stroke="#fff" stroke-width=".8"/>
+ </g></g>
+</svg>

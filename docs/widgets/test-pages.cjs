@@ -15,6 +15,11 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     page.setDefaultTimeout(6500);
     page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
     const q=s=>page.locator(s).first(),click=s=>q(s).click(),rail='#cc-modules ';
+    const showDueBar=async()=>{
+      const widget=q('[data-widget=due]');
+      if(!phone)await widget.hover({position:{x:6,y:12}});
+      await widget.locator('.wh-bar [data-wh-options]')[phone?'tap':'click']();
+    };
     const openRail=async()=>{if(!await q(rail).isVisible())await click('#toggle')};
     const nav=async s=>{await openRail();await click(rail+s)};
     const wait=()=>page.waitForFunction(()=>!document.querySelector('footer').textContent.includes('Saving'));
@@ -25,16 +30,31 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     const set=async name=>{await click('[data-emoji-set="'+name+'"]');await click('[data-glyph="'+name+':liftoff"]');await wait()};
     const fits=async()=>{
       assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll(
-        '#cc-body,.pg-row,.pg-editor,.pg-records,.pg-links,.pg-note,.pk-strip,dialog[open],.handles')]
+        '#cc-body,.pg-row,#pg-title,#pg-input,.pg-editor,.pg-records,.pg-links,.pg-note,.pk-strip,dialog[open],.handles')]
         .filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>(n.id||n.className||n.nodeName)+' '+n.scrollWidth+'/'+n.clientWidth)),[]);
     };
     const make=async(title,note='')=>{
-      await click('.headline [data-page-new],.pk-manage [data-page-new]');
-      await q('.pg-editor [name=title]').fill(title);
-      await q('.pg-editor textarea').fill(note);await fits();
-      await click('.pg-editor [type=submit]');await wait();
-      assert.equal(await q('h1 [data-page-edit]').innerText(),title);
-      return q('h1 [data-page-edit]').getAttribute('data-page-edit');
+      const addPage=q('.headline [data-page-new],.pk-manage [data-page-new]');
+      const parent=await addPage.getAttribute('data-page-new');
+      await addPage.click();
+      assert.equal(await q('dialog[open]').isVisible(),false);
+      assert.ok(await q('#pg-title:focus').isVisible());
+      assert.equal(await q('#pg-title').inputValue(),'');
+      assert.equal(await q('#pg-title').getAttribute('placeholder'),'Untitled');
+      await page.keyboard.insertText(title);
+      await page.keyboard.press('Enter');
+      assert.ok(await q('#pg-input:focus').isVisible());
+      assert.ok(await q('#pg-input').evaluate(el=>el.isContentEditable));
+      const id=await q('h1 [data-page-edit]').getAttribute('data-page-edit');
+      assert.equal((await snapshot()).pages[id].note,'');
+      if(note)await page.keyboard.insertText(note);
+      await fits();
+      await wait();
+      assert.equal(await q('#pg-title').inputValue(),title);
+      const created=(await snapshot()).pages[id];
+      assert.equal(created.parent,parent);
+      assert.equal(created.note,note);
+      return id;
     };
     const add=async key=>{await click('[data-library]');await click('[data-pick="'+key+'"]');await click('[data-commit]');await wait()};
     const pick='[data-page-icon=assignments]';
@@ -49,11 +69,11 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     await q('.pg-records .cc-list').waitFor();
     await add('due');
     await click('[data-custom]');
-    await q('[data-width=due]').selectOption('3');
+    await click('[data-widget=due] [data-size="3"]');
     await click('[data-cancel]');
     assert.equal(await q('[data-widget=due]').getAttribute('data-span'),'2');
     await click('[data-custom]');
-    if(phone)await q('[data-width=due]').selectOption('4');
+    if(phone)await click('[data-widget=due] [data-size="4"]');
     else{
       const box=await q('[data-widget=due] .wl-resize[data-edge=right]').boundingBox();
       const x=box.x+box.width/2,y=box.y+box.height/2;
@@ -64,6 +84,7 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     assert.equal((await snapshot()).pages.assignments.layout.spans.due,4);
     await page.reload();await q('.pg-records').waitFor();
     assert.equal(await q('[data-widget=due]').getAttribute('data-span'),'4');
+    await showDueBar();
     await click('[data-widget=due] h3 button');
     assert.ok(await q('.pg-records').evaluate(n=>n===document.activeElement));
     await add('reading');
@@ -76,7 +97,7 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     await click('.pg-identity .pg-icon');await set('professional');
     await add('due');await add('reading');await click('[data-custom]');
     await click('[data-earlier=reading]');
-    await q('[data-width=reading]').selectOption('6');
+    await click('[data-widget=reading] [data-size="6"]');
     await click('[data-settings=due]');await q('[name=label]').fill('Check sources');await click('[data-setwidget=due]');
     await q('[data-background]').selectOption('lake');await click('[data-done]');await wait();
     const saved=await snapshot();
@@ -88,9 +109,11 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     await page.reload();await q('.pg-identity [data-ink=professional]').waitFor();
     assert.deepEqual(await snapshot(),saved);
     assert.equal(await q('.headline').getAttribute('data-scene'),'lake');
+    await showDueBar();
     await click('[data-wh-focus=due]');await click('[data-wh-back]');
     await page.goBack();await q('.pg-note').waitFor();
-    assert.equal(await q('.pg-note').textContent(),'Work in pairs <3');
+    assert.equal((await snapshot()).pages[parent].note,'Work in pairs <3');
+    assert.equal(await q('.pg-note .cm-line').textContent(),'Work in pairs <3');
     await page.goForward();await q('[data-widget=reading]').waitFor();
     for(const width of [320,390,768,1024,1366]){
       await page.setViewportSize({width,height:850});await fits();
@@ -104,7 +127,7 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     assert.equal(await q('.pg-editor select').inputValue(),parent);
     assert.equal(await page.locator('.pg-editor option[value="'+child+'"]').count(),0);
     await q('.pg-editor [name=title]').fill('References');await click('.pg-editor [type=submit]');await wait();
-    await nav('[data-life-data]');
+    await click('[data-preferences]');await click('#cc-dialog[open] [data-life-data]');
     const download=page.waitForEvent('download');await click('[data-life-backup]');
     const backup=JSON.parse(fs.readFileSync(await(await download).path(),'utf8'));
     const upload=cfg=>q('#life-file').setInputFiles({name:'pages.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(cfg))});
@@ -125,10 +148,12 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     assert.equal(after.rows,initial.rows);
     await nav(pick);await click('[data-emoji-reset]');await wait();
     assert.equal((await snapshot()).pageIcons.assignments,undefined);
-    await q('#cc-person').selectOption('student');await q('[data-choose-emoji]').waitFor();
+    await page.goto(base+'#centre-student');
+    await page.waitForFunction(()=>document.querySelector('#cc-person').value==='student');await q('[data-choose-emoji]').waitFor();
     assert.equal((await snapshot()).pages[parent].title,'Coursework');
     assert.equal((await snapshot()).pageIcons.assignments,'pixel:liftoff');
-    await q('#cc-person').selectOption('entrepreneur');await q('[data-choose-emoji]').waitFor();
+    await page.goto(base+'#centre-entrepreneur');
+    await page.waitForFunction(()=>document.querySelector('#cc-person').value==='entrepreneur');await q('[data-choose-emoji]').waitFor();
     assert.deepEqual((await snapshot()).pages,{});
     const top=await make('Launch');
     assert.equal((await snapshot()).pages[top].parent,'');

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" class="edition-art" aria-hidden="true" focusable="false">
+<!-- sticky: lemon note on a thick pad with a peeling corner -->
+<defs>
+<linearGradient id="sticky-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".55" stop-color="#ffe978"/><stop offset="1" stop-color="#f3d447"/></linearGradient>
+<linearGradient id="sticky-under" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd04a"/><stop offset="1" stop-color="#c9a82a"/></linearGradient>
+<linearGradient id="sticky-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d34c"/><stop offset=".5" stop-color="#d8b52f"/><stop offset="1" stop-color="#a98a1c"/></linearGradient>
+<linearGradient id="sticky-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a82a"/><stop offset="1" stop-color="#8a6f14"/></linearGradient>
+<linearGradient id="sticky-flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#fbe67f"/><stop offset="1" stop-color="#e2c43c"/></linearGradient>
+<linearGradient id="sticky-glue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="sticky-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b3226" stop-opacity=".42"/><stop offset="1" stop-color="#3b3226" stop-opacity="0"/></radialGradient>
+<radialGradient id="sticky-fold" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a3a08" stop-opacity=".45"/><stop offset="1" stop-color="#4a3a08" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(-13.5,-11.8) scale(1.1)">
+<ellipse cx="140" cy="183" rx="92" ry="7" fill="url(#sticky-shadow)"/>
+<!-- pad thickness -->
+<polygon points="190,48 204,150 212,174 198,72" fill="url(#sticky-side)"/>
+<polygon points="70,162 204,150 212,174 78,186" fill="url(#sticky-front)"/>
+<path d="M72,168 L206,156 M73,173 L208,161 M75,179 L210,167" stroke="#fff3a6" stroke-opacity=".55" stroke-width=".7" fill="none"/>
+<path d="M70,162 L204,150" stroke="#fffbd0" stroke-width="1" opacity=".8"/>
+<path d="M199,80 L205,150 M201,100 L207,158" stroke="#5e4a0a" stroke-opacity=".3" stroke-width=".6" fill="none"/>
+<!-- top sheet with torn-away corner -->
+<polygon points="58,60 190,48 203,118 166,158 70,162" fill="url(#sticky-top)"/>
+<polygon points="58,60 190,48 191,57 59,69" fill="url(#sticky-glue)"/>
+<path d="M58,60 L190,48" stroke="#fff" stroke-width="1" opacity=".85"/>
+<path d="M58,60 L70,162" stroke="#fffbd8" stroke-width=".8" opacity=".8"/>
+<!-- note value -->
+<g fill="none" stroke="#3d3a46" stroke-width="2" stroke-linecap="round" opacity=".82">
+<path d="M80,88 q5,-9 8,0 t8,0 t8,0 M112,86 h30"/>
+<path d="M80,108 h52 M80,126 h38"/>
+</g>
+<path d="M80,141 l6,6 l13,-14" stroke="var(--object-accent,#f04423)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<!-- sheet below, revealed by the curl -->
+<polygon points="203,118 166,158 204,150" fill="url(#sticky-under)"/>
+<ellipse cx="190" cy="140" rx="22" ry="14" fill="url(#sticky-fold)" transform="rotate(-45 190 140)"/>
+<!-- lifted flap -->
+<path d="M203,118 Q191,113 171,119.4 Q168,140 166,158 Z" fill="url(#sticky-flap)"/>
+<path d="M203,118 Q191,113 171,119.4" stroke="#fff" stroke-width="1" fill="none" opacity=".9"/>
+<path d="M203,118 L166,158" stroke="#a88a1c" stroke-opacity=".5" stroke-width=".8"/>
+<path d="M176,128 Q174,142 171,152" stroke="#fff" stroke-opacity=".6" stroke-width="1" fill="none"/>
+</g>
+</svg>

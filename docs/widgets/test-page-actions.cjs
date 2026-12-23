@@ -32,11 +32,19 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     const create=async(parent,title,note='')=>{
       await show(parent);
       await press(row(parent).locator('[data-rail-add]'));
-      assert.equal(await q('.pg-editor [name=parent]').inputValue(),parent);
-      await q('.pg-editor [name=title]').fill(title);await q('.pg-editor textarea').fill(note);
-      await press(q('.pg-editor [type=submit]'));await settle();
+      assert.equal(await q('dialog[open]').isVisible(),false);
+      assert.ok(await q('#pg-title:focus').isVisible());
       const id=await q('h1 [data-page-edit]').getAttribute('data-page-edit');
       assert.equal((await snapshot()).pages[id].parent,parent);
+      await page.keyboard.insertText(title);
+      await page.keyboard.press('Enter');
+      assert.ok(await q('#pg-input:focus').isVisible());
+      if(note)await page.keyboard.insertText(note);
+      await page.keyboard.press('Escape');await settle();
+      const created=(await snapshot()).pages[id];
+      assert.equal(created.parent,parent);
+      assert.equal(created.title,title);
+      assert.equal(created.note,note);
       return id;
     };
     const action=async(id,key)=>{
@@ -50,6 +58,11 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     };
 
     await page.goto(base+'#centre-student');await q('.headline').waitFor();
+    await show('assignments');
+    // A normal row and one with hover tools should occupy the same space.
+    for(const id of ['', 'assignments']){
+      assert.equal((await row(id).boundingBox()).height,phone?44:36);
+    }
     const parent=await create('assignments','Fieldwork','Interview team');
     await press(q('.pg-identity .pg-icon'));await press(q('[data-glyph="fun:bookworm"]'));await settle();
     const sibling=await create('assignments','Other project');
@@ -58,7 +71,7 @@ const base=process.env.PAGES_URL||pathToFileURL(path.resolve(process.argv[2]||'.
     await q('[data-rail-rename]').fill('Research notes');
     await press(q('.rail-popup [type=submit]'));
     await settle();
-    assert.equal(await q('h1 [data-page-edit] span').textContent(),'Research notes');
+    assert.equal(await q('#pg-title').inputValue(),'Research notes');
     assert.equal(await q('#cc-place [aria-current=page]').textContent(),'Research notes');
     const url=page.url(),initial=await snapshot();
     await show(parent);

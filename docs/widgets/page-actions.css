@@ -10,10 +10,15 @@
 #bk-centre #cc-modules .pg-row:has(.rail-tools){margin-inline-start:calc(var(--pg-depth) * 8px)}
 #cc-modules .pg-row:has(.rail-tools) .entry span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:901px) and (hover:hover) and (pointer:fine){
-  #cc-modules .pg-row:not(:hover,:focus-within,:has([data-rail-more][aria-expanded=true])) .rail-tools{display:none}
+  #cc-modules .pg-row:not(:hover,:focus-within,:has([data-rail-more][aria-expanded=true])) .rail-tools:not(.rail-note){display:none}
+  #bk-centre .rail-tools.rail-note button{width:var(--hit);color:var(--deep)}
   #cc-modules [data-rail-grip]{position:absolute;left:-13px;width:24px}
   #bk-centre #cc-modules .pg-row:has([data-rail-grip]) .pg-icon{width:28px;height:34px;margin:0 4px 0 11px}
   #bk-centre #cc-modules .pg-row .pg-fold{width:24px}
+}
+/* Tablet sidebars keep all touch controls visible beside the page title. */
+@media(min-width:901px) and (hover:none),(min-width:901px) and (pointer:coarse){
+  #bk-centre:not(.collapsed){--rail:328px}
 }
 @media(max-width:900px),(hover:none),(pointer:coarse){
   #bk-centre .rail-tools button{width:44px;min-height:44px}
